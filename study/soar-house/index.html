@@ -72,7 +72,12 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .tree{background:#121820;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.7}
 .tree .l2{padding-left:22px;border-left:2px dashed var(--amb);margin-left:6px}.tree .l3{padding-left:22px;border-left:2px dashed var(--blue2);margin-left:6px}
 .tree .tag{color:var(--mut);font-size:14px}
-.tabgrp{width:100%;font-size:14px;color:var(--mut);margin:8px 0 0;font-weight:700}
+.zone.box::before{content:"📦 Box loop (outer): for each box"}
+.zone.fruit{border-color:var(--blue2);flex:1 1 100%}
+.zone.fruit::before{content:"🍎 Fruit loop (inner): for each fruit in this box";color:var(--blue2)}
+.nesthouse{margin:0 0 22px}
+.part{font-size:26px;margin:8px 0 14px}.part span{color:var(--mut);font-weight:400;font-size:20px}.part.p2{margin-top:34px;padding-top:22px;border-top:3px solid var(--line)}
+.tabgrp{width:100%;font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:700}.tabgrp.l2{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.tabgrp span{color:var(--mut);font-weight:400;font-size:15px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
@@ -80,9 +85,10 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <h1>🏠 SOAR House Analogy &amp; Logic</h1>
 <p class="sub">📹 The detection tools are the cameras and sensors · 🖥️ the SOC (Security Operations Center) is the security room · 🤖 <b>SOAR (Security Orchestration, Automation and Response) is the smart-home brain</b> that checks every alarm the second it rings, locks the doors and calls for help, so the people in the security room only chase real burglars.</p>
 
-<div id="hzslot2"></div><script src="house-pic-wf.js"></script>
-<p style="color:var(--mut);margin:0 0 18px">⬆️ Picture 1 = <b>how a workflow is built</b> (the 12 steps as parts of a house). ⬇️ Picture 2 = <b>the security setup</b> the workflow runs on (sensors, cameras, the SOC, the hub).</p>
+<h2 class="part">🏠 Part 1: SOAR House Analogy <span>(simple, one loop)</span></h2>
+<p style="color:var(--mut);margin:0 0 18px">1️⃣ First <b>the parts</b>: who's in the house (sensors, cameras, the recorder, the SOC, the smart-home hub). 2️⃣ Then <b>the process</b>: what they do when the alarm rings (the 12 steps).</p>
 <div id="hzslot"></div><script src="house-pic.js"></script>
+<div id="hzslot2"></div><script src="house-pic-wf.js"></script>
 
 <section class="route" aria-label="The smart home handling one alarm">
 <p class="hook">🚨 One alarm, handled end to end: <b>(Story first.)</b> Trigger, Settings, Check, Group, Loop · Look, Pick, Ask, Act, Tell · Catch, Close.</p>
@@ -95,13 +101,6 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <button class="tab" role="tab" data-p="map" aria-selected="true">🗺️ House map</button>
 <button class="tab" role="tab" data-p="act" aria-selected="false">⚖️ Act or ask</button>
 <button class="tab" role="tab" data-p="say" aria-selected="false">🎤 Say it</button>
-<p class="tabgrp">🧠 Logic: how to build any workflow</p>
-<button class="tab" role="tab" data-p="logic" aria-selected="false">🧠 12-step logic</button>
-<button class="tab" role="tab" data-p="nest" aria-selected="false">🔁 Nested loops</button>
-<button class="tab" role="tab" data-p="exc" aria-selected="false">⚠️ Exceptions</button>
-<button class="tab" role="tab" data-p="score" aria-selected="false">🧮 Scoring</button>
-<button class="tab" role="tab" data-p="rules" aria-selected="false">📏 Rules of thumb</button>
-<button class="tab" role="tab" data-p="cust" aria-selected="false">🤝 With a customer</button>
 </div>
 
 <div class="pane" id="p-how" hidden>
@@ -131,6 +130,24 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="scroll"><table class="stack"><thead><tr><th>❓ If they ask</th><th>💬 What to say</th></tr></thead><tbody id="sayRows"></tbody></table></div>
 </div>
 
+
+<h2 class="part p2">🧠 Part 2: SOAR Logic House Analogy <span>(nested loops)</span></h2>
+<p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). Then the tabs show how to build any workflow.</p>
+<div id="hzslot3"></div><script src="house-pic-nest.js"></script>
+<section class="route" style="margin:0 0 22px" aria-label="The grocery delivery: a nested loop in the house">
+<p class="hook">🏠 <b>In the house: the grocery delivery.</b> 🚉 The same 0 to 12 steps, with a 📦 box loop holding a 🍎 fruit loop. 👆 Click a step.</p>
+<div class="track" id="ntrack"></div>
+<div class="card" id="ncard"></div>
+</section>
+
+<div class="tabs" role="tablist" id="tabs2">
+<button class="tab" role="tab" data-p="logic" aria-selected="false">🧠 12-step logic</button>
+<button class="tab" role="tab" data-p="nest" aria-selected="false">🔁 Nested loops</button>
+<button class="tab" role="tab" data-p="exc" aria-selected="false">⚠️ Exceptions</button>
+<button class="tab" role="tab" data-p="score" aria-selected="false">🧮 Scoring</button>
+<button class="tab" role="tab" data-p="rules" aria-selected="false">📏 Rules of thumb</button>
+<button class="tab" role="tab" data-p="cust" aria-selected="false">🤝 With a customer</button>
+</div>
 <div class="pane" id="p-logic" hidden>
 <h2>🧠 The 12-step logic: one question per step</h2>
 <p class="note" style="margin:0 0 12px">🗣️ Tell the story first, then run it through the same 12 questions. A rule of thumb, not a recipe: small workflows skip steps, some repeat or nest.</p>
@@ -142,7 +159,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="two">
 <div>
 <p style="margin-top:0"><b>When you need one:</b> the step inside your loop returns <i>another list</i>, and the next step can only handle one item. Example: for each user (outer loop), list their files, then check each file (inner loop). Rule of thumb: <b>a list + a step that handles one item = a loop</b>, and it can happen again inside the first one.</p>
-<p><b>🍎 The fruit-box picture</b></p>
+<p><b>🍎 The fruit-box rules</b></p>
 <ul class="plain">
 <li>🗂️ <b>Group</b> = sort the fruit into boxes, same fruit in the same box (events grouped by user).</li>
 <li>📦 <b>Box loop</b> (outer) = take one box at a time (loop over each user).</li>
@@ -295,12 +312,30 @@ rows('ruleRows',[
 ["🎯 Proportionate response","Risky file → fix the file; risky user → contain the user."],
 ["📍 Placement is logic","Where a step sits decides how often it runs."],
 ["✅ Green ≠ right","Check each loop pass in the run log, and test with good AND empty data."]]);
-const tabs=document.getElementById('tabs');
-const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);try{localStorage.setItem('soarHouseTab',p)}catch(e){}};
-tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)openTab(t.dataset.p)});
-let saved=null;try{saved=localStorage.getItem('soarHouseTab')}catch(e){}
-if(saved==='wf')saved=null;
-openTab(saved||'map');
+const N=[
+["0","🗣️","Story","","\"Check every grocery box, throw out bad fruit, and tell me what was tossed.\"","Say the plan in plain words first","(no step: the plan)","\"Story first, even for a nested loop.\""],
+["1","🚚","Trigger","","The delivery truck drops a stack of boxes at the door","A batch of events arrives (e.g. file-sharing events for many users)","Trigger","\"The delivery is the doorbell.\""],
+["2","🎛️","Settings","","How many bad fruits is too many for one box? Who gets the text?","Thresholds (5 public links in 5 minutes), channel","Variables","\"The owner sets what 'too many' means.\""],
+["3","✅","Check","","Did anything actually arrive?","No events? Alert and stop","If","\"No boxes, no work.\""],
+["4","🗂️","Group","","Sort the fruit into boxes, same fruit in the same box","Group events by user","Group by","\"Grouping makes the boxes.\""],
+["5","🧾","Read the slip","box","Read the box's packing slip: too many in this box?","Count this user's public links → burst? → disable the user","Count + If (inside the box loop, before the fruit loop)","\"Anything about the whole box goes in the box loop.\""],
+["6","📂","Open the box","box","Open the box and take out the fruit","List this user's files (returns a list → needs a loop)","Integration step","\"Opening the box gives me another list.\""],
+["7","🔍","Look","fruit","Pick up one fruit and look at it","Check this file's sharing links","Integration step","\"One fruit in my hand at a time.\""],
+["8","❓","Ask","fruit","Is this fruit fresh or rotten?","Shared with anyone? Sensitive data?","If (inside the fruit loop)","\"I can only judge the fruit I'm holding.\""],
+["9","🗑️","Act","fruit","Toss the rotten fruit","Delete the public link","Action step","\"Bad fruit goes in the bin.\""],
+["10","📱","Tell","box","After the box is done: text the owner what was tossed from it","One alert per user, after the file loop","Chat (after the inner loop, still inside the outer)","\"One text per box, not one per fruit.\""],
+["11","🛡️","Catch","catch","A box is torn or a fruit can't be checked: call a human","Retries, failure alerts on every outside step","Retry + failure If","\"No silent failures.\""],
+["12","📋","Close","close","Write one note for the whole delivery","One summary after both loops","Exit","\"One summary at the very end.\""]];
+const nst=s=>`<button class="st ${s[3]==='catch'||s[3]==='close'?s[3]:''}" data-i="${s[0]}" aria-pressed="false"><span class="n">${s[0]} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
+const nt=document.getElementById('ntrack');
+nt.innerHTML=N.slice(0,5).map(nst).join('')+`<div class="zone box">${N.filter(s=>s[3]==='box'&&+s[0]<7).map(nst).join('')}<div class="zone fruit">${N.filter(s=>s[3]==='fruit').map(nst).join('')}</div>${N.filter(s=>s[3]==='box'&&+s[0]>9).map(nst).join('')}</div>`+N.slice(11).map(nst).join('');
+const nc=document.getElementById('ncard');
+const nshow=i=>{const s=N[+i];nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<5?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+nt.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)nshow(b.dataset.i)});
+nshow(8);
+for(const [id,def] of [['tabs','map'],['tabs2','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
+const open=p=>{tl.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));ps.forEach(x=>{const el=document.getElementById('p-'+x);if(el)el.hidden=x!==p})};
+tl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)open(t.dataset.p)});open(def)}
 }
 </script>
 </div>
