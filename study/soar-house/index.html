@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>🏠 SOAR House Analogy | Sol Forghani</title>
-<meta name="description" content="SOAR (Security Orchestration, Automation and Response) explained as a smart home: labeled pictures, the 12 workflow steps as one alarm, act-or-ask decisions and lines to say.">
+<title>🏠 SOAR House Analogy &amp; Logic | Sol Forghani</title>
+<meta name="description" content="SOAR (Security Orchestration, Automation and Response) explained as a smart home: labeled pictures, the 12 workflow steps as one alarm, act-or-ask decisions and lines to say, plus the logic behind any workflow: the 12-step method, nested loops (the fruit-box picture), exceptions, scoring and rules of thumb.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a;--ok:#6fd49a;--red:#f08a7a}
@@ -66,11 +66,18 @@ td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;verti
 tr:nth-child(even) td{background:#223040}
 td:first-child{font-weight:700}
 ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--mut);font-size:15px;margin:10px 0 0}
+.tree{background:#121820;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.7}
+.tree .l2{padding-left:22px;border-left:2px dashed var(--amb);margin-left:6px}.tree .l3{padding-left:22px;border-left:2px dashed var(--blue2);margin-left:6px}
+.tree .tag{color:var(--mut);font-size:14px}
+.tabgrp{width:100%;font-size:14px;color:var(--mut);margin:8px 0 0;font-weight:700}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#study">⬅️ 🏠 Back to all study pages</a><a href="../../">🚀 Home</a></nav>
-<h1>🏠 SOAR House Analogy</h1>
+<h1>🏠 SOAR House Analogy &amp; Logic</h1>
 <p class="sub">📹 The detection tools are the cameras and sensors · 🖥️ the SOC (Security Operations Center) is the security room · 🤖 <b>SOAR (Security Orchestration, Automation and Response) is the smart-home brain</b> that checks every alarm the second it rings, locks the doors and calls for help, so the people in the security room only chase real burglars.</p>
 
 <div id="hzslot2"></div><script src="house-pic-wf.js"></script>
@@ -88,6 +95,13 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <button class="tab" role="tab" data-p="map" aria-selected="true">🗺️ House map</button>
 <button class="tab" role="tab" data-p="act" aria-selected="false">⚖️ Act or ask</button>
 <button class="tab" role="tab" data-p="say" aria-selected="false">🎤 Say it</button>
+<p class="tabgrp">🧠 Logic: how to build any workflow</p>
+<button class="tab" role="tab" data-p="logic" aria-selected="false">🧠 12-step logic</button>
+<button class="tab" role="tab" data-p="nest" aria-selected="false">🔁 Nested loops</button>
+<button class="tab" role="tab" data-p="exc" aria-selected="false">⚠️ Exceptions</button>
+<button class="tab" role="tab" data-p="score" aria-selected="false">🧮 Scoring</button>
+<button class="tab" role="tab" data-p="rules" aria-selected="false">📏 Rules of thumb</button>
+<button class="tab" role="tab" data-p="cust" aria-selected="false">🤝 With a customer</button>
 </div>
 
 <div class="pane" id="p-how" hidden>
@@ -97,6 +111,8 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <li>🚉 <b>Click a step</b> on the route to see what the smart home does and what that means in SOAR.</li>
 <li>🔁 The amber box is the loop: the brain checks each ringing room one at a time.</li>
 <li>🗺️ <b>House map</b> is the one-page cheat sheet; 🎤 <b>Say it</b> has plain-English answers for interviews and executive conversations.</li>
+<li>🧠 The <b>Logic</b> tabs are the method behind any workflow: the 12 questions, 🔁 nested loops (the 🍎 fruit-box picture), ⚠️ exceptions, 🧮 scoring, 📏 rules of thumb and 🤝 building one with a customer.</li>
+<li>🛠️ When a workflow breaks, the ⚙️ SOAR flow in the <a href="../troubleshooting/">Troubleshooting Playbook</a> has the steps.</li>
 </ul>
 </div>
 
@@ -113,6 +129,79 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="pane" id="p-say" hidden>
 <h2>🎤 Say it</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>❓ If they ask</th><th>💬 What to say</th></tr></thead><tbody id="sayRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-logic" hidden>
+<h2>🧠 The 12-step logic: one question per step</h2>
+<p class="note" style="margin:0 0 12px">🗣️ Tell the story first, then run it through the same 12 questions. A rule of thumb, not a recipe: small workflows skip steps, some repeat or nest.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🚉 Step</th><th>❓ Question</th><th>🔧 Step type</th><th>💡 Examples</th><th>📍 Where it sits</th></tr></thead><tbody id="logicRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-nest" hidden>
+<h2>🔁 Nested loops: a loop inside a loop</h2>
+<div class="two">
+<div>
+<p style="margin-top:0"><b>When you need one:</b> the step inside your loop returns <i>another list</i>, and the next step can only handle one item. Example: for each user (outer loop), list their files, then check each file (inner loop). Rule of thumb: <b>a list + a step that handles one item = a loop</b>, and it can happen again inside the first one.</p>
+<p><b>🍎 The fruit-box picture</b></p>
+<ul class="plain">
+<li>🗂️ <b>Group</b> = sort the fruit into boxes, same fruit in the same box (events grouped by user).</li>
+<li>📦 <b>Box loop</b> (outer) = take one box at a time (loop over each user).</li>
+<li>🧾 <b>Box-level checks</b> sit inside the box loop, before opening it: read the packing slip and ask "too many?" (count links → burst detected?).</li>
+<li>🍎 <b>Fruit loop</b> (inner) = open the box and pick up each fruit (loop over each file).</li>
+<li>❓ <b>The If</b> about one fruit sits inside the fruit loop: you can only judge the fruit you're holding (fresh or not? shared with anyone?).</li>
+<li>🧺 No packing slip? Count inside the fruit loop and ask "too many?" <b>after</b> it ends. That's why a per-user alert sits after the file loop.</li>
+</ul>
+<p class="say">"Box loop, fruit loop, If inside it. Anything about the box goes in the box loop; anything about one fruit goes in the fruit loop; anything about the whole box's fruit goes after the fruit loop."</p>
+</div>
+<div>
+<div class="tree" aria-label="Nested loop layout">
+<div>⚡ Trigger → 🎛️ Settings → ✅ Check → 🗂️ Group by user</div>
+<div>🔁 <b>Outer loop: each user</b> <span class="tag">(item name: user_group)</span></div>
+<div class="l2">🧮 Count this user's public links → ❓ Burst? → 🚨 Disable user, revoke sessions</div>
+<div class="l2">🔍 List this user's files <span class="tag">(returns a list → needs a loop)</span></div>
+<div class="l2">🔁 <b>Inner loop: each file</b> <span class="tag">(item name: file_item)</span></div>
+<div class="l3">🔍 Check sharing links → 🧮 Pick "Anyone" links</div>
+<div class="l3">❓ Shared with anyone? → ❓ Sensitive data? → 🚨 Delete link</div>
+<div class="l2">📣 Per-user alert <span class="tag">(after the inner loop, still inside the outer)</span></div>
+<div>📋 Close: one summary <span class="tag">(after both loops)</span></div>
+</div>
+<p class="note">☁️ Example: a file-oversharing workflow.</p>
+</div>
+</div>
+<h2 style="margin-top:20px">📏 Nested-loop rules</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Rule</th><th>📖 Plain English</th></tr></thead><tbody id="nestRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-exc" hidden>
+<h2>⚠️ Exceptions: where the rule bends</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>⚠️ Exception</th><th>🔄 What changes</th><th>💡 Example</th></tr></thead><tbody id="excRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-score" hidden>
+<h2>🧮 Scoring workflows: start the total at 0</h2>
+<div class="two">
+<div><p style="margin-top:0">A running total is a tally sheet: there has to be a blank sheet with 0 on it before anyone adds a mark, or the first "add 1" fails or gives a wrong answer. Use it whenever a workflow adds things up across steps: a risk score from several sources, a count of bad results, a list of findings.</p>
+<p class="say">"Any time I add things up across steps, I start the total at zero first, the same way you'd put a blank tally sheet down before anyone makes a mark."</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Part</th><th>📝 What to do</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+</div>
+</div>
+
+<div class="pane" id="p-rules" hidden>
+<h2>📏 Rules of thumb</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Rule</th><th>📖 Plain English</th></tr></thead><tbody id="ruleRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-cust" hidden>
+<h2>🤝 Build one with a customer</h2>
+<div class="two">
+<ol class="plain" style="padding-left:22px">
+<li>📋 Ask how their analysts handle it today, step by step, or get their runbook.</li>
+<li>🗣️ Tell it back as a story (step 0) and confirm it with them.</li>
+<li>❓ Write each step as a question.</li>
+<li>🧱 Turn each question into a workflow step: every yes-or-no question becomes an If, every list handled one item at a time becomes a loop, every number a customer would tune becomes a variable, every outside call gets a "did the answer actually arrive?" check.</li>
+</ol>
+<p class="say">"The workflow is just the analyst's thinking, written down. I get the customer's runbook, tell it back as a story, turn each step into a question, and each question becomes a step. It keeps the customer in the conversation instead of watching me click."</p>
+</div>
 </div>
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
@@ -152,6 +241,60 @@ rows('sayRows',[
 ["⚡ Why does it matter?","\"A guard can't watch a thousand alarms a night. The smart home handles the cat walking past, so people focus on the real break-in.\""],
 ["🧠 What does AI add?","\"Classic automation follows the house rules exactly. AI agents are like a smart assistant that can investigate a strange noise on its own, while the rules still decide what's allowed.\""],
 ["🙋 What about trust?","\"For anything big, like boarding up the house, the smart home texts the owner first and waits. Small, reversible fixes happen instantly with an undo button.\""]]);
+rows('logicRows',[
+["0 🗣️ Story","What do I want to happen, in plain words?","(no step: the plan)","Routes, actions, who gets told. If I can't say it simply, I'm not ready to build it.","Before you build"],
+["1 ⚡ Trigger","What kicks it off?","Trigger (any)","Webhook from a SIEM or EDR · schedule · on-demand · app event (new sign-in, new file share)","Start"],
+["2 🎛️ Settings","What would a customer tune?","Variables","Thresholds (score ≥ 75) · time windows · chat channel · allow/block lists · scoring: total = 0, empty results list []","Start"],
+["3 ✅ Check","Is the input empty or broken?","If","Empty? Right format (valid IP, email, URL, hash)? Required field missing? → No: alert + exit (Failed)","Before the loop"],
+["4 🗂️ Group","Do I need piles (by user, account, host)?","Utility (group, filter, dedupe)","Group by user / account / host · filter noise · remove duplicates. Skip if there's one item.","Before the loop"],
+["5 🔁 Loop","Go through the piles one at a time","Loop","For each user · host · file · IP. Skip if there's one item. A loop can sit inside a loop: see 🔁 Nested loops.","Opens the loop"],
+["6 🔍 Look","What do I need to look up?","Integration step","Threat intel · identity provider · EDR · ticket history","Inside the loop"],
+["7 🧮 Pick","Which part of the answer do I need?","Utility / jq","Pull out a score · count matches · keep certain items · scoring: add 1 to the total","Inside the loop"],
+["8 ❓ Ask","Yes or no? (one If per question)","If (can chain) / Switch","Malicious? · Over the threshold? · VIP user? · Public?","Inside the loop"],
+["9 🚨 Act","What do I do about it? (automatic, or ask first?)","Action steps","Block user / IP · isolate host · revoke sessions · delete link · open ticket. See ⚖️ Act or ask.","Inside the loop"],
+["10 📣 Tell","Who needs to know? (after the action)","Chat / email / ticket","Alert the SOC after the action, so it only claims what happened","Inside the loop"],
+["11 🛡️ Catch","What if a step fails?","Retries / timeouts / failure path","Retry 3× · timeout · failure → alert a human. Never treat a failed lookup as \"safe\".","On every outside step"],
+["12 📋 Close","What's the result?","Return / Exit","One summary report after the loop · status Success / Failed","After the loop"]]);
+rows('nestRows',[
+["🏷️ Different item names","Each loop names its current item; the inner one needs its own name so steps point at the right thing."],
+["📍 Placement = how often it runs","Inside the inner loop runs users × files times; inside the outer runs once per user; after both runs once. Wrong spot = 5 alerts instead of 1."],
+["🔗 Outer item stays reachable","Inside the inner loop you can still point at the outer item to know whose file this is."],
+["🧺 Collect, then tell","Add each finding to a list inside the loops; send one message after them, not one per file."],
+["⏱️ Calls multiply","10 users × 50 files = 500 lookups: watch rate limits, add a delay or filter the list before the inner loop."],
+["🛑 Break out early","If one bad file is enough to act on the user, stop the inner loop and move to the next user."],
+["✅ Test both levels","Run with 2 users × 2 files and check every pass in the run log: green ≠ right."],
+["🧭 Keep it to two","Needing a third loop usually means a sub-workflow: let a helper handle the inner list and return a result."]]);
+rows('excRows',[
+["🙋 Human approval","Before Act, send buttons and wait for the SOC. Always set a timeout with a safe default.","\"Keep blocked / Restore access\"; no answer in 30 min → keep blocked"],
+["🧩 Sub-workflows (helpers)","Started by a parent, not its own event. Usually skips settings and input check. Does one job, returns a result.","\"Look up and normalize an IP\" called from a triage workflow"],
+["🔀 Parallel branches","Steps that don't depend on each other run side by side; steps that need an earlier result stay in order.","Two threat-intel lookups at the same time"],
+["⏱️ Rate limits","A wait inside the loop (or a long retry delay) so you don't hit the vendor's limit.","A free threat-intel tier allows a few lookups per minute"],
+["🧺 Collect after the loop","Gather every pass's results, then send one summary after the loop.","\"3 users checked, 1 blocked, 1 link removed\""],
+["🕐 Scheduled polling","A schedule trigger pulls a batch every run, so it skips what it already handled (last-seen time or IDs).","New sign-ins every hour, only since the last run"],
+["🛑 Break out early","Stop the loop as soon as you've found what you need.","First malicious IP found → stop and escalate"],
+["🔀 Switch instead of chained Ifs","One question with several answers stays tidy in a Switch-style step.","Low → log · Medium → chat · High → ticket + chat"],
+["⏳ Wait for a callback","The workflow pauses until another system replies, then continues.","Sandbox scan finishes · ticket gets approved"],
+["🧮 Scoring / running totals","Set the total in step 2; each check adds to it; read the result at the end.","Score starts at 0; each source that says \"bad\" adds 1"],
+["🎚️ On/off switches","A true/false variable per source + an If lets a customer switch a source off without touching the logic.","use_source_a = true, use_source_b = true"]]);
+rows('scoreRows',[
+["1️⃣ Settings (step 2)","Score → 0 · results basket → empty list [] · number of sources → count of sources switched on"],
+["2️⃣ Look + Pick (6–7)","Once per source: crossed its own threshold? add 1 → append its details to the basket"],
+["3️⃣ Ask (8)","Read the final score (or score ÷ sources) and compare to the cutoffs with Ifs"],
+["⚠️ Divide by zero","No source answered → sources = 0: guard it with an If first"],
+["⚠️ Failed lookup ≠ 0 points","An errored source didn't say \"clean\": track failures separately, alert and stop"],
+["⚠️ Not tuned","Thresholds are variables; starting values (0 and []) never change"]]);
+rows('ruleRows',[
+["🗣️ Story first","If I can't say it in plain words, I'm not ready to build it."],
+["🎛️ Variable = setting","If a customer would set it differently, it's a variable. What changes every run (users, files, IPs) is data. Fixed vendor facts aren't settings."],
+["❓ Every yes/no gets an If","One If per question; a several-answer question can be a Switch."],
+["🔁 Group → loop","Once data is in piles, loop through them. Steps that need the item sit inside the loop's box."],
+["1️⃣ One item","No group, no loop."],
+["📋 List + one-item step = loop","It can happen again later (a file loop inside a user loop)."],
+["🔀 Parallel only when independent","Several lookups at once, yes. A step that needs an earlier result stays in order (block → revoke). Checks that can stop the run go in a line."],
+["🔍 Lookup fetches, utility filters","jq can't reach other systems; it only works on data you already have."],
+["🎯 Proportionate response","Risky file → fix the file; risky user → contain the user."],
+["📍 Placement is logic","Where a step sits decides how often it runs."],
+["✅ Green ≠ right","Check each loop pass in the run log, and test with good AND empty data."]]);
 const tabs=document.getElementById('tabs');
 const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);try{localStorage.setItem('soarHouseTab',p)}catch(e){}};
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)openTab(t.dataset.p)});

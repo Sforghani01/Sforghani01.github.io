@@ -29,6 +29,7 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
   .card h3{margin:0 0 6px;font-size:1.05rem}
   .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .inside{margin:8px 0 0!important;font-size:.85rem!important;color:var(--ink)!important}
   .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-top:10px}
   .tag.live{color:var(--accent2);border-color:var(--accent2)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -41,7 +42,7 @@
   .viewbar{display:none;font-size:.95rem;font-weight:400;white-space:nowrap}
   .sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
   .sechead > h2{margin:0;line-height:1.2}
-  .solo .viewbar{line-height:1;padding-bottom:2px}
+  .solo .viewbar{line-height:1;padding-bottom:0;position:relative;top:8px}
   .solo .viewbar{display:flex}
   .solo section{border-top:0;padding-top:24px}
   .sechead > h2{cursor:pointer}
@@ -111,21 +112,19 @@
 <section id="study">
   <h2>🏠 Study Pages</h2>
   <div class="grid">
-    <a class="card" href="study/troubleshooting/" style="color:inherit;text-decoration:none"><h3>🛠️ Troubleshooting Playbook</h3><p>One master flow plus 13 topic flows (Kerberos, DNS, Linux, Windows, SSO, API, SOAR, Kubernetes and more), each with a Say it line.</p><span class="tag live">🟢 Live: open it ➡️</span></a>
-    <a class="card" href="study/soar-house/" style="color:inherit;text-decoration:none"><h3>🏠 SOAR House Analogy</h3><p>SOAR (Security Orchestration, Automation and Response) as a smart-home brain: EDR, NDR, SIEM and integrations in one picture.</p><span class="tag live">🟢 Live: open it ➡️</span></a>
-    <div class="card"><h3>🛡️ MITRE ATT&amp;CK</h3><p>The 15 tactics as a thief's route through a house, plus the Cyber Kill Chain.</p><span class="tag">⏳ Coming soon</span></div>
+    <a class="card" href="study/troubleshooting/" style="color:inherit;text-decoration:none"><h3>🛠️ Troubleshooting Playbook</h3><p>One master flow plus 15 topic flows, each with 🧩 Basics, 🛠️ Steps and ⌨️ Commands, and a Say it line.</p><p class="inside">📂 Inside: 🎟️ Kerberos · 🧭 DNS · 🐧 Linux · 🪟 Windows · 🔐 PAM rotation · 🌉 AD bridging · 📇 LDAP · ☁️ Cloud · 📜 TLS · 🔑 SSO · 🌐 API · ⚙️ SOAR · ☸️ Kubernetes · 🧾 JSON · 🏢 ERP</p><span class="tag live">🟢 Live: open it ➡️</span></a>
+    <a class="card" href="study/soar-house/" style="color:inherit;text-decoration:none"><h3>🏠 SOAR House Analogy &amp; Logic</h3><p>SOAR (Security Orchestration, Automation and Response) as a smart-home brain, plus the logic behind any workflow.</p><p class="inside">📂 Inside: 🏠 House pictures · 🚉 12 steps · 🧠 Logic · 🔁 Nested loops (🍎 fruit box) · ⚠️ Exceptions · 🧮 Scoring</p><span class="tag live">🟢 Live: open it ➡️</span></a>
+    <div class="card"><h3>🏠 MITRE ATT&amp;CK House Analogy</h3><p>The 15 tactics as a thief's route through a house, plus the Cyber Kill Chain.</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🏠 CI/CD House Analogy</h3><p>Building an app = building a house: repos, packages, pipelines and supply-chain attacks.</p><span class="tag">⏳ Coming soon</span></div>
-    <div class="card"><h3>🏠 Containers + Kubernetes</h3><p>Kubernetes as an apartment complex: pods, security and common errors.</p><span class="tag">⏳ Coming soon</span></div>
-    <div class="card"><h3>🧾 JSON Basics</h3><p>Data types, syntax rules, sample payloads and jq, in plain English.</p><span class="tag">⏳ Coming soon</span></div>
-    <div class="card"><h3>🏢 ERP Security Basics</h3><p>ERP (Enterprise Resource Planning) modules, attacks and controls as a floor plan.</p><span class="tag">⏳ Coming soon</span></div>
+    <div class="card"><h3>🏠 Containers + Kubernetes House Analogy</h3><p>Kubernetes as an apartment complex: pods, security and common errors.</p><span class="tag">⏳ Coming soon</span></div>
   </div>
 </section>
 
 <section id="cheatsheets">
   <h2>📚 Cheat Sheets</h2>
   <div class="grid">
-    <a class="card" href="cheatsheets/linux/" style="color:inherit;text-decoration:none"><h3>🐧 Linux</h3><p>Everyday commands for files, processes, logs, networking and permissions.</p><span class="tag live">🟢 Live: open it ➡️</span></a>
-    <div class="card"><h3>🪟 Windows</h3><p>PowerShell and CMD commands for services, event logs, networking and users.</p><span class="tag">⏳ Coming soon</span></div>
+    <a class="card" href="cheatsheets/linux/" style="color:inherit;text-decoration:none"><h3>🐧 Linux</h3><p>Everyday commands for files, processes, logs, networking and permissions.</p><p class="inside">📂 Inside: 🐧 Linux · 🐚 Bash</p><span class="tag live">🟢 Live: open it ➡️</span></a>
+    <div class="card"><h3>🪟 Windows</h3><p>CMD commands for services, event logs, networking and users.</p><p class="inside">📂 Inside: 🪟 Windows · ⚡ PowerShell · 🗄️ SQL</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🐍 Python</h3><p>The basics for reading scripts: data types, loops, requests and JSON.</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🌐 API</h3><p>REST verbs, headers, auth (API keys, OAuth, tokens) and HTTP status codes.</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>⚙️ SOAR</h3><p>Triggers, references, jq, loops and conditions for security automation.</p><span class="tag">⏳ Coming soon</span></div>

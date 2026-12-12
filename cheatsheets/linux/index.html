@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>🐧 Linux Cheat Sheet | Sol Forghani</title>
+<title>🐧 Linux + 🐚 Bash Cheat Sheet | Sol Forghani</title>
 <meta name="description" content="Linux basics and 70 everyday commands for troubleshooting a customer's Linux server: files, permissions, users, services, logs, network, DNS, SSH, AD, LDAP and SQL Server on Linux.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -35,16 +35,18 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to all cheat sheets</a><a href="../../">🚀 Home</a></nav>
-<h1>🐧 Linux Cheat Sheet</h1>
+<h1>🐧 Linux Cheat Sheet <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 🐚 Bash</span></h1>
 <p class="sub">🧰 The Linux commands for troubleshooting a customer's Linux server. Every command here is 🐧 Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax: know one command per problem and look the rest up on the job.</p>
 <div class="flow">🧭 Look around → 👤 Check the user → ⚙️ Check the service → 📜 Read the logs → 🌐 Test the network → 🛠️ Fix (chmod / restart) → ✅ Verify</div>
 <div class="flow">💬 Say it: "📶 Can I reach it (ping) → 🚪 is the port open (nc -zv) → ⚙️ is the service up (systemctl status) → 📜 what do the logs say (journalctl, /var/log/secure)."</div>
 
-<div class="tools" style="margin-top:6px"><input id="q" type="search" placeholder="🔍 Search Basics and Commands (e.g. sudoers, sshd, denied, DNS)" aria-label="Search Basics and Commands"></div>
+<div class="tools" style="margin-top:6px"><input id="q" type="search" placeholder="🔍 Search every tab (e.g. sudoers, sshd, denied, DNS, cron)" aria-label="Search every tab"></div>
 <p class="count" id="bcount"></p>
 <div class="tabs" role="tablist" id="tabs">
 <button class="tab" role="tab" data-p="basics" aria-selected="true">🧩 Basics</button>
 <button class="tab" role="tab" data-p="cmd" aria-selected="false">⌨️ Commands</button>
+<button class="tab" role="tab" data-p="bbasics" aria-selected="false">🐚 Bash Basics</button>
+<button class="tab" role="tab" data-p="bcmd" aria-selected="false">🐚 Bash Commands</button>
 </div>
 
 <div class="pane" id="p-basics">
@@ -56,6 +58,16 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="tools" id="chips"></div>
 <p class="count" id="count"></p>
 <div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-bbasics" hidden>
+<p class="sub">📜 #!/bin/bash → 🔐 chmod +x → 🔤 variables &amp; $1 → 🔗 pipes &amp; redirects → ✅ exit codes → 🔁 if / for → ⏰ cron → 🗝️ secrets from the vault at runtime</p>
+<div class="scroll"><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th class="hide-sm">🗝️ Why it matters</th></tr></thead><tbody id="bbrows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-bcmd" hidden>
+<p class="sub">🐚 Bash is Linux's scripting language, the way PowerShell is on Windows.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command / syntax</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="bcrows"></tbody></table></div>
 </div>
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
@@ -154,6 +166,50 @@ const B=[
 ["🔁 Log rotation (logrotate)","Old logs get renamed and compressed (secure-20261212, syslog.1.gz) so the disk doesn't fill up","If the error is older than today, look in the rotated files too.","The line you need may be in last week's file"],
 ["🔢 chmod 700 / 600","700 = only the owner can open the folder · 600 = only the owner can read the file","SSH refuses keys if ~/.ssh isn't 700 and authorized_keys isn't 600.","#1 cause of key login failures"],
 ["🌐 Apache / Nginx","The Linux web servers that host web apps: the Linux counterpart of IIS on Windows (systemctl status apache2 / httpd / nginx)","Apache and Nginx are the Linux web servers, the same job IIS does on Windows.","Web server down = the site or API is down"]];
+const BB=[
+["🐚 Bash (the shell)","The command-line language Linux uses: type commands, or save them in a script","Bash is Linux's command line and scripting language, the way PowerShell is on Windows.","Most Linux automation is Bash"],
+["📜 Script + shebang (#!/bin/bash)","A text file of commands; the first line tells Linux which program runs it","A script is saved commands, and the shebang line says Bash should run it.","Wrong first line = 'bad interpreter' error"],
+["🔐 Execute permission (chmod +x)","A script won't run until it's marked executable","If a script says Permission denied, it usually just needs chmod +x.","#1 reason a script won't run"],
+["🔤 Variables + arguments ($1)","Named values; $1, $2 are what you pass in when you run the script","Arguments let one script check whatever server I pass it.","One script, any server"],
+["🔗 Pipes + redirects (| > >>)","A pipe sends output into the next command; > writes it to a file, >> adds to the end","Pipes chain small tools together, and redirects save the output.","How Linux tools combine"],
+["✅ Exit code ($?)","Every command returns 0 for success, anything else for failure","Exit code 0 means it worked, and the script decides what to do next from it.","Scripts react to failures"],
+["✂️ Text tools (grep · awk · cut · sed)","Small tools that search lines, pull out columns and replace text","grep finds it, awk and cut pull it out, sed changes it.","Read big logs fast"],
+["🔁 Logic (if · for · while · functions)","Decide, repeat, and reuse steps","A for loop runs the same check on every server.","Scale and logic"],
+["⏰ cron","Linux's scheduler: runs scripts at set times (crontab -e)","cron runs scripts on a schedule, and old cron jobs often hide hard-coded passwords.","Hidden credentials in scheduled jobs"],
+["🌱 Environment variables (export)","Values set outside the script that it can read","Secrets go in the environment or come from the vault, never typed into the script.","Keeps secrets out of scripts and Git"],
+["🗝️ Secrets at runtime (curl + REST API)","The script calls the vault's API to get the password when it runs","The script asks the vault for the password at runtime, so nothing is hard-coded.","Removes hard-coded passwords"],
+["🐞 Debug mode (bash -x)","Prints each line as it runs","bash -x shows me exactly which line breaks.","Fastest way to find the failing step"]];
+const BC=[
+["🧱 Basics","#!/bin/bash","First line: tells Linux to run the file with Bash","Every script starts with it"],
+["🧱 Basics","chmod +x script.sh · ./script.sh","Make runnable · run it","Run a script"],
+["🧱 Basics","bash script.sh","Run without chmod","Quick test"],
+["🧱 Basics","name=\"sol\" · echo \"$name\"","Set a variable (no spaces around =) · print it","Hold a value"],
+["🧱 Basics","$1 $2 …","Arguments passed to the script","./check.sh server01"],
+["🧱 Basics","$? (0 = success)","Exit code of the last command","Did that command work?"],
+["🧱 Basics","# comment","Note Bash ignores","Explain the script"],
+["🔗 Pipes & redirects","cmd | grep error","Send output into the next command","Filter output"],
+["🔗 Pipes & redirects","cmd > file · cmd >> file","Write (overwrite) · append output to a file","Save results or logs"],
+["🔗 Pipes & redirects","cmd 2>&1","Send errors to the same place as output","Capture errors in a log"],
+["🔗 Pipes & redirects","cmd1 && cmd2 · cmd1 || cmd2","Run next only if success · only if it failed","Chain steps safely"],
+["✂️ Text tools","grep -i word file","Find lines with a word","Search logs"],
+["✂️ Text tools","awk '{print $1}' file","Print a column","Pull usernames or IPs out of a log"],
+["✂️ Text tools","cut -d: -f1 /etc/passwd","Split by a character, keep one field","List all local users"],
+["✂️ Text tools","sed 's/old/new/' file","Find and replace text","Edit configs in a script"],
+["✂️ Text tools","sort | uniq -c · wc -l","Count duplicates · count lines","Top failed-login IPs"],
+["🔁 Logic","if [ -f file ]; then …; fi","Decide (here: does the file exist?)","Only act when needed"],
+["🔁 Logic","for s in s1 s2 s3; do …; done","Loop over a list","Same check on many servers"],
+["🔁 Logic","while read line; do …; done < file","Loop over each line of a file","Process a server list"],
+["🔁 Logic","check() { …; }","A function","Reuse steps"],
+["⏰ Scheduling","crontab -e · crontab -l","Edit · list scheduled jobs","Run scripts automatically"],
+["⏰ Scheduling","0 2 * * * /path/job.sh","Cron format: minute hour day month weekday → here 2:00 AM daily","Nightly jobs; cron jobs can hide hard-coded passwords"],
+["🗝️ APIs & secrets","export TOKEN=\"…\"","Environment variable","Keep secrets out of the script"],
+["🗝️ APIs & secrets","curl -s -H \"Authorization: Bearer $TOKEN\" https://vault/api/secrets/42","Calls the vault's REST API","Pull the password at runtime"],
+["🗝️ APIs & secrets","… | jq '.items'","Parses JSON output","Read API responses"],
+["🛠️ Troubleshooting","bash -x script.sh","Runs the script showing every step","See exactly where it breaks"],
+["🛠️ Troubleshooting","set -e","Stop the script on the first error","Avoid half-finished runs"],
+["🛠️ Troubleshooting","'Permission denied'","Script isn't executable","chmod +x script.sh"],
+["🛠️ Troubleshooting","'command not found'","Tool not installed or not in PATH","which tool · echo $PATH · install it"],
+["🛠️ Troubleshooting","'bad interpreter: ^M'","File saved with Windows line endings","dos2unix script.sh"]];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const cats=['🔎 All',...new Set(C.map(r=>r[0]))];
 let cat='🔎 All';
@@ -169,7 +225,11 @@ const bt=document.getElementById('brows'),bc=document.getElementById('bcount');
 const drawB=()=>{const t=q.value.trim().toLowerCase();const r=B.filter(x=>!t||x.join(' ').toLowerCase().includes(t));
 bt.innerHTML=r.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td></tr>`).join('')||'<tr><td colspan="4">🤷 No matches in Basics</td></tr>';
 const n=C.filter(x=>(cat==='🔎 All'||x[0]===cat)&&(!t||x.join(' ').toLowerCase().includes(t))).length;
-bc.textContent=t?`🔎 "${q.value.trim()}": 🧩 ${r.length} in Basics · ⌨️ ${n} in Commands`:''};
+const hit=x=>!t||x.join(' ').toLowerCase().includes(t);
+const rb=BB.filter(hit),rc=BC.map((x,i)=>[i+1,...x]).filter(hit);
+document.getElementById('bbrows').innerHTML=rb.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td></tr>`).join('')||'<tr><td colspan="4">🤷 No matches in Bash Basics</td></tr>';
+document.getElementById('bcrows').innerHTML=rc.map(x=>`<tr><td>${x[0]}</td><td class="cat">${x[1]}</td><td><code>${esc(x[2])}</code></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches in Bash Commands</td></tr>';
+bc.textContent=t?`🔎 "${q.value.trim()}": 🧩 ${r.length} in Basics · ⌨️ ${n} in Commands · 🐚 ${rb.length} in Bash Basics · 🐚 ${rc.length} in Bash Commands`:''};
 q.addEventListener('input',drawB);drawB();
 const tabs=document.getElementById('tabs');
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});

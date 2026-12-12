@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>🛠️ Troubleshooting Playbook | Sol Forghani</title>
-<meta name="description" content="One master troubleshooting flow and 13 topic flows (Kerberos, DNS, Linux, Windows, PAM rotation, AD bridging, LDAP, cloud access, TLS, SSO, API, SOAR, Kubernetes), each with a Say it line and a memory hook.">
+<meta name="description" content="One master troubleshooting flow and 15 topic flows (Kerberos, DNS, Linux, Windows, PAM rotation, AD bridging, LDAP, cloud access, TLS, SSO, API, SOAR, Kubernetes, JSON, ERP), each with a Say it line and a memory hook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
@@ -47,7 +47,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#study">⬅️ 🏠 Back to all study pages</a><a href="../../">🚀 Home</a></nav>
 <h1>🛠️ Troubleshooting Playbook</h1>
-<p class="sub">🧭 How I troubleshoot any customer issue. One 👑 master flow that never changes, then 13 topic flows where only the middle step (⚙️ Config / Auth / Network) changes. Open a topic for its 🧩 Basics, 🛠️ Steps and ⌨️ Commands. Study the process, not the commands. 🪟 = Windows · 🐧 = Linux.</p>
+<p class="sub">🧭 How I troubleshoot any customer issue. One 👑 master flow that never changes, then 15 topic flows where only the middle step (⚙️ Config / Auth / Network) changes. Open a topic for its 🧩 Basics, 🛠️ Steps and ⌨️ Commands. Study the process, not the commands. 🪟 = Windows · 🐧 = Linux.</p>
 
 <section class="master" id="master"></section>
 
@@ -69,6 +69,7 @@ const block=f=>{const id='t'+(uid++);const tabs=[];
  if(f.basics.length)tabs.push(['🧩 Basics',table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics)]);
  if(f.steps.length)tabs.push(['🛠️ Steps',table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps)]);
  if(f.cmds.length)tabs.push(['⌨️ Commands',table(['⌨️ Command','🎯 What it does','🗝️ When to use'],f.cmds,0)]);
+ if(f.auto&&f.auto.length)tabs.push(['🤖 Automation',table(['⚡ Trigger','🔍 Check → 🚨 Act','📣 Tell'],f.auto)]);
  const t=tabs.length?`<div class="ttabs" role="tablist">${tabs.map((x,i)=>`<button class="ttab" role="tab" data-g="${id}" data-i="${i}" aria-selected="${i===0}">${x[0]}</button>`).join('')}</div>${tabs.map((x,i)=>`<div class="tpane" data-g="${id}" data-i="${i}"${i?' hidden':''}>${x[1]}</div>`).join('')}`:'';
  return `<div class="flow">${esc(f.flow)}</div><p class="say">💡 Say it: "${esc(f.say)}"</p><span class="hook">🧠 ${esc(f.hook)}</span>${t}`};
 const m=F[0];
