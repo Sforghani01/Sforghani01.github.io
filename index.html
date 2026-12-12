@@ -85,7 +85,7 @@
     <a class="btn" id="resumeBtn" href="Sol_Resume.pdf" target="_blank" hidden>📄 Resume (PDF)</a>
     <a class="btn" href="#certs">🎓 Certifications</a>
     <a class="btn" href="#projects">☁️ Projects</a>
-    <a class="btn" href="#study">🏠 Study Pages</a>
+    <a class="btn" href="#study">🏠 Study Pages / Analogies</a>
     <a class="btn" href="#cheatsheets">📚 Cheat Sheets</a>
   </div>
   </div>
@@ -116,16 +116,20 @@
   <h2>☁️ Projects</h2>
   <div class="grid">
     <div class="card"><h3>🐙 This site</h3><p>Built with plain HTML and hosted free on GitHub Pages: study pages, a troubleshooting playbook and cheat sheets.</p><span class="tag live">🟢 Live</span></div>
+    <div class="card"><h3>⚙️ SOAR Workflows I Designed</h3><p>Two security automation workflows, built from the analyst's runbook with the 12-step method.</p><p class="inside">☁️ <b>File oversharing response:</b> groups sharing events by user, then a loop inside a loop (users → files). Flags a burst of public links, removes risky links on its own, and gives the SOC a one-click undo.<br>🌐 <b>IP threat triage:</b> checks the IP is valid and public, asks two threat-intel sources side by side, scores the votes, and routes malicious / suspicious / low. A failed lookup is never treated as safe.</p><span class="tag live">✅ Done</span> <a class="tag" href="study/soar-house/">🏠 See the logic ➡️</a></div>
+    <div class="card"><h3>🧩 Supply-Chain Security Support Exercises</h3><p>Six hands-on troubleshooting cases with a software supply-chain security scanner, each written up as a customer reply with root cause, fix and re-scan proof.</p><p class="inside">🐍 Wrong dependency versions in a Python scan (versions that don't exist, a version conflict) · 🐹 A missing Go dependency · 🦊 A failing GitLab CI pipeline · 🐙 Setting up the scan in GitHub Actions · 🔍 Reachability scans: standard vs deep · 🩹 Fixing reachable critical CVEs<br>📊 Plus a quarterly health check deck for a sample customer.</p><span class="tag live">✅ Done</span></div
+>
     <div class="card"><h3>🔶 AWS Cloud Lab</h3><p>AWS free-tier account set up for hands-on cloud practice. Labs and write-ups coming.</p><span class="tag live">🟢 Started</span></div>
     <div class="card"><h3>🔷 Azure Lab</h3><p>Next up: Entra ID, Conditional Access and Microsoft Sentinel.</p><span class="tag">🗓️ Planned</span></div>
   </div>
 </section>
 
 <section id="study">
-  <h2>🏠 Study Pages</h2>
+  <h2>🏠 Study Pages / Analogies</h2>
   <div class="grid">
     <a class="card" href="study/troubleshooting/" style="color:inherit;text-decoration:none"><h3>🛠️ Troubleshooting Playbook</h3><p>One master flow plus 15 topic flows, each with 🧩 Basics, 🛠️ Steps and ⌨️ Commands, and a Say it line.</p><p class="inside">📂 Inside: 🎟️ Kerberos · 🧭 DNS · 🐧 Linux · 🪟 Windows · 🔐 PAM rotation · 🌉 AD bridging · 📇 LDAP · ☁️ Cloud · 📜 TLS · 🔑 SSO · 🌐 API · ⚙️ SOAR · ☸️ Kubernetes · 🧾 JSON · 🏢 ERP</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <a class="card" href="study/soar-house/" style="color:inherit;text-decoration:none"><h3>🏠 SOAR House Analogy &amp; Logic</h3><p>SOAR (Security Orchestration, Automation and Response) as a smart-home brain, plus the logic behind any workflow.</p><p class="inside">📂 Inside: 🏠 House pictures · 🚉 12 steps · 🧠 Logic · 🔁 Nested loops (🍎 fruit box) · ⚠️ Exceptions · 🧮 Scoring</p><span class="tag live">🟢 Live: open it ➡️</span></a>
+    <a class="card" href="study/osi-house/" style="color:inherit;text-decoration:none"><h3>🏢 OSI House Analogy</h3><p>The 7 network layers as a seven-floor building: what each floor does, what breaks there, and the command that proves it.</p><p class="inside">📂 Inside: 🏢 Building picture · 🗺️ Building map · 🛠️ Troubleshoot bottom-up · 🎤 Say it</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <div class="card"><h3>🏠 MITRE ATT&amp;CK House Analogy</h3><p>The 15 tactics as a thief's route through a house, plus the Cyber Kill Chain.</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🏠 CI/CD House Analogy</h3><p>Building an app = building a house: repos, packages, pipelines and supply-chain attacks.</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🏠 Containers + Kubernetes House Analogy</h3><p>Kubernetes as an apartment complex: pods, security and common errors.</p><span class="tag">⏳ Coming soon</span></div>
@@ -141,7 +145,7 @@
     <a class="card" href="cheatsheets/api/" style="color:inherit;text-decoration:none"><h3>🌐 API</h3><p>REST verbs, headers, auth (API keys, OAuth, tokens) and HTTP status codes.</p><p class="inside">📂 Inside: 🌐 API · 🧾 JSON · 🧠 Practice quiz</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <a class="card" href="cheatsheets/soar/" style="color:inherit;text-decoration:none"><h3>⚙️ SOAR</h3><p>Triggers, references, jq, loops and conditions for security automation.</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <div class="card"><h3>☁️ Cloud</h3><p>AWS, Azure and Google Cloud basics: IaaS, PaaS, SaaS, IAM and storage.</p><span class="tag">⏳ Coming soon</span></div>
-    <div class="card"><h3>🌐 OSI Model</h3><p>The 7 layers in plain English, with what breaks at each one.</p><span class="tag">⏳ Coming soon</span></div>
+    <a class="card" href="cheatsheets/osi/" style="color:inherit;text-decoration:none"><h3>🌐 OSI Model</h3><p>The 7 layers in plain English, with what breaks at each one.</p><p class="inside">📂 Inside: 🧩 Networking Basics · 🧱 The 7 Layers · 🔌 Important Ports</p><span class="tag live">🟢 Live: open it ➡️</span></a>
   </div>
 </section>
 
