@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌐 API + 🧾 JSON Cheat Sheet | Sol Forghani</title>
+<meta name="description" content="API basics and 35 quick-reference lines (curl, PowerShell, auth, status codes, troubleshooting, tools), plus a JSON tab: types, syntax rules, jq paths and validation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.chip{background:#11161f;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+.cat{white-space:nowrap}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.qz{background:#11161f;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.qz h3{margin:0 0 10px;font-size:17px}
+.qz .opts{display:grid;gap:8px}
+.qz button.o{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:15px;padding:9px 12px;cursor:pointer;min-height:44px}
+.qz button.o:hover{background:#24303f}
+.qz button.o.right{background:#1f4a3a;border-color:#6fd49a}.qz button.o.wrong{background:#4a2626;border-color:#f08a7a}
+.qz .ex{margin:10px 0 0;color:var(--mut)}.qz .ex b{color:var(--ink)}
+.qz .hint{background:none;border:0;color:var(--blue2);font:inherit;font-size:14px;cursor:pointer;padding:6px 0 0}
+.score{font-weight:700;margin:4px 0 12px}
+#qreset{background:none;border:0;color:var(--blue2);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to all cheat sheets</a><a href="../../">🚀 Home</a></nav>
+<h1>🌐 API Cheat Sheet <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 🧾 JSON · 🧠 Practice quiz</span></h1>
+<p class="sub">🌐 The API commands you run when a customer's integration or script fails: test the call, read the status code, find the layer that broke. 🪟 = Windows · 🐧 = Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax.</p>
+<div class="flow">🌐 URL + 🔤 method + 🧾 headers + 📦 body → 🔐 auth (key or token) → 📟 status code tells you where it broke → 🧪 reproduce in curl or Postman → 🛠️ fix the one layer that failed</div>
+<div class="flow">💬 Say it: "4xx is my request, 5xx is their server. 401 is who you are, 403 is what you're allowed to do. I reproduce it in curl to take the script out of the picture."</div>
+<p class="sub">🔗 Related: 🛠️ <a href="../../study/troubleshooting/">Troubleshooting Playbook</a> (🌐 API and 🧾 JSON flows) · ⚙️ <a href="../soar/">SOAR cheat sheet</a></p>
+
+<div class="tools" style="margin-top:6px"><input id="q" type="search" placeholder="🔍 Search every tab (e.g. 401, token, jq, comma)" aria-label="Search every tab"></div>
+<p class="count" id="bcount"></p>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="basics" aria-selected="true">🧩 Basics</button>
+<button class="tab" role="tab" data-p="cmd" aria-selected="false">⌨️ Commands</button>
+<button class="tab" role="tab" data-p="json" aria-selected="false">🧾 JSON</button>
+<button class="tab" role="tab" data-p="quiz" aria-selected="false">🧠 Practice quiz</button>
+</div>
+
+<div class="pane" id="p-basics">
+<p class="sub">📍 Endpoint + 🔤 method + 🧾 headers + 📦 body → 🔐 auth → 📟 status code → 📄 JSON response</p>
+<div class="scroll"><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th class="hide-sm">🗝️ Why it matters</th></tr></thead><tbody id="brows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-cmd" hidden>
+<div class="tools" id="chips"></div>
+<p class="count" id="count"></p>
+<div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command / syntax</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-json" hidden>
+<p class="sub">🧾 JSON is keys and values: <b>{ } objects</b> and <b>[ ] lists</b>. Every level you open is one more dot in the path.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Example</th><th>🎯 What it means</th><th>🗝️ When to use</th></tr></thead><tbody id="jrows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-quiz" hidden>
+<p class="sub">🧠 Five questions on how an integration breaks. Pick an answer to see why. 🔁 <button class="hint" id="qreset">Start over</button></p>
+<p class="score" id="qscore"></p>
+<div id="quiz"></div>
+</div>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+
+<script>
+{
+const C=[["🧱 Basics", "REST API = URL + method + headers + body", "How apps talk to each other over HTTP", "Check every API issue in order: right URL? method? auth? body?"], ["🧱 Basics", "GET · POST · PUT · PATCH · DELETE", "Read · create · replace · update part · remove", "405 Method Not Allowed = wrong verb"], ["🧱 Basics", "{\"key\": \"value\"}", "JSON: the format most APIs send and receive", "Missing or extra comma or quote = 400 Bad Request"], ["🧱 Basics", "https://host/api/v1/users", "Endpoint: the address of one resource", "404 = wrong path, API version, or base URL"], ["💻 curl", "curl https://host/api/v1/health (🪟🐧)", "Simple GET: is the API up?", "First test; takes the customer's script out of the picture"], ["💻 curl", "curl -i URL (🪟🐧)", "Shows response headers + body", "See the status code and rate-limit headers"], ["💻 curl", "curl -v URL (🪟🐧)", "Verbose: DNS, TLS handshake, headers sent", "Where does it fail: DNS, connect, TLS, or auth?"], ["💻 curl", "curl -H \"Authorization: Bearer $TOKEN\" URL (🪟🐧)", "Sends a token in the header", "401: is the token being sent at all?"], ["💻 curl", "curl -X POST URL -H \"Content-Type: application/json\" -d '{\"name\":\"test\"}' (🪟🐧)", "Sends a JSON body", "415 Unsupported Media Type = missing Content-Type"], ["💻 curl", "curl -k URL (🪟🐧)", "Skips the certificate check (test only)", "Works with -k but not without = cert or proxy trust issue"], ["💻 curl", "curl --proxy http://proxy:8080 URL (🪟🐧)", "Sends the call through a proxy", "Corporate proxy blocking or inspecting traffic"], ["💻 curl", "curl -s URL | jq . (🐧)", "Pretty-prints JSON with jq", "Read a messy API response"], ["💻 curl", "curl -o /dev/null -s -w \"%{http_code} %{time_total}\n\" URL (🐧)", "Prints only the status code and total time", "\"The API is slow\": measure it"], ["⚡ PowerShell", "Invoke-RestMethod -Uri $url -Headers @{Authorization=\"Bearer $token\"} (🪟)", "Calls an API and returns objects", "Windows customer without curl or Postman"], ["⚡ PowerShell", "Invoke-WebRequest -Uri $url (🪟)", "Raw response with StatusCode and Headers", "When you need the status code and headers"], ["⚡ PowerShell", "[Net.ServicePointManager]::SecurityProtocol = 'Tls12' (🪟)", "Forces TLS 1.2 in older PowerShell 5.1", "\"Could not create SSL/TLS secure channel\""], ["⚡ PowerShell", "Test-NetConnection host -Port 443 (🪟)", "Is port 443 reachable?", "Firewall problem vs. app problem"], ["🔐 Auth", "X-API-Key: <key>", "Static API key sent in a header", "Wrong header name or extra spaces = 401"], ["🔐 Auth", "Authorization: Bearer <token>", "Short-lived OAuth 2.0 access token", "Expired token = 401; get a new one"], ["🔐 Auth", "POST /oauth2/token (grant_type=client_credentials)", "Gets a token with client ID + client secret", "Token call fails = wrong client ID, secret, or scope"], ["🔐 Auth", "Decode the JWT (jwt.io)", "Shows the token's expiry (exp), scopes and audience", "403 = valid token, missing scope or role"], ["📟 Status codes", "200 OK · 201 Created · 204 No Content", "Success", "204 has an empty body; not an error"], ["📟 Status codes", "400 Bad Request", "Body or parameters are wrong", "Validate the JSON and required fields"], ["📟 Status codes", "401 Unauthorized", "Missing, bad, or expired credentials", "Check the token, header name, and expiry"], ["📟 Status codes", "403 Forbidden", "Logged in, but not allowed", "Check role, permissions, IP allowlist"], ["📟 Status codes", "404 Not Found", "Wrong URL, or the object doesn't exist", "Check base URL, API version, and the ID"], ["📟 Status codes", "429 Too Many Requests", "Rate limited", "Read Retry-After; add backoff to the script"], ["📟 Status codes", "500 · 502 · 503 · 504", "Server or gateway errors", "5xx = vendor side or load balancer; grab the request ID and escalate"], ["🛠️ Troubleshooting", "Reproduce the call in curl or Postman", "Takes the customer's code out of the picture", "Works in curl but not in the script = script bug"], ["🛠️ Troubleshooting", "SSL certificate problem: unable to get local issuer certificate", "Cert not trusted (often an SSL-inspecting proxy)", "Add the proxy's root CA; don't leave -k on"], ["🛠️ Troubleshooting", "Timeout · Connection refused", "Network, DNS, or firewall", "nslookup host · Test-NetConnection host -Port 443 🪟 · nc -zv host 443 🐧"], ["🛠️ Troubleshooting", "?page=2&limit=100 · next link", "Pagination: results come back in pages", "\"Data is missing\" = script only read page 1"], ["🛠️ Troubleshooting", "X-Request-ID / correlation ID header", "Unique ID for each call", "Give it to support to find the server logs"], ["🧰 Tools", "Postman", "App to build, save and share API calls", "Send the customer a collection to reproduce the issue"], ["🧰 Tools", "Swagger / OpenAPI docs", "Interactive docs for every endpoint", "Check the exact endpoint, required fields and scopes"]];
+const B=[["🌐 API (Application Programming Interface)", "A way for one app to ask another app for data or actions", "An API is how tools talk to each other without a person clicking.", "Every integration (SIEM, ticketing, scripts) runs on APIs"], ["🔁 REST (Representational State Transfer)", "The common style of web API: URLs + HTTP methods + JSON", "Most APIs today are REST: a URL, a method, and JSON back.", "What most security and cloud tools use"], ["📍 Endpoint", "The URL of one resource, e.g. /api/v1/users/12", "The endpoint is the address; a wrong one gives a 404.", "404 = wrong path or version"], ["🔤 HTTP methods", "GET read · POST create · PUT replace · PATCH update part · DELETE remove", "The method is the verb: GET reads, POST creates.", "405 = wrong verb"], ["🧾 Headers", "Extra info sent with the call: auth, content type, request ID", "Headers carry who I am and what I'm sending.", "Missing Content-Type = 415"], ["📄 JSON (JavaScript Object Notation)", "Text format of key: value pairs most APIs send and receive", "JSON is the language APIs answer in.", "Bad JSON = 400 Bad Request"], ["🔑 API key", "A static secret sent in a header", "An API key is a password for a script, so it gets vaulted and rotated.", "Long-lived; leaks in code and repos"], ["🎟️ OAuth 2.0 token (Open Authorization)", "Short-lived access token from client ID + client secret", "The secret buys a short-lived token, and the token gets you in.", "Expired token = 401"], ["🪪 JWT (JSON Web Token)", "A token you can decode to see expiry, scopes, audience", "Decoding the JWT shows why a 403 happens: a missing scope.", "403 = valid token, missing scope"], ["📟 Status code families", "2xx success · 4xx your request is wrong · 5xx their server is wrong", "The status code tells me which side broke.", "Fastest way to find the broken layer"], ["🚦 Rate limiting (429)", "The API caps how many calls you make; Retry-After says when to try again", "429 means slow down, not broken.", "Scripts need backoff"], ["📑 Pagination", "Big results come back in pages (?page=2, next link)", "If data is missing, the script probably only read page one.", "'Missing data' tickets"], ["🪝 Webhook", "The other app calls YOU when something happens (push), instead of you asking (pull)", "A webhook is a doorbell; polling is checking the door every minute.", "No runs = the event never arrived"], ["🗝️ Secrets at runtime", "Scripts get a token, then fetch secrets from the vault's API instead of hard-coding them", "No password lives in the code; the script asks the vault when it runs.", "Removes hard-coded passwords"]];
+const J=[["🧩 Types", "\"high\" · 87 · true · null · { } · [ ]", "String · number · boolean · null · object · array (list)", "\"87\" in quotes is text and won't compare as a number"], ["🧩 Types", "\"false\" vs false", "Text vs boolean", "\"false\" in quotes counts as true"], ["🧩 Types", "null vs missing key", "Key exists with no value vs not there at all", "Ifs must handle both"], ["📏 Rules", "{ \"a\": 1, }", "No comma after the last item", "Unexpected token } (400)"], ["📏 Rules", "{ 'a': 1 }", "Keys and strings need double quotes", "Unexpected token '"], ["📏 Rules", "{ \"ok\": True }", "true / false / null are lowercase", "Unexpected token T"], ["📏 Rules", "\"C:\\Users\"", "Escape backslashes and quotes", "Bad escaped character"], ["📍 Paths", "jq '.host.ip'", "Every level = one more dot", "Test a path before using it in a step"], ["📍 Paths", "jq '.items[0].value'", "First item of a list", "A list needs [0] or a loop"], ["📍 Paths", "jq '[.items[].value]'", "One field from every item", "See what a loop would get"], ["📍 Paths", "jq '.items[] | select(.type == \"ip\")'", "Only the items that match", "Filter a list"], ["📍 Paths", "jq '.items | length'", "Counts a list", "Did anything come back?"], ["📍 Paths", "jq '.notes // \"none\"'", "Default when null or missing", "Stop null from breaking the next step"], ["🧪 Validate", "cat file.json | jq . (🐧)", "Validates + pretty-prints; points at the broken line", "First check on any payload"], ["🧪 Validate", "python -m json.tool file.json (🪟🐧)", "Validates with Python", "No jq installed"], ["🧪 Validate", "Get-Content file.json -Raw | ConvertFrom-Json (🪟)", "Reads JSON in PowerShell; errors if broken", "Windows customer"], ["⚖️ Formats", "JSON {} · YAML key: value · XML <tag>", "APIs · config files / CI/CD / Kubernetes · older APIs / SAML", "Know which one you're looking at"]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cats=['🔎 All',...new Set(C.map(r=>r[0]))];
+let cat='🔎 All';
+const chips=document.getElementById('chips');
+chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}">${c}</button>`).join('');
+const q=document.getElementById('q'),tb=document.getElementById('rows'),cnt=document.getElementById('count'),bt=document.getElementById('brows'),bc=document.getElementById('bcount');
+const draw=()=>{const t=q.value.trim().toLowerCase();const hit=x=>!t||x.join(' ').toLowerCase().includes(t);
+const r=C.map((x,i)=>[i+1,...x]).filter(x=>(cat==='🔎 All'||x[1]===cat)&&hit(x));
+tb.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td class="cat">${x[1]}</td><td><code>${esc(x[2])}</code></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches</td></tr>';
+cnt.textContent=`📋 Showing ${r.length} of ${C.length} lines`;
+const rb=B.filter(hit);
+bt.innerHTML=rb.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td></tr>`).join('')||'<tr><td colspan="4">🤷 No matches in Basics</td></tr>';
+const rj=J.map((x,i)=>[i+1,...x]).filter(hit);
+document.getElementById('jrows').innerHTML=rj.map(x=>`<tr><td>${x[0]}</td><td class="cat">${x[1]}</td><td><code>${esc(x[2])}</code></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches in JSON</td></tr>';
+bc.textContent=t?`🔎 "${q.value.trim()}": 🧩 ${rb.length} in Basics · ⌨️ ${r.length} in Commands · 🧾 ${rj.length} in JSON`:''};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;q.value='';chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+q.addEventListener('input',draw);draw();
+
+const Q=[["An HTTP step returns 403. The token is brand new. What's the most likely cause?", ["The token is valid but missing a scope or role", "The token expired", "The URL is wrong", "The vendor's server is down"], 0, "403 means \"I know who you are, but you're not allowed.\" Decode the JWT and check its scopes. An expired token gives 401, a wrong URL 404, a server problem 5xx.", "401 = who you are · 403 = what you can do"], ["A webhook step sends JSON and gets 415 Unsupported Media Type. What do you fix first?", ["Get a new token", "Add the header Content-Type: application/json", "Add a retry with backoff", "Change POST to GET"], 1, "415 means the server doesn't know what format the body is in. Content-Type: application/json tells it the body is JSON.", "It's about the body's format"], ["A lookup loop starts failing with 429 after the first few items. What's happening?", ["The API key was revoked", "The JSON body is broken", "The rate limit was hit: read Retry-After and add a delay", "DNS stopped resolving"], 2, "429 means too many requests: not broken, just slow down. Loops multiply calls, so add a wait or backoff, and filter the list first.", "What multiplies inside a loop?"], ["An If checks score ≥ 75 but always takes the \"no\" branch. The payload shows \"score\": \"87\". Why?", ["The threshold should be 87", "The score is null", "The If is outside the loop", "\"87\" in quotes is text, not a number, so the comparison fails"], 3, "In JSON a value in quotes is a string. Strings don't compare like numbers, so convert it to a number first (or fix the source).", "Look at the quotes"], ["The integration is missing users. The call returns 200 with 100 users, but there are 340. What do you check?", ["Pagination: the step only read page one", "A 403 on the hidden users", "The DNS cache", "The TLS certificate"], 0, "Big results come back in pages (?page=2 or a next link). A 200 with exactly 100 items is the classic sign only page one was read.", "The 200 says the call worked; why only 100?"]];
+const qz=document.getElementById('quiz'),qs=document.getElementById('qscore');let got={};
+const qdraw=()=>{got={};qz.innerHTML=Q.map((q,i)=>`<div class="qz" data-q="${i}"><h3>${i+1}. ${esc(q[0])}</h3><div class="opts">${q[1].map((o,j)=>`<button class="o" data-j="${j}">${esc(o)}</button>`).join('')}</div><button class="hint">💡 Hint</button><p class="ex" hidden></p></div>`).join('');qs.textContent=`🎯 Score: 0 / ${Q.length}`};
+qz.addEventListener('click',e=>{const box=e.target.closest('.qz');if(!box)return;const i=+box.dataset.q,q=Q[i];
+ if(e.target.classList.contains('hint')){const ex=box.querySelector('.ex');if(ex.hidden){ex.hidden=false;ex.innerHTML='💡 '+esc(q[4])}return}
+ const b=e.target.closest('button.o');if(!b||i in got)return;const j=+b.dataset.j;got[i]=j===q[2];
+ box.querySelectorAll('button.o').forEach(x=>{const k=+x.dataset.j;if(k===q[2])x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+ const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${j===q[2]?'✅ Right.':'❌ Not quite.'}</b> ${esc(q[3])}`;
+ const n=Object.values(got).filter(Boolean).length;qs.textContent=`🎯 Score: ${n} / ${Q.length}`+(Object.keys(got).length===Q.length?(n===Q.length?' 🎉 Perfect!':' · try again with Start over'):'')});
+document.getElementById('qreset').onclick=qdraw;qdraw();
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
+}
+</script>
+</div></body></html>
