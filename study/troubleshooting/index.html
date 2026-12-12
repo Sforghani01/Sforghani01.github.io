@@ -31,10 +31,22 @@ summary .n{color:var(--mut);font-weight:600;font-size:14px}
 .btnrow button{background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.ttabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.ttab{background:#11161f;color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.ttab[aria-selected=true]{background:#24303f;font-weight:700;border-color:var(--teal)}
+.tpane{background:#161c27;border:1px solid var(--line);border-radius:0 8px 8px 8px;padding:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:8px 10px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+td.sec{background:#1f3b44!important;font-weight:700;color:var(--teal)}
+td:first-child{font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
 </style></head><body><div class="wrap">
-<a class="back" href="../../#study">⬅️ 🏠 Back to all study pages</a>
+<nav class="crumbs"><a href="../../#study">⬅️ 🏠 Back to all study pages</a><a href="../../">🚀 Home</a></nav>
 <h1>🛠️ Troubleshooting Playbook</h1>
-<p class="sub">🧭 How I troubleshoot any customer issue. One 👑 master flow that never changes, then 13 topic flows where only the middle step (⚙️ Config / Auth / Network) changes. Study the process, not the commands. 🪟 = Windows · 🐧 = Linux.</p>
+<p class="sub">🧭 How I troubleshoot any customer issue. One 👑 master flow that never changes, then 13 topic flows where only the middle step (⚙️ Config / Auth / Network) changes. Open a topic for its 🧩 Basics, 🛠️ Steps and ⌨️ Commands. Study the process, not the commands. 🪟 = Windows · 🐧 = Linux.</p>
 
 <section class="master" id="master"></section>
 
@@ -45,75 +57,31 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 
+<script src="playbook-data.js"></script>
 <script>
 {
-const F=[
-["👑 Master Troubleshooting: any issue",
-"🎯 Scope (👤 Who · ❓ What · 🕐 When · 📍 Where · 🤔 Why · 🛠️ How)\n→ 🔄 What changed (🆕 Never worked = configuration issue · 💔 Worked then stopped = find what changed)\n→ 🔁 Reproduce → 📜 Logs\n→ ⚙️ Config / Auth / Network (bottom-up, OSI: 📶 Reach it → 🚪 Port open → ⚙️ Service up → 🔐 Auth → 🖥️ App)\n→ 🧩 Root cause → 🛠️ Fix or escalate → ✅ Verify → 💬 Follow up",
-"I 🎯 scope it, 🔄 find what changed, 🔁 reproduce, 📜 check the logs, go ⬆️ bottom-up to the 🧩 root cause, then 🛠️ fix or escalate, ✅ verify, and 💬 follow up.",
-"Start and end never change; only ⚙️ changes per topic"],
-["🎟️ Kerberos",
-"🎯 Scope → 🔄 What changed → 🔁 klist (🪟 + 🐧 — lists your Kerberos tickets) → ⏱️ Time (clock sync) → 🧭 DNS\n→ 🏷️ SPN (Service Principal Name) → 🔒 Account → 📜 Logs\n→ 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"I run 🎟️ klist to see if I got a ticket, then check ⏱️ time, 🧭 DNS, 🏷️ SPN, and the 🔒 account, read the 📜 logs, 🛠️ fix, ✅ verify, and 💬 follow up.",
-"T-D-S-A: Time, DNS, SPN, Account"],
-["🧭 DNS",
-"🎯 Scope → 🔄 What changed → 🅰️ nslookup name (🪟 + 🐧 — name → IP) → 🔁 nslookup IP (🪟 + 🐧 — IP → name)\n→ 🏷️ Alias (CNAME) vs 🅰️ A record → 🧭 SRV → 🧹 Flush cache (ipconfig /flushdns 🪟 · resolvectl flush-caches 🐧)\n→ 🛠️ Fix record → ✅ Verify → 💬 Follow up",
-"I check the 🅰️ name resolves to the right IP and 🔁 back again with nslookup, the 🏷️ alias (CNAME) points to the right 🅰️ A record, and 🧭 SRV finds the domain controllers. Then I 🧹 flush the cache, 🛠️ fix the record, ✅ verify, and 💬 follow up.",
-"Name→IP, IP→name, alias→server, where's the DC?"],
-["🐧 Linux: login, SSH or rotation fails",
-"🎯 Scope → 🔄 What changed → 🔁 Reproduce (ssh -v 🐧 — verbose login) → 📶 Network (🧭 DNS · ping · 🚪 port 22)\n→ ⚙️ sshd service (🐧 — the SSH service) → 👤 Account → 🔑 Keys & permissions\n→ 🌉 AD join / SSSD (System Security Services Daemon — logs in AD users on 🐧)\n→ 📜 Logs (/var/log/secure 🐧 — login and auth log) → 🛠️ Fix or escalate → ✅ Verify → 💬 Follow up",
-"Does the 🧭 name resolve, can I 📶 reach it, is 🚪 port 22 open, is ⚙️ sshd running, is the 👤 account OK, are the 🔑 keys and permissions right, is it 🌉 joined to AD? Then I read 📜 /var/log/secure, 🛠️ fix, ✅ verify, and 💬 follow up.",
-"Reach it? SSH running? Account OK? Keys right? Logs?"],
-["🪟 Windows: login, remote access or rotation fails",
-"🎯 Scope → 🔄 What changed → 🔁 Reproduce\n→ 📶 Ports (WinRM 5985/5986 · RPC 135 · SMB 445 · RDP 3389)\n→ ⚙️ WinRM (Windows Remote Management — the newer way in) / WMI over RPC (the older fallback) → 👤 Account → 🛡️ Admin rights\n→ ⚙️ Dependencies → 📜 Event logs (Event Viewer 🪟 — Security log) → 🛠️ Fix or escalate → ✅ Verify → 💬 Follow up",
-"Are the 🚪 ports open, is ⚙️ WinRM running (or WMI over RPC 135 as the fallback), does the 👤 account have 🛡️ admin rights, are the ⚙️ dependencies updated? Then I check 📜 Event Viewer, 🛠️ fix, ✅ verify, and 💬 follow up.",
-"Port → WinRM → Account → Admin → Dependencies → 4625 / 4740"],
-["🔐 PAM Password Rotation (any vendor)",
-"🎯 Scope → 🔄 What changed → 🔁 Reproduce (verify + rotate now)\n→ 📶 Can the PAM connector reach the target? (Test-NetConnection 🪟 · nc -zv 🐧 — is the port open)\n→ 🔑 Is the admin account it uses still valid? (exists, not locked or disabled, right password, still has rights)\n→ 🛡️ Rights & password policy → ⚙️ Dependencies (services and tasks using the account) → 📜 Logs → 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"Can it 📶 reach the target, is the 🔑 admin account still good, does the new password meet 🛡️ policy, are the ⚙️ dependencies updated? Then I read the 📜 logs (Event Viewer on 🪟 · /var/log/secure on 🐧), 🛠️ fix, ✅ verify, and 💬 follow up.",
-"Same flow for every PAM (Privileged Access Management) tool — only the names change"],
-["🌉 AD Bridging: AD user can't log in to Linux",
-"🎯 Scope → 🔄 What changed → 🔁 ssh -v aduser (🐧 — verbose login)\n→ 📶 Domain controller reachable (DNS, 88, 389)\n→ ⚙️ SSSD or the AD bridging agent running\n→ 👤 AD account OK → 🚪 Allowed on this server → ⏱️ Clock & AD join\n→ 📜 Logs → 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"I run 🔁 ssh -v, check it can 📶 reach the domain controller, ⚙️ SSSD or the agent is running, the 👤 AD account is OK and 🚪 allowed on this box, and the ⏱️ clock and AD join are right. Then 📜 logs, 🛠️ fix, ✅ verify, and 💬 follow up.",
-"Special check: ⏱️ clock & join"],
-["📇 LDAP / User Lookup",
-"🎯 Scope → 🔄 What changed → 🔁 getent passwd user (🐧 — looks the user up the way a login would) → 📶 Port 389/636\n→ ⚙️ SSSD & nsswitch.conf (🐧 — where Linux looks up users)\n→ 👤 User exists in AD → 🔑 Bind account valid\n→ 📜 LDAPS certificate → 📜 Logs → 🧹 Clear cache (sss_cache -E 🐧) → ✅ Verify → 💬 Follow up",
-"Does 🔁 getent find the user, can it 📶 reach the domain controller on 389 or 636, is ⚙️ SSSD running, does the 👤 user exist, does the 🔑 bind account work, is the 📜 LDAPS cert good? Then I 🧹 clear the cache, ✅ verify, and 💬 follow up.",
-"Special check: 🔑 bind account & certificate"],
-["☁️ Cloud Access / API (AWS + Azure)",
-"🎯 Scope → 🔄 What changed → 🔑 Which identity is calling?\n→ ⏰ Key/secret expired or rotated? → 🛡️ Permissions (IAM 🔶 AWS / RBAC 🔷 Azure)\n→ 🚫 Policy blocking (SCP 🔶 AWS / Conditional Access 🔷 Azure)\n→ 🧱 Network (Security Group 🔶 AWS / NSG 🔷 Azure / 443) → 📜 CloudTrail (🔶 AWS) / Activity Log (🔷 Azure) → 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"🔑 Who's calling, is their ⏰ key still valid, do they have 🛡️ permission, is a 🚫 policy or the 🧱 network blocking it? Then I check 📜 CloudTrail or the Activity Log (who did what), 🛠️ fix, ✅ verify, and 💬 follow up.",
-"Special check: 🔑 which identity is actually making the call"],
-["📜 TLS / Certificates",
-"🎯 Scope → 🔄 What changed → 🔁 curl -v (🪟 + 🐧 — shows THAT TLS fails)\n→ 🔗 openssl s_client (🐧 — shows WHY: the cert chain) → 🏷️ Issuer CN → 📛 SAN → ⏰ Expiry & trust store\n→ 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"curl tells me THAT the cert fails, openssl tells me WHY: a 🏷️ proxy as the issuer, a hostname missing from the 📛 SAN, or an ⏰ expired or untrusted cert. Then I 🛠️ fix, ✅ verify, and 💬 follow up.",
-"curl = THAT · openssl = WHY"],
-["🔑 SSO (SAML + OIDC)",
-"🎯 Scope (everyone = config/cert · one user = account/claim) → 🔄 What changed → 🔁 Reproduce\n→ 🧾 Capture the assertion / decode the JWT → ⏱️ Clock & 📜 cert → 🏷️ Settings match → 👤 Claims\n→ 📜 Logs → 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"I check if it's one user or everyone, 🧾 capture what the IdP (identity provider) actually sent, then check the ⏱️ clock, the 📜 signing cert, that the 🏷️ IDs and URLs match, and that the 👤 claims map to the right user. Then 📜 IdP logs, 🛠️ fix, ✅ verify, and 💬 follow up.",
-"Everyone = config/cert · One user = claim/group"],
-["🌐 API (REST · integrations · scripts)",
-"🎯 Scope → 🔄 What changed → 🔁 Reproduce in curl -v (🪟 + 🐧 — takes the script out of the picture) or Postman\n→ 📟 Read the status code (4xx = my request · 5xx = their server)\n→ 🔐 Auth: 401 = bad or expired key/token · 403 = valid token, missing scope or role\n→ 📍 URL, method, body (404 · 405 · 400 · 415) → 🌐 Network & TLS (DNS · port 443 · proxy cert)\n→ 🚦 429 rate limit · 📑 pagination → 📜 Logs + request ID → 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"I 🔁 reproduce the call in curl -v to take the script out of the picture, then let the 📟 status code point me: 401 means the key or token is bad, 403 means it's valid but missing a scope, 404 or 400 means the URL or body is wrong, and 5xx means their side. If it never connects, I check 🧭 DNS, 🚪 port 443 and the 🔐 proxy cert. Then I grab the 🆔 request ID for the 📜 logs, 🛠️ fix, ✅ verify, and 💬 follow up.",
-"401 who you are · 403 what you can do · 4xx me · 5xx them"],
-["⚙️ SOAR (any workflow / playbook)",
-"🎯 Scope (failed run · wrong branch · no run at all) → 🔄 What changed → 🔁 Reproduce with the same test event\n→ 📜 Run log: first failing step, its input + output → 📟 Status code (401 · 403 · 404 · 429 · 5xx)\n→ 🧩 Data & references → 🔀 Logic (wrong If branch · step outside the loop)\n→ 🪝 Trigger (no run = the event never arrived) → 🛠️ Fix or escalate → ✅ Verify every branch → 💬 Follow up",
-"I 🎯 scope it and 🔄 ask what changed, 🔁 rerun the same event, then let the 📜 run log show me the first failing step and its 📟 status code. I check the 🧩 data and references, the 🔀 logic, and for no runs the 🪝 trigger. Then I 🛠️ fix or escalate with the run ID, ✅ verify every branch, and 💬 follow up with error handling.",
-"Failed run, wrong branch, or no run at all: the run log tells you which"],
-["🐳 Containers + ☸️ Kubernetes",
-"🎯 Scope (which pod, which status) → 🔄 What changed → ☸️ Right cluster + namespace\n→ 🧾 kubectl describe (🪟 + 🐧 — Events) → 📜 kubectl logs --previous (🪟 + 🐧 — crashed run)\n→ 🚚 Image · ⚙️ Config · 📦 Resources · 🌐 Network · 🛡️ RBAC → 🛠️ Fix → ✅ Verify → 💬 Follow up",
-"I check I'm on the ☸️ right cluster and namespace, then kubectl describe tells me why the pod is stuck and logs --previous shows the app's side. ImagePullBackOff is the 🚚 image or registry login, CrashLoopBackOff is ⚙️ config or secrets, Pending or OOMKilled is 📦 resources, unreachable is 🌐 service labels or ingress, 403 is 🛡️ RBAC. Then I 🛠️ fix, ✅ verify Running and Ready, and 💬 follow up.",
-"The status tells you the stage: Image → Config → Resources → Network → Access"]];
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const block=f=>`<div class="flow">${esc(f[1])}</div><p class="say">💡 Say it: "${esc(f[2])}"</p><span class="hook">🧠 ${esc(f[3])}</span>`;
+const F=window.PLAYBOOK;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${esc(r[1])}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+let uid=0;
+const block=f=>{const id='t'+(uid++);const tabs=[];
+ if(f.basics.length)tabs.push(['🧩 Basics',table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics)]);
+ if(f.steps.length)tabs.push(['🛠️ Steps',table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps)]);
+ if(f.cmds.length)tabs.push(['⌨️ Commands',table(['⌨️ Command','🎯 What it does','🗝️ When to use'],f.cmds,0)]);
+ const t=tabs.length?`<div class="ttabs" role="tablist">${tabs.map((x,i)=>`<button class="ttab" role="tab" data-g="${id}" data-i="${i}" aria-selected="${i===0}">${x[0]}</button>`).join('')}</div>${tabs.map((x,i)=>`<div class="tpane" data-g="${id}" data-i="${i}"${i?' hidden':''}>${x[1]}</div>`).join('')}`:'';
+ return `<div class="flow">${esc(f.flow)}</div><p class="say">💡 Say it: "${esc(f.say)}"</p><span class="hook">🧠 ${esc(f.hook)}</span>${t}`};
 const m=F[0];
-document.getElementById('master').innerHTML=`<h2>${m[0]}</h2>${block(m)}`;
+document.getElementById('master').innerHTML=`<h2>${m.t}</h2>${block(m)}`;
 const list=document.getElementById('list'),q=document.getElementById('q'),cnt=document.getElementById('count');
 const rest=F.slice(1);
-const draw=()=>{const t=q.value.trim().toLowerCase();const r=rest.map((f,i)=>[i+1,f]).filter(([,f])=>!t||f.join(' ').toLowerCase().includes(t));
-list.innerHTML=r.map(([n,f])=>`<details${t?' open':''}><summary><span class="n">${n}</span>${esc(f[0])}</summary><div class="body">${block(f)}</div></details>`).join('')||'<p>🤷 No matches</p>';
-cnt.textContent=`📋 Showing ${r.length} of ${rest.length} topic flows`};
+const txt=f=>JSON.stringify(f).toLowerCase();
+const draw=()=>{const t=q.value.trim().toLowerCase();const r=rest.map((f,i)=>[i+1,f]).filter(([,f])=>!t||txt(f).includes(t));
+ list.innerHTML=r.map(([n,f])=>`<details${t?' open':''}><summary><span class="n">${n}</span>${esc(f.t)}</summary><div class="body">${block(f)}</div></details>`).join('')||'<p>🤷 No matches</p>';
+ cnt.textContent=`📋 Showing ${r.length} of ${rest.length} topic flows`};
 q.addEventListener('input',draw);draw();
+document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)return;const g=b.dataset.g;
+ document.querySelectorAll(`.ttab[data-g="${g}"]`).forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll(`.tpane[data-g="${g}"]`).forEach(x=>x.hidden=x.dataset.i!==b.dataset.i)});
 document.getElementById('openAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=true);
 document.getElementById('closeAll').onclick=()=>list.querySelectorAll('details').forEach(d=>d.open=false);
 }

@@ -31,28 +31,29 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;wh
 .cat{white-space:nowrap}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
-<a class="back" href="../../#cheatsheets">⬅️ 📚 Back to all cheat sheets</a>
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to all cheat sheets</a><a href="../../">🚀 Home</a></nav>
 <h1>🐧 Linux Cheat Sheet</h1>
 <p class="sub">🧰 The Linux commands for troubleshooting a customer's Linux server. Every command here is 🐧 Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax: know one command per problem and look the rest up on the job.</p>
 <div class="flow">🧭 Look around → 👤 Check the user → ⚙️ Check the service → 📜 Read the logs → 🌐 Test the network → 🛠️ Fix (chmod / restart) → ✅ Verify</div>
 <div class="flow">💬 Say it: "📶 Can I reach it (ping) → 🚪 is the port open (nc -zv) → ⚙️ is the service up (systemctl status) → 📜 what do the logs say (journalctl, /var/log/secure)."</div>
 
 <div class="tabs" role="tablist" id="tabs">
-<button class="tab" role="tab" data-p="cmd" aria-selected="true">⌨️ Commands</button>
-<button class="tab" role="tab" data-p="basics" aria-selected="false">🧩 Basics</button>
+<button class="tab" role="tab" data-p="basics" aria-selected="true">🧩 Basics</button>
+<button class="tab" role="tab" data-p="cmd" aria-selected="false">⌨️ Commands</button>
 </div>
 
-<div class="pane" id="p-cmd">
+<div class="pane" id="p-basics">
+<p class="sub">👤 /etc/passwd users · 🔒 /etc/shadow hashes · 👥 /etc/group groups · 🛡️ /etc/sudoers who can sudo · 🔑 ~/.ssh keys · ⚙️ systemctl services · 📜 /var/log/secure + journalctl logs</p>
+<div class="scroll"><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th class="hide-sm">🗝️ Why it matters</th></tr></thead><tbody id="brows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-cmd" hidden>
 <div class="tools"><input id="q" type="search" placeholder="🔍 Search commands, errors or keywords (e.g. sshd, denied, DNS)" aria-label="Search commands"></div>
 <div class="tools" id="chips"></div>
 <p class="count" id="count"></p>
 <div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="rows"></tbody></table></div>
-</div>
-
-<div class="pane" id="p-basics" hidden>
-<p class="sub">👤 /etc/passwd users · 🔒 /etc/shadow hashes · 👥 /etc/group groups · 🛡️ /etc/sudoers who can sudo · 🔑 ~/.ssh keys · ⚙️ systemctl services · 📜 /var/log/secure + journalctl logs</p>
-<div class="scroll"><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th class="hide-sm">🗝️ Why it matters</th></tr></thead><tbody id="brows"></tbody></table></div>
 </div>
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
