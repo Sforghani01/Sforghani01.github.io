@@ -37,9 +37,12 @@
   th{color:var(--muted);font-weight:600}
   footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
   nav a.active{font-weight:700;text-decoration:underline}
-  .viewbar{display:none;justify-content:flex-end;margin:18px 0 -14px;font-size:.95rem}
+  .viewbar{display:none;position:absolute;right:0;top:24px;height:2.4rem;align-items:center;font-size:.95rem}
+  .solo section{position:relative}
   .solo .viewbar{display:flex}
   .solo section{border-top:0;padding-top:24px}
+  section > h2{cursor:pointer;width:fit-content}
+  section > h2:hover{text-decoration:underline;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -146,8 +149,14 @@ const links=[...document.querySelectorAll('nav a[href^="#"]')];
 const show=()=>{const h=location.hash.slice(1);const solo=ids.includes(h);
  document.body.classList.toggle('solo',solo);
  hero.hidden=solo;secs.forEach(x=>x.hidden=solo&&x.id!==h);
+ const vb=document.getElementById('viewbar');if(solo){document.getElementById(h).prepend(vb);}
  links.forEach(a=>a.classList.toggle('active',solo&&a.getAttribute('href')==='#'+h));
   window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)};
+document.addEventListener('click',e=>{const a=e.target.closest('nav a[href^="#"], .btns a[href^="#"]');if(!a)return;
+ const h=a.getAttribute('href');if(document.body.classList.contains('solo')&&h===location.hash){e.preventDefault();location.hash='#about';}});
+document.addEventListener('click',e=>{const t=e.target.closest('section > h2');if(!t)return;const id=t.parentElement.id;
+ location.hash=(document.body.classList.contains('solo')&&location.hash==='#'+id)?'#about':'#'+id;});
+secs.forEach(x=>{const t=x.querySelector(':scope > h2');if(t)t.title='Click to open this section, click again for the whole page';});
 window.addEventListener('hashchange',show);window.addEventListener('load',()=>setTimeout(()=>window.scrollTo(0,0),0));show();
 }
 </script>
