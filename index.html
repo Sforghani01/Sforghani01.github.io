@@ -36,12 +36,16 @@
   th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.95rem}
   th{color:var(--muted);font-weight:600}
   footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  nav a.active{font-weight:700;text-decoration:underline}
+  .viewbar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-size:.95rem}
+  .solo .viewbar{display:flex}
+  .solo section{border-top:0;padding-top:24px}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <span class="brand">🚀 Sol Forghani</span>
+  <a class="brand" href="#about" style="color:var(--text);text-decoration:none">🚀 Sol Forghani</a>
   <a href="#about">👤 About</a>
   <a href="#experience">💼 Experience</a>
   <a href="#certs">🎓 Certifications</a>
@@ -53,12 +57,16 @@
 
 <div class="wrap">
 
+<div class="viewbar" id="viewbar"><span id="viewlabel"></span><a href="#about">⬅️ 🚀 Show the whole page</a></div>
+
 <header id="about">
   <div class="role">🛡️ TECHNICAL ACCOUNT MANAGER · CUSTOMER SUCCESS ENGINEER · CYBERSECURITY</div>
   <h1>👋 Hi, I'm Sol.</h1>
   <p>📍 Los Angeles, CA. 10+ years helping enterprise customers get real value from security products: onboarding, adoption, escalations, QBRs (Quarterly Business Reviews) and deep technical troubleshooting. This site is where I share my study pages, plain-English explainers and hands-on projects.</p>
   <div class="btns">
-    <a class="btn primary" href="https://www.linkedin.com/in/sol-forghani-8b628339/">💼 LinkedIn</a>
+    <a class="btn primary" href="https://www.linkedin.com/in/sol-forghani-8b628339/">🔗 LinkedIn</a>
+    <a class="btn" href="#experience">💼 Experience</a>
+    <a class="btn" href="#certs">🎓 Certifications</a>
     <a class="btn" href="#projects">☁️ Projects</a>
     <a class="btn" href="#study">🏠 Study Pages</a>
     <a class="btn" href="#cheatsheets">📚 Cheat Sheets</a>
@@ -122,12 +130,27 @@
 
 <section id="contact">
   <h2>📬 Contact</h2>
-  <p>💼 <a href="https://www.linkedin.com/in/sol-forghani-8b628339/">LinkedIn</a> · 📧 <a href="mailto:sol.forghani@gmail.com">sol.forghani@gmail.com</a></p>
+  <p>🔗 <a href="https://www.linkedin.com/in/sol-forghani-8b628339/">LinkedIn</a> · 📧 <a href="mailto:sol.forghani@gmail.com">sol.forghani@gmail.com</a></p>
 </section>
 
 </div>
 
 <footer><div class="wrap">🚀 © 2026 Sol Forghani · 🐙 Hosted on GitHub Pages</div></footer>
 
+<script>
+{
+const ids=['experience','certs','projects','study','cheatsheets','contact'];
+const hero=document.getElementById('about');
+const secs=ids.map(i=>document.getElementById(i));
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+const show=()=>{const h=location.hash.slice(1);const solo=ids.includes(h);
+ document.body.classList.toggle('solo',solo);
+ hero.hidden=solo;secs.forEach(x=>x.hidden=solo&&x.id!==h);
+ links.forEach(a=>a.classList.toggle('active',solo&&a.getAttribute('href')==='#'+h));
+ if(solo){const t=document.querySelector('nav a[href="#'+h+'"]');document.getElementById('viewlabel').textContent='🔎 Showing: '+(t?t.textContent.trim():h);}
+ window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+}
+</script>
 </body>
 </html>
