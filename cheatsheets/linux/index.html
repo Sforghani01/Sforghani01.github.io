@@ -39,6 +39,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="flow">🧭 Look around → 👤 Check the user → ⚙️ Check the service → 📜 Read the logs → 🌐 Test the network → 🛠️ Fix (chmod / restart) → ✅ Verify</div>
 <div class="flow">💬 Say it: "📶 Can I reach it (ping) → 🚪 is the port open (nc -zv) → ⚙️ is the service up (systemctl status) → 📜 what do the logs say (journalctl, /var/log/secure)."</div>
 
+<div class="tools" style="margin-top:6px"><input id="q" type="search" placeholder="🔍 Search Basics and Commands (e.g. sudoers, sshd, denied, DNS)" aria-label="Search Basics and Commands"></div>
+<p class="count" id="bcount"></p>
 <div class="tabs" role="tablist" id="tabs">
 <button class="tab" role="tab" data-p="basics" aria-selected="true">🧩 Basics</button>
 <button class="tab" role="tab" data-p="cmd" aria-selected="false">⌨️ Commands</button>
@@ -50,7 +52,6 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 </div>
 
 <div class="pane" id="p-cmd" hidden>
-<div class="tools"><input id="q" type="search" placeholder="🔍 Search commands, errors or keywords (e.g. sshd, denied, DNS)" aria-label="Search commands"></div>
 <div class="tools" id="chips"></div>
 <p class="count" id="count"></p>
 <div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -137,6 +138,8 @@ const B=[
 ["📄 /etc/passwd","List of local users (no passwords)","Despite the name, /etc/passwd lists users, not passwords.","Discovery reads it"],
 ["🔒 /etc/shadow","Salted password hashes (root-only)","The real password hashes live in /etc/shadow, readable only by root.","Password rotation lands here"],
 ["👥 /etc/group","Groups; wheel/sudo = admins","Being in the wheel or sudo group is how most Linux admins get their power.","Like AD security groups"],
+["🛡️ /etc/sudoers","The file that says who can use sudo and which commands they can run","The sudoers file decides who can act as root, and for which commands.","Too many sudo rights = standing admin access"],
+["🧰 visudo","The safe way to edit /etc/sudoers: it checks for mistakes before saving","Always edit sudoers with visudo, because one typo can lock everyone out of sudo.","A broken sudoers file blocks every sudo command"],
 ["🔑 SSH keys (~/.ssh)","Private key stays on your laptop; public key goes in ~/.ssh/authorized_keys on the server","SSH keys never expire, so they need to be found, vaulted and rotated like passwords.","Keys get copied around and forgotten"],
 ["⚙️ systemd / systemctl","systemd runs services; systemctl starts, stops and checks them","systemd runs the services; systemctl is how you control them.","Services can be dependencies"],
 ["👻 Daemon","A background service; the 'd' in sshd, sssd, crond","A daemon is just a background service, like sshd.","Read the name: sshd = SSH service"],
@@ -145,6 +148,9 @@ const B=[
 ["🌉 SSSD (System Security Services Daemon)","The Linux service that looks up and logs in AD users (talks LDAP + Kerberos)","SSSD is how Linux talks to AD; if it's down, AD logins fail.","AD logins break without it"],
 ["🧩 Linux PAM (Pluggable Authentication Modules)","Linux's login checklist: local hash, AD, MFA","Linux PAM is the login checklist, not Privileged Access Management.","Don't confuse the two PAMs"],
 ["📜 /var/log/secure vs journalctl","/var/log/secure (auth.log on Ubuntu) = logins, sudo · journalctl = service logs","Secure log for logins, journalctl for services.","Where you find the real error"],
+["📂 /var/log/messages vs /var/log/syslog","The general system log: messages on Red Hat, syslog on Ubuntu (same job, different name)","Messages or syslog is the catch-all log for everything that isn't a login.","Check it when the problem isn't a login or sudo issue"],
+["🧠 dmesg","Kernel and hardware messages since boot: disks, network cards, memory","dmesg is where the hardware complains: disk errors, network card drops, out of memory.","Points to a hardware or driver problem, not the app"],
+["🔁 Log rotation (logrotate)","Old logs get renamed and compressed (secure-20261212, syslog.1.gz) so the disk doesn't fill up","If the error is older than today, look in the rotated files too.","The line you need may be in last week's file"],
 ["🔢 chmod 700 / 600","700 = only the owner can open the folder · 600 = only the owner can read the file","SSH refuses keys if ~/.ssh isn't 700 and authorized_keys isn't 600.","#1 cause of key login failures"],
 ["🌐 Apache / Nginx","The Linux web servers that host web apps: the Linux counterpart of IIS on Windows (systemctl status apache2 / httpd / nginx)","Apache and Nginx are the Linux web servers, the same job IIS does on Windows.","Web server down = the site or API is down"]];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -156,9 +162,14 @@ const q=document.getElementById('q'),tb=document.getElementById('rows'),cnt=docu
 const draw=()=>{const t=q.value.trim().toLowerCase();const r=C.map((x,i)=>[i+1,...x]).filter(x=>(cat==='🔎 All'||x[1]===cat)&&(!t||x.join(' ').toLowerCase().includes(t)));
 tb.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td class="cat">${x[1]}</td><td><code>${esc(x[2])}</code></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches</td></tr>';
 cnt.textContent=`📋 Showing ${r.length} of ${C.length} commands`};
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;q.value='';chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw();q.dispatchEvent(new Event('input'))});
 q.addEventListener('input',draw);draw();
-document.getElementById('brows').innerHTML=B.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td></tr>`).join('');
+const bt=document.getElementById('brows'),bc=document.getElementById('bcount');
+const drawB=()=>{const t=q.value.trim().toLowerCase();const r=B.filter(x=>!t||x.join(' ').toLowerCase().includes(t));
+bt.innerHTML=r.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td></tr>`).join('')||'<tr><td colspan="4">🤷 No matches in Basics</td></tr>';
+const n=C.filter(x=>(cat==='🔎 All'||x[0]===cat)&&(!t||x.join(' ').toLowerCase().includes(t))).length;
+bc.textContent=t?`🔎 "${q.value.trim()}": 🧩 ${r.length} in Basics · ⌨️ ${n} in Commands`:''};
+q.addEventListener('input',drawB);drawB();
 const tabs=document.getElementById('tabs');
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
 }
