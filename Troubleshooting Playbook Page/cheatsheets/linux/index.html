@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🐧 Linux Cheat Sheet | Sol Forghani</title>
+<meta name="description" content="Linux basics and 70 everyday commands for troubleshooting a customer's Linux server: files, permissions, users, services, logs, network, DNS, SSH, AD, LDAP and SQL Server on Linux.">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.chip{background:#11161f;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+.cat{white-space:nowrap}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+</style></head><body><div class="wrap">
+<a class="back" href="../../#cheatsheets">⬅️ 📚 Back to all cheat sheets</a>
+<h1>🐧 Linux Cheat Sheet</h1>
+<p class="sub">🧰 The Linux commands for troubleshooting a customer's Linux server. Every command here is 🐧 Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax: know one command per problem and look the rest up on the job.</p>
+<div class="flow">🧭 Look around → 👤 Check the user → ⚙️ Check the service → 📜 Read the logs → 🌐 Test the network → 🛠️ Fix (chmod / restart) → ✅ Verify</div>
+<div class="flow">💬 Say it: "📶 Can I reach it (ping) → 🚪 is the port open (nc -zv) → ⚙️ is the service up (systemctl status) → 📜 what do the logs say (journalctl, /var/log/secure)."</div>
+
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="cmd" aria-selected="true">⌨️ Commands</button>
+<button class="tab" role="tab" data-p="basics" aria-selected="false">🧩 Basics</button>
+</div>
+
+<div class="pane" id="p-cmd">
+<div class="tools"><input id="q" type="search" placeholder="🔍 Search commands, errors or keywords (e.g. sshd, denied, DNS)" aria-label="Search commands"></div>
+<div class="tools" id="chips"></div>
+<p class="count" id="count"></p>
+<div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-basics" hidden>
+<p class="sub">👤 /etc/passwd users · 🔒 /etc/shadow hashes · 👥 /etc/group groups · 🛡️ /etc/sudoers who can sudo · 🔑 ~/.ssh keys · ⚙️ systemctl services · 📜 /var/log/secure + journalctl logs</p>
+<div class="scroll"><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th class="hide-sm">🗝️ Why it matters</th></tr></thead><tbody id="brows"></tbody></table></div>
+</div>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+
+<script>
+{
+const C=[
+["🧭 Files","pwd · ls -la","Where am I · list files with permissions","First look around"],
+["🧭 Files","cd /path","Change folder","Move around"],
+["🧭 Files","cat file · less file","Show a file","Read a config or log"],
+["🧭 Files","nano file · vim file","Edit a file","Change a config"],
+["🧭 Files","cp · mv · rm","Copy · move · delete","Back up a config before editing"],
+["🧭 Files","find / -name file","Find a file by name","Don't know where it lives"],
+["🧭 Files","grep -ri word /path","Search inside files","Find a setting or error line"],
+["🔐 Permissions","chmod 700 ~/.ssh · chmod 600 authorized_keys · chmod +x script.sh","Change permissions (+x = runnable)","'Permission denied' · key login fails · script won't run"],
+["🔐 Permissions","chown user:group file","Change owner","Right permissions, wrong owner"],
+["👤 Users","whoami · id user","Who am I · user's groups","Check identity and group membership"],
+["👤 Users","getent passwd user","Look up a user (local or AD)","User not found"],
+["👤 Users","passwd user · passwd -S user","Set password · lock status","Reset or check a locked account"],
+["👤 Users","chage -l user","Password age and expiry","Password expired"],
+["👤 Users","sudo -l · sudo visudo","What I can sudo · edit sudoers safely","sudo denied"],
+["👤 Users","su - user","Switch user","Test as that user"],
+["👤 Users","last · lastlog","Login history","Who logged in and when"],
+["⚙️ Services","systemctl status sshd","Is the service running?","Connection refused"],
+["⚙️ Services","systemctl start | stop | restart sshd","Control a service","Service down or config changed"],
+["⚙️ Services","systemctl enable sshd","Start at boot","Dies after reboot"],
+["⚙️ Services","systemctl list-units --failed","All failed services","Find what's broken"],
+["⚙️ Services","ps aux | grep name · kill PID","Find · stop a process","Hung process"],
+["📜 Logs","journalctl -u <service> --since \"1 hour ago\" · journalctl -u sshd -f","⚙️ journalctl = SERVICE logs (systemd's journal)\n→ -u <service> = one service's logs · -f = follow live\n→ sshd = the SSH service (not the ~/.ssh key folder); on Ubuntu the unit is 'ssh'","⚙️ Service issues: match the failure to its timestamp"],
+["📜 Logs","journalctl · journalctl -xe","⚙️ journalctl = SERVICE logs (systemd's journal)\n→ plain journalctl = ALL service logs, oldest first\n→ -e = jump to the end (newest) · -x = add a short help note under some errors","Service just failed to start: 'show me the latest errors, with hints'"],
+["📜 Logs","tail -f /var/log/secure (Red Hat) · /var/log/auth.log (Ubuntu)","🔐 AUTHENTICATION logs, live\n→ logins (success + failed), sudo and su use, new or changed accounts","🔐 Login or sudo problems"],
+["📜 Logs","tail -f /var/log/messages (Red Hat) · /var/log/syslog (Ubuntu)","General system log","Everything else"],
+["📜 Logs","dmesg","Kernel / hardware messages","Disk or NIC (Network Interface Card) errors"],
+["🌐 Network","ip a · ip route","IP addresses · routes","Wrong IP or gateway"],
+["🌐 Network","ping host · traceroute host","Reachable? · path","Can't reach the server"],
+["🌐 Network","ss -tulpn","Listening ports","Is the service listening?"],
+["🌐 Network","nc -zv host 22","Is a remote port open?","Firewall check"],
+["🌐 Network","curl -v https://host","Test HTTP/HTTPS + certificate","API or web fails"],
+["🧭 DNS","nslookup host · dig host","Name → IP (asks the DNS server)","Name won't resolve"],
+["🧭 DNS","nslookup IP · dig -x IP","IP → name (reverse lookup, PTR record)","Forward and reverse don't match"],
+["🧭 DNS","dig alias CNAME · nslookup -type=CNAME alias","Which main name an alias (CNAME) points to","Alias goes to the wrong A record"],
+["🧭 DNS","cat /etc/resolv.conf","Which DNS servers this machine uses","Wrong DNS server configured"],
+["🧭 DNS","resolvectl flush-caches","Clear the DNS cache (systemd-resolved)","Stale DNS answer · old IP"],
+["🧭 DNS","ping name vs nslookup name","Ping uses /etc/hosts + cache first · nslookup asks DNS directly","Different IPs = hosts file or cache is overriding DNS"],
+["🧭 DNS","cat /etc/hosts · getent hosts name","Local hosts file (overrides DNS) · what the system actually resolves","Ping and nslookup disagree: look for an old entry"],
+["🔑 SSH","ssh -v user@host","Verbose login","See where login fails"],
+["🔑 SSH","ssh-keygen -t ed25519 · ssh-copy-id user@host","Make a key · install it on the server","Set up key login"],
+["🔑 SSH","scp file user@host:/path","Copy a file over SSH","Move logs or files"],
+["🌉 AD & Kerberos","realm list · adinfo","AD (Active Directory) join status (SSSD or a vendor AD agent)","AD user can't log in"],
+["🌉 AD & Kerberos","systemctl status sssd","Is SSSD (System Security Services Daemon) running? It lets Linux log in AD users","AD lookups fail"],
+["🌉 AD & Kerberos","kinit user · klist","Get · list Kerberos tickets","Kerberos auth fails"],
+["🌉 AD & Kerberos","timedatectl · chronyc tracking","Clock and NTP (Network Time Protocol) sync","Clock skew > 5 min breaks Kerberos"],
+["📇 LDAP","getent passwd user · id user","Look up a user through NSS (Name Service Switch): local files, then AD via SSSD","Reproduce: AD user not found"],
+["📇 LDAP","nc -zv dc 389 · nc -zv dc 636","Is LDAP (389) / LDAPS (636, encrypted) reachable on the domain controller?","Port check"],
+["📇 LDAP","cat /etc/nsswitch.conf","Where Linux looks for users; 'sss' must be listed so it asks SSSD","Lookups skip AD"],
+["📇 LDAP","sss_cache -E","Clears SSSD's cached user and group info","After a fix, so the change shows up"],
+["📇 LDAP","journalctl -u sssd","SSSD service logs","Bind account or LDAPS certificate errors"],
+["📇 LDAP","ldapsearch -H ldap://dc -D bind@domain -W -b \"dc=domain,dc=com\" \"(sAMAccountName=user)\"","Direct LDAP query: skips SSSD and tests the bind account itself","getent fails and you need to know if it's LDAP or SSSD"],
+["💻 System","df -h · free -h","Disk · memory","Full disk stops services"],
+["💻 System","top · uptime","CPU / load","Server slow"],
+["💻 System","cat /etc/os-release · uname -a","Which Linux · kernel","secure vs auth.log, versions"],
+["📦 Packages","dnf install pkg (Red Hat) · apt install pkg (Ubuntu)","Install software","Missing tool"],
+["🛠️ Errors","'Permission denied (publickey)'","SSH key not accepted","Key in authorized_keys? .ssh 700, authorized_keys 600? Right user?"],
+["🛠️ Errors","'Connection refused' on port 22","Nothing listening, or sshd stopped","systemctl status sshd · ss -tulpn"],
+["🛠️ Errors","'Connection timed out'","A firewall or the network is dropping traffic","ping · nc -zv host 22 · firewall rules"],
+["🛠️ Errors","'Permission denied' on a file or script","Wrong permissions or owner","ls -l · chmod · chown"],
+["🛠️ Errors","'user is not in the sudoers file'","No sudo rights","sudo -l · add to wheel / sudo group · visudo"],
+["🛠️ Errors","'No space left on device'","Disk full","df -h · clean old logs"],
+["🛠️ Errors","'Authentication failure' / account locked","Wrong password, expired or locked account","passwd -S · chage -l · /var/log/secure"],
+["🛠️ Errors","AD user can't log in","Lost AD join, SSSD down, or clock skew","realm list · systemctl status sssd · timedatectl"],
+["🛠️ Errors","'Temporary failure in name resolution'","DNS not working","cat /etc/resolv.conf · nslookup host"],
+["🛠️ Errors","Service fails to start","Bad config, port in use, or missing dependency","journalctl -xe · systemctl status name"],
+["🗄️ SQL on Linux","systemctl status | restart mssql-server","Is SQL Server running · restart it","SQL connection refused"],
+["🗄️ SQL on Linux","sudo /opt/mssql/bin/mssql-conf setup · mssql-conf set","SQL Server's settings tool on Linux (like Configuration Manager on Windows)","Change port, reset sa password, set options"],
+["🗄️ SQL on Linux","tail -f /var/opt/mssql/log/errorlog","SQL Server's error log on Linux","Error 18456 login failures, startup errors"],
+["🗄️ SQL on Linux","ss -tulpn | grep 1433 · nc -zv host 1433","Is SQL listening · is the port reachable","Network vs SQL problem"],
+["🗄️ SQL on Linux","sqlcmd -S localhost -U sa -Q \"SELECT @@VERSION\"","Test a SQL login from the command line (mssql-tools package)","Can I log in at all?"]];
+const B=[
+["👑 root","All-powerful Linux account (UID 0)","Root is the all-powerful Linux account, so it's the first one PAM (Privileged Access Management) vaults.","#1 account to protect"],
+["⚡ sudo","Run a command as root with your own password; logged under your name","Sudo lets admins work as root without ever sharing the root password.","Accountability"],
+["📄 /etc/passwd","List of local users (no passwords)","Despite the name, /etc/passwd lists users, not passwords.","Discovery reads it"],
+["🔒 /etc/shadow","Salted password hashes (root-only)","The real password hashes live in /etc/shadow, readable only by root.","Password rotation lands here"],
+["👥 /etc/group","Groups; wheel/sudo = admins","Being in the wheel or sudo group is how most Linux admins get their power.","Like AD security groups"],
+["🔑 SSH keys (~/.ssh)","Private key stays on your laptop; public key goes in ~/.ssh/authorized_keys on the server","SSH keys never expire, so they need to be found, vaulted and rotated like passwords.","Keys get copied around and forgotten"],
+["⚙️ systemd / systemctl","systemd runs services; systemctl starts, stops and checks them","systemd runs the services; systemctl is how you control them.","Services can be dependencies"],
+["👻 Daemon","A background service; the 'd' in sshd, sssd, crond","A daemon is just a background service, like sshd.","Read the name: sshd = SSH service"],
+["🔐 sshd","The SSH service that accepts logins on port 22","If sshd is down, nobody gets in over SSH, including automation tools.","Connection refused = check sshd"],
+["📇 NSS (Name Service Switch)","/etc/nsswitch.conf: where Linux looks up users — local files, then AD","NSS tells Linux where to look for users: local files first, then AD.","Lets Linux see AD users"],
+["🌉 SSSD (System Security Services Daemon)","The Linux service that looks up and logs in AD users (talks LDAP + Kerberos)","SSSD is how Linux talks to AD; if it's down, AD logins fail.","AD logins break without it"],
+["🧩 Linux PAM (Pluggable Authentication Modules)","Linux's login checklist: local hash, AD, MFA","Linux PAM is the login checklist, not Privileged Access Management.","Don't confuse the two PAMs"],
+["📜 /var/log/secure vs journalctl","/var/log/secure (auth.log on Ubuntu) = logins, sudo · journalctl = service logs","Secure log for logins, journalctl for services.","Where you find the real error"],
+["🔢 chmod 700 / 600","700 = only the owner can open the folder · 600 = only the owner can read the file","SSH refuses keys if ~/.ssh isn't 700 and authorized_keys isn't 600.","#1 cause of key login failures"],
+["🌐 Apache / Nginx","The Linux web servers that host web apps: the Linux counterpart of IIS on Windows (systemctl status apache2 / httpd / nginx)","Apache and Nginx are the Linux web servers, the same job IIS does on Windows.","Web server down = the site or API is down"]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cats=['🔎 All',...new Set(C.map(r=>r[0]))];
+let cat='🔎 All';
+const chips=document.getElementById('chips');
+chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}">${c}</button>`).join('');
+const q=document.getElementById('q'),tb=document.getElementById('rows'),cnt=document.getElementById('count');
+const draw=()=>{const t=q.value.trim().toLowerCase();const r=C.map((x,i)=>[i+1,...x]).filter(x=>(cat==='🔎 All'||x[1]===cat)&&(!t||x.join(' ').toLowerCase().includes(t)));
+tb.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td class="cat">${x[1]}</td><td><code>${esc(x[2])}</code></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches</td></tr>';
+cnt.textContent=`📋 Showing ${r.length} of ${C.length} commands`};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+q.addEventListener('input',draw);draw();
+document.getElementById('brows').innerHTML=B.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td></tr>`).join('');
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
+}
+</script>
+</div></body></html>
