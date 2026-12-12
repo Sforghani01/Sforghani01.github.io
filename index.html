@@ -82,7 +82,7 @@
   <div class="btns">
     <a class="btn primary" href="https://www.linkedin.com/in/sol-forghani-8b628339/">🔗 LinkedIn</a>
     <a class="btn" href="#experience">💼 Experience</a>
-    <a class="btn" id="resumeBtn" href="resume.pdf" download hidden>📄 Resume (PDF)</a>
+    <a class="btn" id="resumeBtn" href="Sol_Resume.pdf" target="_blank" hidden>📄 Resume (PDF)</a>
     <a class="btn" href="#certs">🎓 Certifications</a>
     <a class="btn" href="#projects">☁️ Projects</a>
     <a class="btn" href="#study">🏠 Study Pages</a>
@@ -175,6 +175,6 @@ secs.forEach(x=>{const t=x.querySelector('.sechead > h2');if(t)t.title='Click to
 window.addEventListener('hashchange',show);window.addEventListener('load',()=>setTimeout(()=>window.scrollTo(0,0),0));show();
 }
 </script>
-<script>fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok)document.getElementById('resumeBtn').hidden=false}).catch(()=>{});</script>
+<script>fetch('Sol_Resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok)document.getElementById('resumeBtn').hidden=false}).catch(()=>{});</script>
 </body>
 </html>
