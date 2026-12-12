@@ -37,7 +37,7 @@
   th{color:var(--muted);font-weight:600}
   footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
   nav a.active{font-weight:700;text-decoration:underline}
-  .viewbar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-size:.95rem}
+  .viewbar{display:none;justify-content:flex-end;margin:18px 0 -14px;font-size:.95rem}
   .solo .viewbar{display:flex}
   .solo section{border-top:0;padding-top:24px}
 </style>
@@ -57,7 +57,7 @@
 
 <div class="wrap">
 
-<div class="viewbar" id="viewbar"><span id="viewlabel"></span><a href="#about">⬅️ 🚀 Show the whole page</a></div>
+<div class="viewbar" id="viewbar"><a href="#about">⬅️ 🚀 Show the whole page</a></div>
 
 <header id="about">
   <div class="role">🛡️ TECHNICAL ACCOUNT MANAGER · CUSTOMER SUCCESS ENGINEER · CYBERSECURITY</div>
@@ -147,9 +147,8 @@ const show=()=>{const h=location.hash.slice(1);const solo=ids.includes(h);
  document.body.classList.toggle('solo',solo);
  hero.hidden=solo;secs.forEach(x=>x.hidden=solo&&x.id!==h);
  links.forEach(a=>a.classList.toggle('active',solo&&a.getAttribute('href')==='#'+h));
- if(solo){const t=document.querySelector('nav a[href="#'+h+'"]');document.getElementById('viewlabel').textContent='🔎 Showing: '+(t?t.textContent.trim():h);}
- window.scrollTo(0,0)};
-window.addEventListener('hashchange',show);show();
+  window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)};
+window.addEventListener('hashchange',show);window.addEventListener('load',()=>setTimeout(()=>window.scrollTo(0,0),0));show();
 }
 </script>
 </body>
