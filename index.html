@@ -36,6 +36,7 @@
   .card h3{margin:0 0 6px;font-size:1.05rem}
   .card p{margin:0;color:var(--muted);font-size:.95rem}
   .inside{margin:8px 0 0!important;font-size:.85rem!important;color:var(--ink)!important}
+  .tag.wip{color:#c98a1b;border-color:#e9b949}
   .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-top:10px}
   .tag.live{color:var(--accent2);border-color:var(--accent2)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -115,7 +116,7 @@
 <section id="projects">
   <h2>☁️ Projects</h2>
   <div class="grid">
-    <div class="card"><h3>🐙 This site</h3><p>Built with plain HTML and hosted free on GitHub Pages: study pages, a troubleshooting playbook and cheat sheets.</p><span class="tag live">🟢 Live</span></div>
+    <div class="card"><h3>🐙 This site</h3><p>Built with plain HTML and hosted free on GitHub Pages: study pages, a troubleshooting playbook and cheat sheets.</p><span class="tag live">🟢 Live</span> <span class="tag wip">🚧 In progress</span></div>
     <div class="card"><h3>⚙️ SOAR Workflows I Designed</h3><p>Two security automation workflows, built from the analyst's runbook with the 12-step method.</p><p class="inside">☁️ <b>File oversharing response:</b> groups sharing events by user, then a loop inside a loop (users → files). Flags a burst of public links, removes risky links on its own, and gives the SOC a one-click undo.<br>🌐 <b>IP threat triage:</b> checks the IP is valid and public, asks two threat-intel sources side by side, scores the votes, and routes malicious / suspicious / low. A failed lookup is never treated as safe.</p><span class="tag live">✅ Done</span> <a class="tag" href="study/soar-house/">🏠 See the logic ➡️</a></div>
     <div class="card"><h3>🧩 Supply-Chain Security Support Exercises</h3><p>Six hands-on troubleshooting cases with a software supply-chain security scanner, each written up as a customer reply with root cause, fix and re-scan proof.</p><p class="inside">🐍 Wrong dependency versions in a Python scan (versions that don't exist, a version conflict) · 🐹 A missing Go dependency · 🦊 A failing GitLab CI pipeline · 🐙 Setting up the scan in GitHub Actions · 🔍 Reachability scans: standard vs deep · 🩹 Fixing reachable critical CVEs<br>📊 Plus a quarterly health check deck for a sample customer.</p><span class="tag live">✅ Done</span></div
 >
