@@ -16,11 +16,11 @@
   nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
   nav .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 20px}
   nav .brand{font-weight:700;margin-right:auto}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 20px}
   header{padding:64px 0 40px}
   header h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 6px}
   header .role{color:var(--accent2);font-weight:600;letter-spacing:.02em}
-  header p{color:var(--muted);max-width:780px}
+  header p{color:var(--muted);max-width:900px}
   .herow{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
   .herow .txt{flex:1 1 420px}
   .avatar{flex:0 0 180px;width:180px;height:180px;border-radius:50%;border:3px solid var(--accent);background:var(--card);display:grid;place-items:center;overflow:hidden;position:relative}
@@ -32,19 +32,22 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   section{padding:36px 0;border-top:1px solid var(--line)}
   h2{margin:0 0 18px;font-size:1.5rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
   .card h3{margin:0 0 6px;font-size:1.05rem}
   .card p{margin:0;color:var(--muted);font-size:.95rem}
   .inside{margin:8px 0 0!important;font-size:.85rem!important;color:var(--ink)!important}
   .tag.wip{color:#c98a1b;border-color:#e9b949}
   .more{margin:8px 0 2px}
-  .more summary{cursor:pointer;color:var(--accent);font-size:.9rem;font-weight:600;list-style:none}
+  .more summary{cursor:pointer;color:var(--accent);font-size:1rem;font-weight:600;list-style:none}
   .more summary::-webkit-details-marker{display:none}
   .more summary::after{content:" ▾"}
   .more[open] summary::after{content:" ▴"}
-  .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-top:10px}
+  .tag{display:inline-block;font-size:.9rem;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-top:10px}
   .tag.live{color:var(--accent2);border-color:var(--accent2)}
+  a.tag{font-size:1rem;font-weight:700;padding:6px 16px;color:var(--accent);border:2px solid var(--accent);text-decoration:none}
+  a.tag:hover{background:var(--accent);color:#fff}
+  a.card .tag.live{font-size:1rem;font-weight:700;padding:6px 16px;border-width:2px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 12px;font-size:.9rem}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}

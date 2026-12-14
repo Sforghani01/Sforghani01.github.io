@@ -7,7 +7,7 @@
 :root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
 *{box-sizing:border-box;min-width:0}
 html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
 h2{font-size:22px;margin:30px 0 12px}
 .sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
@@ -32,9 +32,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;wh
 .cat{white-space:nowrap}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
-.crumbs{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
-<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to all cheat sheets</a><a href="../../">🚀 Home</a></nav>
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to troubleshooting / cheat sheets</a><a href="../../">🚀 Home</a></nav>
 <h1>🐧 Linux Cheat Sheet <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 🐚 Bash</span></h1>
 <p class="sub">🧰 The Linux commands for troubleshooting a customer's Linux server. Every command here is 🐧 Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax: know one command per problem and look the rest up on the job.</p>
 <div class="flow">🧭 Look around → 👤 Check the user → ⚙️ Check the service → 📜 Read the logs → 🌐 Test the network → 🛠️ Fix (chmod / restart) → ✅ Verify</div>
