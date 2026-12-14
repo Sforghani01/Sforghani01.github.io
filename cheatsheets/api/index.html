@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>🌐 API + 🧾 JSON Cheat Sheet | Sol Forghani</title>
+<title>🌐 API + 🧾 JSON / jq Cheat Sheet | Sol Forghani</title>
 <link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="description" content="API basics and 44 quick-reference lines (curl, PowerShell, auth, status codes, troubleshooting, tools), plus a JSON tab: types, syntax rules, jq paths, jq for workflows and validation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 #qreset{background:none;border:0;color:var(--blue2);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to troubleshooting / cheat sheets</a><a href="../../">🚀 Home</a></nav>
-<h1>🌐 API Cheat Sheet <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 🧾 JSON · 🧠 Practice quiz</span></h1>
+<h1>🌐 API Cheat Sheet <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 🧾 JSON / 🧮 jq · 🧠 Practice quiz</span></h1>
 <p class="sub">🌐 The API commands you run when a customer's integration or script fails: test the call, read the status code, find the layer that broke. 🪟 = Windows · 🐧 = Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax.</p>
 <div class="flow">🌐 URL + 🔤 method + 🧾 headers + 📦 body → 🔐 auth (key or token) → 📟 status code tells you where it broke → 🧪 reproduce in curl or Postman → 🛠️ fix the one layer that failed</div>
 <div class="flow">💬 Say it: "4xx is my request, 5xx is their server. 401 is who you are, 403 is what you're allowed to do. I reproduce it in curl to take the script out of the picture."</div>
@@ -57,7 +57,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="tabs" role="tablist" id="tabs">
 <button class="tab" role="tab" data-p="basics" aria-selected="true">🧩 Basics</button>
 <button class="tab" role="tab" data-p="cmd" aria-selected="false">⌨️ Commands</button>
-<button class="tab" role="tab" data-p="json" aria-selected="false">🧾 JSON</button>
+<button class="tab" role="tab" data-p="json" aria-selected="false">🧾 JSON / 🧮 jq</button>
 <button class="tab" role="tab" data-p="quiz" aria-selected="false">🧠 Practice quiz</button>
 </div>
 
