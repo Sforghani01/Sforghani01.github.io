@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🐍 Python Cheat Sheet | Sol Forghani</title>
+<meta name="description" content="Python basics and quick-reference lines for reading and fixing automation scripts: variables, lists, dicts, loops, packages, calling REST APIs with requests, files and common errors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.chip{background:#11161f;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+.cat{white-space:nowrap}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to troubleshooting / cheat sheets</a><a href="../../">🚀 Home</a></nav>
+<h1>🐍 Python Cheat Sheet</h1>
+<p class="sub">🐍 The Python a TAM (Technical Account Manager) uses: read a customer's script, call an API, read a file, automate a check. 🪟 = Windows · 🐧 = Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax: you don't need to write code from memory.</p>
+<div class="flow">🐍 Script (.py) → 🔤 Variables, lists, dicts → 🔁 if / for / functions → 📦 pip packages → 🌐 requests calls APIs → 🔒 secrets from the environment, never hard-coded</div>
+<div class="flow">💬 Say it: "I don't need to write it from memory. I read what the script does, run it, and use the error line (🧩 KeyError, 📦 ModuleNotFoundError, 🔐 401) to find where it broke."</div>
+<p class="sub">🔗 Related: 🌐 <a href="../api/">API Cheat Sheet</a> (status codes, auth, JSON) · 🛠️ <a href="../../study/troubleshooting/">Troubleshooting Playbook</a> (🌐 API and 🧾 JSON flows)</p>
+
+<div class="tools" style="margin-top:6px"><input id="q" type="search" placeholder="🔍 Search Basics and Commands (e.g. KeyError, requests, venv, 401)" aria-label="Search Basics and Commands"></div>
+<p class="count" id="bcount"></p>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="basics" aria-selected="true">🧩 Basics</button>
+<button class="tab" role="tab" data-p="cmd" aria-selected="false">⌨️ Commands</button>
+</div>
+
+<div class="pane" id="p-basics">
+<p class="sub">📜 Run it → 👀 read the output → 🧩 read the error line → 🛠️ fix → ✅ run it again</p>
+<div class="scroll"><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th class="hide-sm">🗝️ Why it matters</th><th class="hide-sm">🎯 Where you'd use it</th></tr></thead><tbody id="brows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-cmd" hidden>
+<div class="tools" id="chips"></div>
+<p class="count" id="count"></p>
+<div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command / syntax</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+
+<script>
+{
+const C=[["🧱 Basics", "python3 --version · python3 script.py", "Check Python · run a script (.py)", "First step: is Python even installed?"], ["🧱 Basics", "print(\"hello\")", "Prints output", "See what a script is doing"], ["🧱 Basics", "name = \"sol\" · count = 5", "Variables (no $ like PowerShell)", "Hold a value"], ["🧱 Basics", "servers = [\"s1\", \"s2\"]", "A list (ordered items)", "Loop over servers"], ["🧱 Basics", "user = {\"name\": \"sol\", \"role\": \"admin\"}", "A dictionary (key: value)", "API responses come back like this"], ["🧱 Basics", "user[\"name\"] · user.get(\"role\", \"none\")", "Read a key · read it safely with a default", "get() avoids a KeyError when a field is missing"], ["🧱 Basics", "Indentation (4 spaces)", "Python uses spaces, not { }, to group code", "IndentationError = spacing is off"], ["🧱 Basics", "# comment", "A note Python ignores", "Explain what code does"], ["🔁 Logic", "if x == 1: · elif · else:", "Decide what to do", "Only act on failed checks"], ["🔁 Logic", "for s in servers:", "Loop over a list", "Same check on every server"], ["🔁 Logic", "def check(host): ... return result", "A function (reusable block)", "Organize a script"], ["🔁 Logic", "try: ... except Exception as e: print(e)", "Catch errors", "Script keeps going when one server fails"], ["📦 Packages", "pip install requests", "Installs a package", "ModuleNotFoundError"], ["📦 Packages", "import os, json, requests", "Loads modules into the script", "Top of every script"], ["📦 Packages", "python3 -m venv .venv · source .venv/bin/activate (🐧) · .venv\\Scripts\\activate (🪟)", "Isolated environment for packages", "Keep projects from clashing"], ["🌐 APIs", "r = requests.get(url, headers={\"Authorization\": f\"Bearer {token}\"}, timeout=10)", "Calls a REST API", "Pull a report or check a status"], ["🌐 APIs", "r = requests.post(url, json=payload, headers=headers, timeout=10)", "Sends data to an API", "Create a ticket or trigger an action"], ["🌐 APIs", "r.status_code · r.json()", "HTTP status · response as a dict", "200 OK? 401? 403? 429?"], ["🌐 APIs", "json.dumps(data, indent=2)", "Pretty-prints JSON", "Read a messy API response"], ["🔒 Secrets", "os.environ[\"API_TOKEN\"]", "Reads a value from an environment variable", "Keep secrets out of the code"], ["📁 Files", "with open(\"file.txt\") as f: data = f.read()", "Reads a file safely", "Parse logs or configs"], ["📁 Files", "import csv · csv.reader(f)", "Reads CSV files", "Process exported reports"], ["🛠️ Troubleshooting", "ModuleNotFoundError", "Package not installed", "pip install <package> (in the right venv)"], ["🛠️ Troubleshooting", "IndentationError · SyntaxError", "Spacing or typo in the code", "Check the line number it gives"], ["🛠️ Troubleshooting", "KeyError", "Asked a dictionary for a key it doesn't have", "API response changed or a field is missing: use .get()"], ["🛠️ Troubleshooting", "SSL: CERTIFICATE_VERIFY_FAILED", "Certificate not trusted (often an SSL-inspecting proxy)", "Point requests at the company's CA bundle (verify=path)"], ["🛠️ Troubleshooting", "401 · 403 from an API", "401 = bad or expired token · 403 = no permission", "Check the token, then the account's rights"], ["🛠️ Troubleshooting", "429 Too Many Requests", "Rate limited", "Slow down, wait the Retry-After time, then retry"], ["🛠️ Troubleshooting", "requests.exceptions.ConnectionError · Timeout", "Can't reach the host, or it's too slow", "DNS, firewall or proxy: test the same URL with curl"]];
+const B=[["🐍 Python", "A readable scripting language used for automation and APIs", "Python is what most automation and API scripts are written in.", "TAMs read and tweak customer scripts", "🧠 Foundation"], ["📜 Script (.py)", "A file of Python code you run with python3 script.py", "A script is just saved steps that run in order.", "Automate a check across many servers", "🔍 Checks at scale"], ["🔤 Variable", "A named box that holds a value", "A variable holds a value, like a token the script just fetched.", "Where data lives while the script runs", "🧠 Foundation"], ["📚 List vs 🗂️ Dictionary", "List = ordered items [a, b] · Dict = key: value pairs {\"name\": \"sol\"}", "API responses come back as dictionaries.", "Reading API data", "🌐 APIs"], ["🔁 Loop · ❓ If · 🧩 Function", "Repeat steps · make a decision · reusable block of code", "Loops run the same check on every server.", "Scale and logic", "🔍 Checks at scale"], ["🛡️ try / except", "Catch an error so the script keeps going", "try/except lets one bad server fail without stopping the whole run.", "Scripts that don't crash halfway", "🛠️ Troubleshoot"], ["📦 pip + packages", "pip installs libraries others wrote (requests, csv)", "pip install adds a package; ModuleNotFoundError means it's missing.", "Most common script error", "🛠️ Troubleshoot"], ["🧪 venv (virtual environment)", "An isolated folder of packages for one project", "A venv keeps one project's packages from breaking another.", "Version clashes", "🛠️ Troubleshoot"], ["🌐 requests", "The package that calls REST APIs", "requests is how Python talks to any REST API.", "Integrations", "🌐 APIs"], ["🧾 json", "Turns API text into a dictionary and back", "json.loads reads it, json.dumps prints it nicely.", "Reading and debugging API data", "🌐 APIs"], ["🔐 Environment variable", "A value set outside the code (os.environ)", "Secrets go in the environment or a vault, never in the code.", "Keeps secrets out of Git", "🔒 Secrets"], ["🗝️ Secrets at runtime", "The script asks a secrets vault's API for the password when it runs", "The script fetches the secret at runtime, so nothing is hard-coded.", "No hard-coded passwords", "🔒 Secrets"]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cats=['🔎 All',...new Set(C.map(r=>r[0]))];
+let cat='🔎 All';
+const chips=document.getElementById('chips');
+chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}">${c}</button>`).join('');
+const q=document.getElementById('q'),tb=document.getElementById('rows'),cnt=document.getElementById('count'),bt=document.getElementById('brows'),bc=document.getElementById('bcount');
+const draw=()=>{const t=q.value.trim().toLowerCase();const hit=x=>!t||x.join(' ').toLowerCase().includes(t);
+const r=C.map((x,i)=>[i+1,...x]).filter(x=>(cat==='🔎 All'||x[1]===cat)&&hit(x));
+tb.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td class="cat">${x[1]}</td><td><code>${esc(x[2])}</code></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches</td></tr>';
+cnt.textContent=`📋 Showing ${r.length} of ${C.length} lines`;
+const rb=B.filter(hit);
+bt.innerHTML=rb.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td><td class="hide-sm">${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches in Basics</td></tr>';
+bc.textContent=t?`🔎 "${q.value.trim()}": 🧩 ${rb.length} in Basics · ⌨️ ${r.length} in Commands`:''};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;q.value='';chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+q.addEventListener('input',draw);draw();
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
+}
+</script>
+</div></body></html>

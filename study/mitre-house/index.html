@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏠 MITRE ATT&amp;CK House Analogy | Sol Forghani</title>
+<meta name="description" content="The 15 MITRE ATT&amp;CK tactics as a thief's route through a house: what the thief does, what it means in security, what spots it, plus the Cyber Kill Chain, APT and SOC.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<meta name="claude:search" content="An interview study page that explains the MITRE ATT&CK Enterprise tactics with a house and thief analogy: the company is the house, the attacker is a burglar and the sensitive data is the jewelry in the safe. A labeled cutaway picture of the house points out the door, the unlocked window (a vulnerability), the key under the mat, the camera, the alarm and the safe. A clickable path of 15 stops goes from casing the house outside to damaging it, each showing what the thief does, what it means in security, what spots it and a link to the tactic on the MITRE matrix. Tabs cover the executive map, business risk, APT, the SOC and a burglary story.">
+<style>
+/* VOICE calm study tool, everyday register · IDEA a burglar's route through a house, room by room, like a floor-plan legend · PICTURE the clickable 15-stop route grouped by where the thief is (outside → door → settling in → room to room → the safe → damage), card under it · COLOUR deep navy night ground, warm window-light amber for the house, red for damage · TYPE Calibri,Carlito, four sizes · LAYOUT title, route full width, card, tabs; zones stack on phones */
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:78ch}
+a{color:var(--blue2)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
+<h1>🏠 MITRE ATT&amp;CK House Analogy</h1>
+<p class="sub">🏠 The company is the house · 🥷 the attacker is a thief · 💎 the sensitive data is the jewelry in the safe. Follow the thief through all 15 MITRE ATT&amp;CK tactics, then open the real thing: 🔗 <a href="https://attack.mitre.org/matrices/enterprise/">MITRE ATT&amp;CK Enterprise Matrix</a>.</p>
+
+<style>
+.route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.anchor{font-size:17px;font-weight:600;margin:0 0 12px}
+.zones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.zone{border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--c) 9%,transparent);border-top:5px solid var(--c)}
+.zone h3{margin:0 0 2px;font-size:16px;color:var(--c)}
+.s{background:var(--pan2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;color:var(--ink);font:inherit;font-size:16px;padding:7px 8px;text-align:left;cursor:pointer;min-height:44px;line-height:1.25}
+.s .th{display:block;font-size:13px;color:var(--mut)}
+.s:hover{background:#28344a}
+.s:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.s[aria-pressed=true]{background:var(--c);color:#10151c;border-color:var(--c)}
+.s[aria-pressed=true] .th{color:#10151c}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#11161f;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card .thief{font-size:18px;color:var(--amb);margin:0 0 10px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+@media(max-width:900px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.zones{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="hzslot"></div><script src="house-pic.js"></script>
+<section class="route" aria-label="The thief's route">
+<p class="anchor">💬 Case it → Get in → Settle in → Room to room → Grab the jewels → Wreck it <span style="color:var(--amb);font-weight:600">🔄 roughly in this order</span></p>
+<style>.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}.loop div{background:#2a2414;border:1px solid #5a4a22;border-radius:8px;padding:8px 10px;font-size:14px}.loop b{color:var(--amb)}@media(max-width:800px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="loop" aria-label="A real thief doesn't follow a straight line">
+<div><b>⏭️ Skip</b><br>A thief with a stolen key walks straight in and heads for the bedroom.</div>
+<div><b>🔁 Repeat</b><br>In every new room: look around, find a key, move on.</div>
+<div><b>🌫️ Always on</b><br>Hiding from cameras and staying on the phone with the partner outside never stop.</div>
+<div><b>↩️ Go back</b><br>Chased out? The copied key gets them back in later.</div>
+</div>
+<div class="zones" id="zones"></div>
+<div class="card" id="card"></div>
+<p class="note">🚨 You're at risk the moment the thief is inside, not only when they reach the safe. The earlier on this route you see them, the less they take.</p>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:12px 0 0;font-style:italic}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.flow{font-size:17px;font-weight:600;margin:8px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="map" aria-selected="true">🧠 Executive map</button>
+<button class="tab" role="tab" data-p="risk" aria-selected="false">🚨 Business risk</button>
+<button class="tab" role="tab" data-p="story" aria-selected="false">🎬 Burglary story</button>
+<button class="tab" role="tab" data-p="apt" aria-selected="false">🕵️ APT</button>
+<button class="tab" role="tab" data-p="soc" aria-selected="false">🖥️ SOC</button>
+</div>
+
+<div class="pane" id="p-how" hidden>
+<h2>📖 How to Use</h2>
+<ul class="plain">
+<li>🚉 <b>Click a stop</b> to see what the thief does, what it means in security, what spots it, and a link to that tactic on the official MITRE matrix.</li>
+<li>💬 Practice the anchor out loud: <b>Case it → Get in → Settle in → Room to room → Grab the jewels → Wreck it</b>, and add "🔄 roughly in this order": a real thief skips, repeats and comes back (the amber boxes).</li>
+<li>👔 Use this with non-technical executives; use the 🔗 Enterprise Matrix for the technical version.</li>
+<li>🆕 Uses the current 15 tactics: Defense Evasion is now split into 🥷 Stealth and 🛑 Defense Impairment.</li>
+</ul>
+</div>
+
+<div class="pane" id="p-map">
+<h2>🧠 Executive-level map</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏠 In the house</th><th>💻 In the company</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+<p class="say">"Think of your company as a house. The doors and windows are your attack surface, the keys are credentials, the alarm and cameras are your security controls, and the safe is your most sensitive data."</p>
+</div>
+
+<div class="pane" id="p-risk" hidden>
+<h2>🚨 Where the business risk comes in</h2>
+<p style="margin-top:0">❌ The biggest mistake is thinking "as long as the thief hasn't reached the safe, we're okay." 🚨 You're already at risk the moment someone unauthorized is inside the house.</p>
+<p class="flow">👀 See the thief → 🚨 spot abnormal behavior → 🛑 stop their movement → 🔒 protect the valuables</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Approach</th><th>❓ The question it answers</th></tr></thead><tbody>
+<tr><td>📁 Data security</td><td>"How do we protect the safe and the valuables?" 🔒💎</td></tr>
+<tr><td>🧠 Threat detection</td><td>"Is there somebody in my house who shouldn't be here, and what are they doing?" 🥷🏠</td></tr>
+</tbody></table></div>
+<p class="say">"Protecting the safe matters, but the real question is whether you'd notice a stranger walking through your hallway. That's the difference between data protection and threat detection."</p>
+</div>
+
+<div class="pane" id="p-story" hidden>
+<h2>🎬 The burglary, step by step</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🎬 Step</th><th>🥷 In the house</th><th>💻 What really happened</th><th>⛓️ Kill Chain step</th></tr></thead><tbody id="storyRows"></tbody></table></div>
+<p class="say">"🔓 Exploitation is getting in, ⬆️ privilege escalation is moving up, ➡️ lateral movement is moving across, and 🎯 actions on objectives is completing the mission."</p>
+</div>
+
+<div class="pane" id="p-apt" hidden>
+<h2>🕵️ APT (Advanced Persistent Threat)</h2>
+<p style="margin-top:0">An APT isn't a burglar who tries the front door once and leaves. It's a skilled burglar who gets in quietly, hides, learns your routine and stays for days or weeks without being noticed, waiting for the right moment.</p>
+<ul class="plain"><li>🎓 <b>Advanced</b> = skilled attacker and tools</li><li>⏳ <b>Persistent</b> = stays in the environment a long time</li><li>🥷 <b>Threat</b> = a malicious person or group</li></ul>
+<p class="say">"An APT is like a professional burglar who gets into your house quietly, stays hidden, studies where the valuables are and tries not to trip the alarm while getting ready to steal them."</p>
+</div>
+
+<div class="pane" id="p-soc" hidden>
+<h2>🖥️ SOC (Security Operations Center)</h2>
+<p style="margin-top:0">🏠 The SOC is the team in the security room watching every camera, alarm, door and sensor to see if a burglar is trying to get in.</p>
+<ul class="plain"><li>🚨 Monitoring security alerts</li><li>🔍 Investigating suspicious behavior</li><li>🛡️ Responding to incidents</li><li>🧪 Analyzing malware and phishing</li><li>📊 Using SIEM, XDR and EDR tools (and SOAR to automate the response)</li><li>📞 Escalating serious threats</li></ul>
+<p class="say">"The SOC is the security control room. SOAR (Security Orchestration, Automation and Response) is the extra pair of hands that checks every alarm the second it rings, so the people in the room only chase real burglars."</p>
+</div>
+
+<script>
+{
+const Z=[
+["🌳 Outside: case it","#7fb2e5",[
+["🔎 Reconnaissance","TA0043","Watches the house, learns when people leave, finds the cameras and doors","Researches the company, employees, systems and weaknesses","Attack surface monitoring, threat intel, OSINT monitoring"],
+["🛠️ Resource Development","TA0042","Gets tools, a disguise, a fake ID and a getaway car","Prepares malware, domains, accounts and infrastructure","Threat intel, new-domain monitoring"]]],
+["🚪 At the door: get in","#6fd4c4",[
+["🚪 Initial Access","TA0001","Finds an unlocked window or tricks someone into opening the door","Phishing, stolen credentials, exploiting a vulnerability","Email security, MFA, WAF, EDR"],
+["⚙️ Execution","TA0002","Gets inside and starts the burglary","Malicious code or commands start running","EDR, application control"]]],
+["🛋️ Settle in","#a8d46f",[
+["🔁 Persistence","TA0003","Copies the house key so they can come back","Sets up a way to keep access after a reboot or cleanup","EDR, configuration monitoring"],
+["⬆️ Privilege Escalation","TA0004","Finds the master key to the locked rooms","Gains admin or higher privileges","PAM, patching, EDR"],
+["🥷 Stealth","TA0005","Avoids the cameras and hides their footprints","Blends in so security tools don't notice","EDR behavior analytics, SIEM"],
+["🛑 Defense Impairment","TA0112","Cuts the alarm wire","Disables or blinds security tools and logs","EDR tamper protection, alerts on log clearing"]]],
+["🚶 Room to room","#f0c46a",[
+["🔐 Credential Access","TA0006","Steals keys, alarm codes and the safe combination","Steals passwords, tokens and credentials","EDR, MFA, identity protection"],
+["🧭 Discovery","TA0007","Walks around to see which rooms hold valuables","Maps systems, users, apps, data and network","EDR, NDR"],
+["🚶 Lateral Movement","TA0008","Garage → kitchen → hallway → bedroom","Moves between systems, accounts, servers or clouds","NDR, segmentation, identity monitoring"]]],
+["💎 The safe: grab it","#f0a05a",[
+["💎 Collection","TA0009","Puts the jewelry, cash and documents in a bag","Gathers valuable or sensitive data","DLP, data access monitoring"],
+["📱 Command and Control","TA0011","Talks to a partner outside who coordinates the job","Compromised systems talk to attacker infrastructure","Firewall, proxy, DNS monitoring, NDR"],
+["📤 Exfiltration","TA0010","Carries the bag out of the house","Sensitive data leaves the organization","DLP, egress filtering, NDR"]]],
+["💥 Wreck it","#f08a7a",[
+["💥 Impact","TA0040","Damages the house or locks the owners out","Ransomware, destruction, manipulation or outage","Backups, EDR, resilience planning"]]]];
+const S=[];
+const zs=document.getElementById('zones');
+zs.innerHTML=Z.map(([n,c,ss])=>`<div class="zone" style="--c:${c}"><h3>${n}</h3>${ss.map(s=>{S.push(s);return `<button class="s" style="--c:${c}" data-i="${S.length-1}" aria-pressed="false">${s[0]}<span class="th">${s[1]}</span></button>`}).join('')}</div>`).join('');
+const card=document.getElementById('card');
+const show=i=>{const s=S[i];card.innerHTML=`<div><h3>${s[0]}</h3><p class="thief">🥷 ${s[2]}</p></div><dl><dt>💻 In security</dt><dd>${s[3]}</dd><dt>👀 What spots it</dt><dd>${s[4]}</dd><dt>🔗 Official page</dt><dd><a href="https://attack.mitre.org/tactics/${s[1]}/">${s[1]} on attack.mitre.org</a></dd></dl>`;zs.querySelectorAll('.s').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+zs.addEventListener('click',e=>{const b=e.target.closest('.s');if(b)show(+b.dataset.i)});
+show(10);
+const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
+rows('mapRows',[["🏠 House","Company"],["🚪 Doors and windows","Attack surface"],["👥 People living there","Employees"],["🔑 Keys","Credentials"],["🚨 Alarm and cameras","Security controls"],["🖥️ Security room","SOC"],["🚶 Moving room to room","Lateral movement"],["🛏️ Valuable rooms","Critical systems"],["💎 Jewelry and cash","Sensitive data"],["🔒 The safe","Protected database"],["🥷 The thief","Threat actor"]]);
+rows('storyRows',[
+["1️⃣","🔍 Watches the family online","Researches employees on LinkedIn","🔍 Reconnaissance"],
+["2️⃣","🛠️ Builds a fake delivery box with a trap inside","Builds a malicious Excel file carrying ransomware","🛠️ Weaponization"],
+["3️⃣","📦 Leaves it at the front door","Sends it in a phishing email","📧 Delivery"],
+["4️⃣","🚪 Someone opens the box and lets them in","An employee opens the file and the malware runs","💥 Exploitation"],
+["5️⃣","🔑 Copies the house key","Installs a Remote Access Trojan (RAT)","💾 Installation"],
+["6️⃣","📱 Calls the partner waiting outside","The RAT contacts the attacker's command-and-control server","📡 Command & Control"],
+["7️⃣","🚶 Finds the master key, walks room to room, fills the bag, wrecks the place","Escalates privileges, moves laterally, steals data, deploys ransomware","🎯 Actions on Objectives"]]);
+const tabs=document.getElementById('tabs');
+const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);try{localStorage.setItem('thiefTab',p)}catch(e){}};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)openTab(t.dataset.p)});
+let saved=null;try{saved=localStorage.getItem('thiefTab')}catch(e){}
+openTab(saved||'map');
+}
+</script>
+<footer>🛡️ Tactic names and IDs come from the public <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> framework. The house is my own way of explaining them.</footer></div>
+</body></html>
