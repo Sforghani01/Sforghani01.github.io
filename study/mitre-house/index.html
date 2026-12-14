@@ -46,7 +46,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media(max-width:900px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.zones{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div id="hzslot"></div><script src="house-pic.js?v=3"></script>
+<div id="hzslot"></div><script src="house-pic.js?v=4"></script>
 <p class="anchor" style="margin:4px 0 10px">👇 The 15 tactics are the thief's route below: click one to open it. Or see them all in the 🛡️ All 15 tactics tab.</p>
 <section class="route" aria-label="The thief's route">
 <p class="anchor">💬 Case it → Get in → Settle in → Room to room → Grab the jewels → Wreck it <span style="color:var(--amb);font-weight:600">🔄 roughly in this order</span></p>
@@ -174,7 +174,7 @@ const card=document.getElementById('card');
 const show=i=>{const s=S[i];card.innerHTML=`<div><h3>${s[0]}</h3><p class="thief">🥷 ${s[2]}</p></div><dl><dt>💻 In security</dt><dd>${s[3]}</dd><dt>👀 What spots it</dt><dd>${s[4]}</dd><dt>🔗 Official page</dt><dd><a href="https://attack.mitre.org/tactics/${s[1]}/">${s[1]} on attack.mitre.org</a></dd></dl>`;zs.querySelectorAll('.s').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 zs.addEventListener('click',e=>{const b=e.target.closest('.s');if(b)show(+b.dataset.i)});
 show(10);
-const PIN={"1":[0],"2":[1,13],"3":[2],"4":[2],"5":[8,4],"6":[6],"7":[7],"8":[2],"9":[9,10],"10":[5],"11":[],"12":[10],"13":[11,13],"14":[12],"15":[14]};
+const PIN={"1":[0],"2":[1,13],"3":[2],"4":[2],"5":[8,4],"6":[6],"7":[7],"8":[2],"9":[9,10],"10":[5],"11":[],"12":[10],"13":[11,13],"14":[12],"15":[14],"16":[2,8],"17":[3,10]};
 const hz=document.getElementById('hz-mitre');
 if(hz)hz.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t)return;const m=PIN[t.dataset.n]||[];zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));if(m.length){show(m[0]);zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));const first=zs.querySelector('.s[data-i="'+m[0]+'"]');if(first)first.scrollIntoView({block:'nearest',behavior:'smooth'})}});
 zs.addEventListener('click',()=>zs.querySelectorAll('.s.hl').forEach(b=>b.classList.remove('hl')));
