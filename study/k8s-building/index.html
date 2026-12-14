@@ -15,10 +15,11 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:
 h2{font-size:22px;margin:0 0 12px;line-height:1.2}
 .sub{color:var(--mut);margin:0 0 18px;max-width:80ch}
 a{color:var(--k8s)}
-.pic{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.pic{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
 @media (max-width:860px){.pic{grid-template-columns:1fr}}
 svg{width:100%;height:auto;display:block}
-.legend{list-style:none;margin:0;padding:0;font-size:17px;display:grid;gap:5px}
+.legend{list-style:none;margin:0;padding:0;font-size:19px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+@media(max-width:800px){.legend{grid-template-columns:minmax(0,1fr)}}
 .legend li{display:flex;gap:8px}
 .pin{flex:0 0 22px;height:22px;border-radius:50%;background:var(--amb);color:#141821;font-weight:700;font-size:15px;display:grid;place-items:center}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
@@ -40,7 +41,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
 <h1>🏢 Containers + ☸️ Kubernetes Building Analogy</h1>
-<p class="sub">🏙️ Kubernetes (K8s) is an <b>apartment complex</b>: 🏢 the management office decides who lives where, 🏠 each building is a node, 🚪 each unit is a pod, 🛋️ each room is a 🐳 container, and 🏪 the furniture comes from a warehouse (the registry). 🔗 Related: <a href="../../cheatsheets/cloud/">☁️ Cloud Cheat Sheet</a> · <a href="../cicd-house/">🏠 CI/CD House Analogy</a>.</p>
+<p class="sub">🏙️ Kubernetes (K8s) is an <b>apartment complex</b>: 🏢 the management office decides who lives where, 🏠 each building is a node, 🚪 each unit is a pod, 🛋️ each room is a 🐳 container, and 🏪 the furniture comes from a warehouse (the registry). 🔗 Related: <a href="../../cheatsheets/containers/">🐳 Containers + Kubernetes Cheat Sheet</a> (Docker + kubectl commands) · <a href="../../cheatsheets/cloud/">☁️ Cloud Cheat Sheet</a> · <a href="../cicd-house/">🏠 CI/CD House Analogy</a>.</p>
 
 <style>
 .hz{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin:0 0 18px}
@@ -70,7 +71,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <h2 style="margin-top:6px">🗺️ The complex as a map</h2>
 <div class="pic">
 <svg viewBox="0 0 900 540" role="img" aria-label="Apartment complex map: management office, two buildings with apartment units and rooms, a main gate, a furniture warehouse and a key lockbox, with numbered pins">
-<defs><style>.t{font:600 17px Calibri,Carlito,system-ui,sans-serif;fill:#e8edf4}.s{font:12.5px Calibri,Carlito,system-ui,sans-serif;fill:#9fb0c4}.pc{fill:#f0c46a}.pn{font:700 15px Calibri,Carlito,sans-serif;fill:#141821;text-anchor:middle}</style></defs>
+<defs><style>.t{font:600 17.5px Calibri,Carlito,system-ui,sans-serif;fill:#e8edf4}.s{font:15px Calibri,Carlito,system-ui,sans-serif;fill:#9fb0c4}.pc{fill:#f0c46a}.pn{font:700 15px Calibri,Carlito,sans-serif;fill:#141821;text-anchor:middle}</style></defs>
 <rect x="10" y="10" width="880" height="520" rx="16" fill="#18202c" stroke="#2c3746" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="30" y="38" class="t">🏙️ Cluster = the apartment complex</text>
 <!-- office -->
