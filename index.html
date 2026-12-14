@@ -10,19 +10,20 @@
   :root{--bg:#0f1420;--card:#171e2e;--line:#26304a;--text:#e6eaf2;--muted:#9aa5bd;--accent:#4f9cff;--accent2:#35d0a6}
   @media (prefers-color-scheme: light){:root{--bg:#f6f8fc;--card:#fff;--line:#dfe5f0;--text:#141a26;--muted:#5a667e;--accent:#1f6fe0;--accent2:#0f9a76}}
   *{box-sizing:border-box}
-  body{margin:0;font-size:17px;font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  html{font-size:18px}
+  body{margin:0;font-size:19px;font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
   nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
   nav .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 20px}
   nav .brand{font-weight:700;margin-right:auto}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
   header{padding:64px 0 40px}
   header h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 6px}
   header .role{color:var(--accent2);font-weight:600;letter-spacing:.02em}
-  header p{color:var(--muted);max-width:680px}
+  header p{color:var(--muted);max-width:780px}
   .herow{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
   .herow .txt{flex:1 1 420px}
-  .avatar{flex:0 0 150px;width:150px;height:150px;border-radius:50%;border:3px solid var(--accent);background:var(--card);display:grid;place-items:center;overflow:hidden;position:relative}
+  .avatar{flex:0 0 180px;width:180px;height:180px;border-radius:50%;border:3px solid var(--accent);background:var(--card);display:grid;place-items:center;overflow:hidden;position:relative}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
   .avatar .ini{font-size:3rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
   @media(max-width:600px){.avatar{width:110px;height:110px;flex-basis:110px}.avatar .ini{font-size:2.2rem}}
@@ -31,7 +32,7 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   section{padding:36px 0;border-top:1px solid var(--line)}
   h2{margin:0 0 18px;font-size:1.5rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
   .card h3{margin:0 0 6px;font-size:1.05rem}
   .card p{margin:0;color:var(--muted);font-size:.95rem}
