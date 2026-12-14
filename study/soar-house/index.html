@@ -19,12 +19,13 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* labeled pictures */
-.hz{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin:0 0 18px}
+.hz{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px}
 .hz .pic{align-self:start;background:#0f1a2b;border:1px solid #2c3746;border-radius:10px;overflow:hidden}
 .hz svg{display:block;width:100%;height:auto}
 .hz .pin{cursor:pointer}.hz .pin circle{fill:#f0c46a;stroke:#141821;stroke-width:3}.hz .pin text{font:700 14px Calibri,Carlito,"Segoe UI",system-ui,sans-serif;fill:#141821;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .hz .pin.on circle{fill:#4fc3b5;stroke:#fff}
-.hz ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:640px;overflow:auto}
+.hz ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:800px){.hz ol{grid-template-columns:minmax(0,1fr)}}
 .hz li button{width:100%;text-align:left;background:#1d2532;border:1px solid #2c3746;border-radius:8px;color:#e8edf4;font:inherit;font-size:19px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
 .hz li button .no{background:#f0c46a;color:#141821;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:15px}
 .hz li button b{display:block}.hz li button span.m{color:#9fb0c4}
