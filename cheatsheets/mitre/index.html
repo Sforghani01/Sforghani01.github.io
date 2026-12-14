@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🛡️ MITRE ATT&amp;CK Cheat Sheet | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="MITRE ATT&amp;CK quick reference: the 15 tactics, the Cyber Kill Chain, how to use ATT&amp;CK with a customer, attack types, NDR vs EDR vs SIEM vs XDR, disciplines, tools and security team colors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<meta name="claude:search" content="An interview study page on the MITRE ATT&CK Enterprise framework: the 15 tactics drawn as an attack route from preparing to causing damage, where clicking a tactic shows its goal, an example technique with its ID, the control being tested and a line to say. Tabs cover the Cyber Kill Chain, a house-and-thief metaphor, common attack types, NDR vs EDR vs SIEM vs XDR, offensive and defensive disciplines, security tools by discipline, security team colors and how to use ATT&CK with a customer. Works like a cybersecurity cheat sheet.">
+<style>
+/* VOICE calm study tool, work register · IDEA an attack timeline / kill chain printed as a route: 15 tactic stops in 6 stages · PICTURE the clickable 15-tactic route grouped into stage bands, detail card under it · COLOUR deep navy ground, stage colours from cool (prepare) to hot (impact), amber for the new 2025 split · TYPE Calibri,Carlito, four sizes · LAYOUT title, route full width, card, tabs; stages stack on phones */
+:root{color-scheme:dark;--bg:#151a22;--panel:#1d2532;--pan2:#222c3b;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:75ch}
+a{color:var(--blue2)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to troubleshooting / cheat sheets</a><a href="../../">🚀 Home</a></nav>
+<h1>🛡️ MITRE ATT&amp;CK Cheat Sheet</h1>
+<p class="sub">🎯 <b>Tactic</b> = WHY (the attacker's goal) · 🛠️ <b>Technique</b> = HOW (the method) · 🔍 <b>Sub-technique</b> = a more specific how. Credential Access is a tactic; Brute Force is a technique. The Enterprise matrix now has <b>15 tactics</b>: Defense Evasion was split into 🥷 Stealth and 🛑 Defense Impairment. Attackers don't follow them in order; they skip and repeat.</p>
+
+<style>
+.route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.anchor{font-size:17px;font-weight:600;margin:0 0 12px}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stage{border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c)}
+.stage h3{margin:0 0 2px;font-size:14px;color:var(--c)}
+.t{background:var(--pan2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;color:var(--ink);font:inherit;font-size:14px;padding:7px 8px;text-align:left;cursor:pointer;min-height:44px;line-height:1.25}
+.t .id{display:block;font-size:12px;color:var(--mut)}
+.t.new{box-shadow:inset 0 0 0 1px var(--amb)}
+.t:hover{background:#28344a}
+.t:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.t[aria-pressed=true]{background:var(--c);color:#10151c;border-color:var(--c)}
+.t[aria-pressed=true] .id{color:#10151c}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#121820;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 4px;font-size:22px}
+.card .goal{font-size:18px;color:var(--blue2);margin:0 0 10px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:0;font-style:italic}
+.legend{color:var(--mut);font-size:13px;margin:10px 0 0}
+@media(max-width:900px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.stages{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="route" aria-label="The 15 tactics">
+<p class="anchor">💬 Prepare → Get in → Stay in → Move around → Take stuff → Cause damage <span style="color:var(--amb);font-weight:600">🔄 roughly in this order</span></p>
+<style>.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}.loop div{background:#2a2414;border:1px solid #5a4a22;border-radius:8px;padding:8px 10px;font-size:14px}.loop b{color:var(--amb)}@media(max-width:800px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="loop" aria-label="Not a straight line">
+<div><b>⏭️ Skip</b><br>Stolen credentials can jump straight from Initial Access to Lateral Movement.</div>
+<div><b>🔁 Repeat</b><br>Discovery → Credential Access → Lateral Movement loops on every new machine.</div>
+<div><b>🌫️ Always on</b><br>Stealth, Defense Impairment and C2 run in the background the whole time.</div>
+<div><b>↩️ Go back</b><br>Kicked out? They return to Initial Access, or Persistence brings them back in.</div>
+</div>
+<div class="stages" id="stages"></div>
+<div class="card" id="card"></div>
+<p class="legend">🟨 Amber outline = new in the split of Defense Evasion. IDs: TA = tactic, T = technique (T1059.001 = sub-technique .001). Check the live matrix at <a href="https://attack.mitre.org/">attack.mitre.org</a> before quoting an ID.</p>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+h3.sec{font-size:18px;margin:18px 0 8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="cust" aria-selected="true">🎤 With a customer</button>
+<button class="tab" role="tab" data-p="kc" aria-selected="false">⛓️ Cyber Kill Chain</button>
+<button class="tab" role="tab" data-p="thief" aria-selected="false">🥷 House &amp; thief</button>
+<button class="tab" role="tab" data-p="atk" aria-selected="false">💣 Attack types</button>
+<button class="tab" role="tab" data-p="tools4" aria-selected="false">🔄 NDR · EDR · SIEM · XDR</button>
+<button class="tab" role="tab" data-p="disc" aria-selected="false">⚔️ Disciplines</button>
+<button class="tab" role="tab" data-p="tools" aria-selected="false">🧰 Tools</button>
+<button class="tab" role="tab" data-p="team" aria-selected="false">🎨 Team colors</button>
+</div>
+
+<div class="pane" id="p-how" hidden>
+<h2>📖 How to Use</h2>
+<ul class="plain">
+<li>🚉 <b>Click a tactic</b> on the route to see its goal, an example technique with its ID, the control that tests or stops it, and a line to say.</li>
+<li>💬 Say the stages out loud until they stick: <b>Prepare → Get in → Stay in → Move around → Take stuff → Cause damage</b>, and always add "🔄 roughly in this order": attackers skip, repeat and loop back (the amber boxes under the anchor line).</li>
+<li>🔗 Related: <a href="https://attack.mitre.org/matrices/enterprise/">MITRE ATT&amp;CK Enterprise Matrix</a> · <a href="../../study/mitre-house/">🏠 MITRE ATT&amp;CK House Analogy</a> (the executive version).</li>
+<li>🎤 <b>With a customer</b> has answers for three angles: training gaps, control validation, and SOAR automation.</li>
+<li>🧰 Tabs below: attack types, offensive and defensive disciplines, tools by discipline, and the security team colors.</li>
+</ul>
+</div>
+
+<div class="pane" id="p-cust">
+<h2>🎤 How to use ATT&amp;CK with a customer</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🎯 Angle</th><th>❓ They might ask</th><th>💬 What to say</th></tr></thead><tbody id="custRows"></tbody></table></div>
+<h3 class="sec">🧑‍💼 TAM moments</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>🎯 Moment</th><th>💬 What it sounds like</th></tr></thead><tbody id="tamRows"></tbody></table></div>
+<p class="note">🧠 A TAM doesn't run the attacks. The job is to help customers understand the results and close the gaps.</p>
+</div>
+
+<div class="pane" id="p-kc" hidden>
+<h2>⛓️ Cyber Kill Chain (Lockheed Martin, 7 steps)</h2>
+<p style="margin-top:0">🧭 MITRE ATT&amp;CK isn't technically a kill chain, but its tactics can be laid out in attack order like one. The Kill Chain is the simpler, older 7-step story; ATT&amp;CK is the detailed catalogue of how.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>⛓️ Step</th><th>💡 What happens</th><th>💣 Common attacks</th><th>🎯 Goal</th><th>🛡️ Defense</th></tr></thead><tbody id="kcRows"></tbody></table></div>
+<h3 class="sec">🎬 Example attack flow</h3>
+<ol class="plain" style="padding-left:22px"><li>🔍 Attacker researches employees on LinkedIn.</li><li>🛠️ Builds a malicious Excel file carrying ransomware.</li><li>📧 Sends it in a phishing email.</li><li>💥 An employee opens the file and the malware runs.</li><li>💾 The malware installs a Remote Access Trojan (RAT).</li><li>📡 The RAT contacts the attacker's command-and-control server.</li><li>🎯 The attacker escalates privileges, moves laterally, steals data, then deploys ransomware.</li></ol>
+<p class="note">🎤 Interview tip: 🔓 Exploitation = getting in · ⬆️ Privilege escalation = moving up · ➡️ Lateral movement = moving across · 🎯 Actions on objectives = completing the mission. Detection tools aim to catch the attacker early, before exfiltration or impact.</p>
+</div>
+
+<div class="pane" id="p-thief" hidden>
+<h2>🥷 The house and the thief</h2>
+<p style="margin-top:0">🏠 The company is the house, 🥷 the attacker is a thief, and 💎 the sensitive data is the jewelry in the safe. 🔗 Full clickable version: <a href="../../study/mitre-house/">🏠 MITRE ATT&amp;CK House Analogy</a>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🎯 Tactic</th><th>🥷 What the thief does</th><th>💻 What it means in security</th></tr></thead><tbody id="thiefRows"></tbody></table></div>
+<h3 class="sec">🧠 Executive-level map</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>🏠 House</th><th>💻 Company</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+<h3 class="sec">🚨 Where the business risk comes in</h3>
+<p>❌ The mistake is thinking "as long as the thief hasn't reached the safe, we're okay." 🚨 You're at risk the moment someone unauthorized is inside the house. The job is: 👀 see the thief → 🚨 spot abnormal behavior → 🛑 stop their movement → 🔒 protect the valuables.</p>
+<ul class="plain"><li>📁 <b>Data security:</b> "How do we protect the safe and the valuables?"</li><li>🧠 <b>Threat detection:</b> "Is someone in my house who shouldn't be, and what are they doing?"</li><li>🕵️ <b>APT (Advanced Persistent Threat):</b> a professional burglar who gets in quietly, stays hidden for days or weeks, studies where the valuables are and avoids the alarm. Advanced = skilled tools · Persistent = stays a long time · Threat = a malicious group.</li><li>🖥️ <b>SOC (Security Operations Center):</b> the team in the security room watching every camera, alarm, door and sensor: monitoring alerts, investigating, responding, analyzing malware and phishing, escalating serious threats with SIEM, EDR and XDR tools.</li></ul>
+</div>
+
+<div class="pane" id="p-tools4" hidden>
+<h2>🔄 NDR vs. EDR vs. SIEM vs. XDR</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧰 Tool</th><th>👀 What it watches</th><th>🏠 In the house</th><th>💡 Best at</th><th>🏢 Examples</th></tr></thead><tbody id="t4Rows"></tbody></table></div>
+<p class="note">💬 "EDR sees the device, NDR sees the network, SIEM collects everyone's logs, and XDR ties the signals together into one story. SOAR then acts on what they find."</p>
+</div>
+
+<div class="pane" id="p-atk" hidden>
+<h2>💣 Common attack types</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>💣 Attack</th><th>💡 What it means</th><th>🎯 Target</th><th>🛡️ Typical defense</th></tr></thead><tbody id="atkRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-disc" hidden>
+<h2>⚔️ Offensive and defensive disciplines</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>⚔️ Discipline</th><th>💡 What it is</th><th>⏱️ How often</th><th>🎯 Question it answers</th></tr></thead><tbody id="discRows"></tbody></table></div>
+<p class="note">💬 Memory anchor: Scanning = find holes → Pentest = try the holes once → BAS = test controls nonstop → Attack path = trace the route to the crown jewels.</p>
+</div>
+
+<div class="pane" id="p-tools" hidden>
+<h2>🧰 Security tools by discipline</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Discipline</th><th>🧰 Tools</th><th>🔑 One to remember</th></tr></thead><tbody id="toolRows"></tbody></table></div>
+<p class="note">⚠️ Examples of well-known tools in each category, not endorsements.</p>
+</div>
+
+<div class="pane" id="p-team" hidden>
+<h2>🎨 Security team colors</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🎨 Team</th><th>🧩 Made from</th><th>💡 Who they are</th><th>🎯 Main job</th></tr></thead><tbody id="teamRows"></tbody></table></div>
+<p class="note">🧠 🔴 Attack + 🔵 Defend = 🟣 Purple (improve detection together) · 🔴 Attack + 🟡 Build = 🟠 Orange (build with a hacker mindset) · 🔵 Defend + 🟡 Build = 🟢 Green (build with visibility). 💬 "BAS makes purple teaming continuous: it runs red-team techniques safely, shows the blue team what was missed, and lets them retest after tuning."</p>
+</div>
+
+<script>
+{
+const ST=[
+["🧰 Prepare","#7fb2e5",[
+["🔎 Reconnaissance","TA0043","Gather information about the target","Active Scanning","T1595","Scanning public systems, harvesting employee names from LinkedIn","Attack surface management, OSINT monitoring","\"Recon is the attacker casing the building before they try a door.\""],
+["🏗️ Resource Development","TA0042","Build attack infrastructure","Acquire Infrastructure","T1583","Buying domains, setting up C2 servers, acquiring malware","Threat intel, domain monitoring","\"They set up their own tools before they touch ours.\""]]],
+["🚪 Get in","#6fd4c4",[
+["🚪 Initial Access","TA0001","Get a foothold inside","Phishing","T1566","Phishing, exploiting public-facing apps, stolen credentials","Email security, WAF, MFA","\"Initial access is the first foothold, usually a phish or stolen login.\""],
+["⚙️ Execution","TA0002","Run malicious code","PowerShell","T1059.001","PowerShell, scripts, malicious macros","EDR, application control","\"Execution is when their code actually runs on our machine.\""]]],
+["🔁 Stay in","#a8d46f",[
+["🔁 Persistence","TA0003","Survive a reboot or cleanup","Scheduled Task/Job","T1053","Scheduled tasks, registry run keys, new accounts","EDR, configuration monitoring","\"Persistence is how they come back after we reboot.\""],
+["⬆️ Privilege Escalation","TA0004","Gain admin / root / SYSTEM rights","Exploitation for Privilege Escalation","T1068","Exploiting a vulnerability, abusing misconfigured permissions","PAM, patching, EDR","\"They start as a user and work their way up to admin.\""],
+["🥷 Stealth","TA0005","Blend in and stay hidden","Masquerading","T1036","Disguising files or processes as legitimate, encoding, timestomping","EDR behavior analytics, SIEM","\"Stealth is hiding: they look like normal activity.\"",1],
+["🛑 Defense Impairment","TA0112","Blind the defenders","Disable or modify security tools","T1562.001 (renumbered in the split; check the matrix)","Disabling the EDR agent, clearing event logs, muting alert policies","EDR tamper protection, log forwarding, alerting on log clearing","\"Stealth is they hid; defense impairment is they blinded us.\"",1]]],
+["↔️ Move around","#f0c46a",[
+["🔑 Credential Access","TA0006","Steal passwords and tokens","Brute Force","T1110","Credential dumping (LSASS / Mimikatz), keylogging, password spraying","EDR, MFA, identity protection","\"Stolen credentials let them walk in the front door.\""],
+["🧭 Discovery","TA0007","Map the internal environment","System Information Discovery","T1082","Enumerating users, shares, hosts, OS and configuration","EDR, network monitoring","\"Discovery is them reading the floor plan from the inside.\""],
+["↔️ Lateral Movement","TA0008","Move from machine to machine","Remote Desktop Protocol","T1021.001","Pass-the-hash, RDP, remote services","Network segmentation, EDR, identity monitoring","\"Lateral movement is hopping from one machine to the next toward the crown jewels.\""]]],
+["📦 Take stuff","#f0a05a",[
+["📦 Collection","TA0009","Gather valuable data","Data from Local System","T1005","Grabbing files, databases, screenshots, email archives","DLP, data access monitoring","\"Collection is packing the bags.\""],
+["📡 Command and Control","TA0011","Remotely control compromised hosts","Application Layer Protocol","T1071","Beaconing over HTTPS, DNS tunneling","Firewall, proxy, NDR","\"C2 is the attacker's remote control, hidden in normal web traffic.\""],
+["📤 Exfiltration","TA0010","Get the data out","Exfiltration Over C2 Channel","T1041","Uploading to cloud storage, exfil over C2 or DNS","DLP, proxy, egress filtering","\"Exfiltration is the data leaving the building.\""]]],
+["💥 Cause damage","#f08a7a",[
+["💥 Impact","TA0040","Disrupt, destroy or extort","Data Encrypted for Impact","T1486","Ransomware encryption, data destruction, service outage","Backups, EDR, resilience controls","\"Impact is the damage: ransomware is the classic example.\""]]]];
+const T=[];
+document.getElementById('stages').innerHTML=ST.map(([n,c,ts])=>`<div class="stage" style="--c:${c}"><h3>${n}</h3>${ts.map(t=>{T.push([...t,c]);return `<button class="t${t[8]?' new':''}" style="--c:${c}" data-i="${T.length-1}" aria-pressed="false">${t[0]}<span class="id">${t[1]}</span></button>`}).join('')}</div>`).join('');
+const card=document.getElementById('card');
+const show=i=>{const t=T[i];card.innerHTML=`<div><h3>${t[0]} <span style="color:var(--mut);font-size:16px">${t[1]}</span></h3><p class="goal">🎯 ${t[2]}</p><p class="say">💬 ${t[7]}</p></div><dl><dt>🛠️ Example technique</dt><dd>${t[3]} — ${t[4]}</dd><dt>🧪 More examples</dt><dd>${t[5]}</dd><dt>🛡️ Control tested</dt><dd>${t[6]}</dd></dl>`;document.querySelectorAll('.t').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+document.getElementById('stages').addEventListener('click',e=>{const b=e.target.closest('.t');if(b)show(+b.dataset.i)});
+show(8);
+const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
+rows('custRows',[
+["🎓 Training platform","\"How could ATT&CK help an enterprise customer?\"","\"I'd use ATT&CK to find gaps in the security team's skills. If their SOC analysts struggle to detect lateral movement or credential attacks, we align hands-on training to those techniques, then measure learner progress and practical assessment results.\""],
+["🧪 Control validation (BAS)","\"How secure are we, really?\"","\"We run safe simulations of real techniques against each control and map the results to ATT&CK, so you see which tactics you block, which you only detect, and which you miss, and track that over time.\""],
+["🤖 SOAR / AI SOC","\"How does ATT&CK fit into automation?\"","\"Alerts arrive tagged with technique IDs, so a workflow can route by technique: credential access goes to an identity playbook, lateral movement to host isolation. It also shows which tactics already have an automated response and which are still manual.\""],
+["🌐 Any security vendor","\"What's the difference between a tactic and a technique?\"","\"The tactic is why, the attacker's goal; the technique is how they do it. Credential Access is the why, Brute Force is one how.\""]]);
+rows('tamRows',[
+["🧾 Interpreting results","\"The simulation showed your EDR didn't block credential dumping. Here's what that means and where to tune it.\""],
+["🔁 Driving the retest loop","\"Your team pushed a new detection rule. Let's rerun that scenario to confirm it catches it now.\""],
+["📊 QBR value story","\"Since onboarding, your prevention rate for lateral movement went from X to Y.\""],
+["🚨 New-threat response","\"A new ransomware campaign dropped this week. Here's how you tested against it.\""]]);
+rows('atkRows',[
+["🎣 Phishing","Tricking users into clicking links or giving up credentials","People / email","Email security, training, MFA"],
+["🦠 Malware","Malicious software: viruses, trojans, spyware","Endpoints","EDR / antivirus"],
+["🔒 Ransomware","Encrypts data and demands payment","Endpoints, servers, backups","EDR, backups, segmentation"],
+["🔑 Credential stuffing / brute force","Reusing leaked passwords or guessing them","Login portals","MFA, rate limiting, lockouts"],
+["🧪 Credential dumping","Pulling passwords or hashes from system memory","Windows hosts (LSASS)","EDR, Credential Guard"],
+["🎫 Pass-the-hash / pass-the-ticket","Using stolen hashes or Kerberos tickets without the password","Active Directory","Identity protection, PAM"],
+["💉 SQL injection","Malicious input that manipulates a database","Web apps","WAF, secure coding"],
+["🌐 Cross-site scripting (XSS)","Injecting scripts into pages other people view","Web apps / users","WAF, input sanitization"],
+["🕳️ Zero-day exploit","Attacking a flaw that has no patch yet","Any software","EDR behavior detection, segmentation"],
+["🧑‍💻 Insider threat","Misuse by an employee or contractor","Data, systems","DLP, UEBA, least privilege"],
+["🌊 DDoS","Flooding a service to knock it offline","Websites, networks","DDoS protection, CDN"],
+["🕸️ Man-in-the-middle","Intercepting traffic between two parties","Network traffic","TLS, network security"],
+["🧬 Supply chain attack","Compromising a vendor or update to reach its customers","Third-party software","Vendor risk management, code signing"],
+["☁️ Cloud misconfiguration abuse","Exploiting open storage buckets or over-permissive IAM","Cloud environments","CSPM, cloud IAM hygiene"],
+["🧠 Living off the land (LOTL)","Using built-in tools (PowerShell, WMI) so activity looks normal","Endpoints","EDR behavior analytics"],
+["🤖 AI-powered attacks / prompt injection","Using AI to scale attacks, or manipulating AI systems with malicious input","People, AI apps","AI security controls, user training"],
+["🎭 Digital impersonation","Pretending to be a trusted person or brand (fake executive, fake vendor, deepfake voice)","People, finance teams","Verification steps, training, email authentication"],
+["🔐 Account takeover (ATO)","Using stolen credentials or sessions to control a real user's account","Customer and employee accounts","MFA, session monitoring, ATO fraud prevention"]]);
+rows('kcRows',[
+["🔍 1. Reconnaissance","The attacker researches the victim","OSINT, LinkedIn research, email harvesting, DNS enumeration, port scanning (Nmap)","Find weaknesses before attacking","Limit public info, security awareness, network monitoring"],
+["🛠️ 2. Weaponization","The attacker builds the malicious payload","Ransomware in a Word document, trojan inside real software, malicious PDF, malware bundled with an exploit","Prepare the malware for delivery","Malware analysis, antivirus, sandboxing"],
+["📧 3. Delivery","The payload is sent to the victim","Phishing email, malicious attachment, fake login page, infected USB drive","Get the payload onto the victim's system","Email security gateway, spam filtering, user training"],
+["💥 4. Exploitation","A flaw is exploited or the user runs the malware","Unpatched vulnerability, opened attachment, browser exploit, remote code execution (RCE)","Gain initial access","Patch management, EDR, vulnerability management"],
+["💾 5. Installation","The malware installs and sets up persistence","Remote Access Trojan (RAT), ransomware install, spyware, startup services or scheduled tasks","Keep access to the device","EDR, application allow-listing, file integrity monitoring"],
+["📡 6. Command & Control (C2)","The device talks to the attacker's server","Beaconing, DNS tunneling, encrypted HTTPS, cloud-based C2","Let the attacker control the system remotely","Firewall rules, DNS monitoring, NDR, threat intel"],
+["🎯 7. Actions on Objectives","The attacker completes the mission","Lateral movement, privilege escalation, data exfiltration, ransomware encryption, credential dumping","Steal data, disrupt operations, take control","Least privilege, MFA, segmentation, continuous monitoring, EDR + SIEM"]]);
+rows('thiefRows',[
+["🔎 Reconnaissance","Watches the house, learns when people leave, finds the cameras and doors","Researches the company, employees, systems and weaknesses"],
+["🛠️ Resource Development","Gets tools, a disguise, a fake ID and a getaway car","Prepares malware, domains, accounts and infrastructure"],
+["🚪 Initial Access","Finds an unlocked window or tricks someone into opening the door","Phishing, stolen credentials, exploiting a vulnerability"],
+["⚙️ Execution","Gets inside and starts the burglary","Malicious code or commands start running"],
+["🔁 Persistence","Copies the house key to come back later","Sets up a way to keep access"],
+["⬆️ Privilege Escalation","Finds the master key to the locked rooms","Gains admin or higher privileges"],
+["🥷 Stealth","Avoids the cameras and hides their footprints","Blends in so security tools don't notice"],
+["🛑 Defense Impairment","Cuts the alarm wire","Disables or blinds security tools and logs"],
+["🔑 Credential Access","Steals keys, alarm codes and the safe combination","Steals passwords, tokens and credentials"],
+["🧭 Discovery","Walks around to see which rooms hold valuables","Maps systems, users, apps, data and network"],
+["🚶 Lateral Movement","Garage → kitchen → hallway → bedroom","Moves between systems, accounts, servers or clouds"],
+["💎 Collection","Puts the jewelry, cash and documents in a bag","Gathers valuable or sensitive data"],
+["📱 Command and Control","Talks to a partner outside who coordinates the job","Compromised systems talk to attacker infrastructure"],
+["📤 Exfiltration","Carries the bag out of the house","Sensitive data leaves the organization"],
+["💥 Impact","Damages the house or locks the owners out","Ransomware, destruction, manipulation or outage"]]);
+rows('mapRows',[["🏠 House","Company"],["🚪 Doors and windows","Attack surface"],["👥 People living there","Employees"],["🔑 Keys","Credentials"],["🚨 Alarm and cameras","Security controls"],["🚶 Moving room to room","Lateral movement"],["🛏️ Valuable rooms","Critical systems"],["💎 Jewelry and cash","Sensitive data"],["🔒 The safe","Protected database"],["🥷 The thief","Threat actor"]]);
+rows('t4Rows',[
+["🖥️ EDR (Endpoint Detection and Response)","Laptops, servers and the processes running on them","A motion sensor in every room","Stopping malware, isolating a host, seeing what ran","CrowdStrike, Defender for Endpoint, SentinelOne, Halcyon"],
+["📡 NDR (Network Detection and Response)","Traffic moving across the network","Cameras on the hallways and the driveway","Lateral movement, C2 beaconing, exfiltration, devices with no agent","Darktrace, Vectra AI, ExtraHop, Zeek"],
+["📊 SIEM (Security Information and Event Management)","Logs from everything: firewalls, identity, cloud, apps","The security room's recorder for every camera and door log","Correlating events, searching history, compliance reporting","Splunk, Sentinel, InsightIDR, QRadar"],
+["🧩 XDR (Extended Detection and Response)","Endpoint + network + identity + cloud signals together","One guard who watches every sensor and connects the dots","One incident story across tools, faster triage","Cortex XDR, Defender XDR, CrowdStrike Falcon Insight XDR"]]);
+rows('discRows',[
+["🔍 Vulnerability scanning","Automated scan for known weaknesses: missing patches, misconfigurations","Continuous / weekly","\"What holes exist?\""],
+["🕵️ Penetration testing","Authorized people try to break in and write up what they found","Point-in-time (yearly or quarterly)","\"Can someone get in right now?\""],
+["🔴 Red teaming","A stealthy, goal-based campaign that also tests whether defenders notice","Periodic engagements","\"Would we catch a real attacker?\""],
+["🔵 Blue team","The defenders: SOC, detection, response","Always on","\"Are we detecting and stopping attacks?\""],
+["🟣 Purple teaming","Red and blue working together in real time","Collaborative sessions","\"How do we close gaps together?\""],
+["🎣 Threat hunting","Searching for attackers who slipped past the alerts","Ongoing","\"Is someone already inside?\""],
+["🤖 Breach & attack simulation (BAS)","Automated, safe attack simulations against live security controls","Continuous","\"Do our controls actually work?\""],
+["🗺️ Attack path validation","Maps and tests the chains from entry point to crown jewels","Continuous","\"How could an attacker reach our critical assets?\""],
+["📊 Exposure validation / CTEM","Continuous Threat Exposure Management: find exposures, prove which matter, prioritize fixes","Continuous program","\"Which risks are real and urgent?\""]]);
+rows('toolRows',[
+["🔍 Vulnerability scanning","Rapid7 InsightVM / Nexpose · Tenable Nessus · Qualys VMDR · OpenVAS (free) · Burp Suite · OWASP ZAP (free)","Nessus / InsightVM"],
+["🕵️ Penetration testing","Metasploit (Rapid7) · Nmap · Burp Suite Pro · Kali Linux · Hashcat / John the Ripper · sqlmap · Wireshark · BloodHound · Mimikatz · Impacket · Pentera","Metasploit + Nmap"],
+["🔴 Red teaming","Cobalt Strike · Brute Ratel · Sliver · Mythic · Empire / Starkiller · GoPhish · Evilginx · BloodHound + Mimikatz","Cobalt Strike"],
+["📊 SIEM","Splunk · Microsoft Sentinel · Rapid7 InsightIDR · IBM QRadar · Elastic · Google SecOps","Splunk"],
+["⚙️ SOAR","Splunk SOAR · Palo Alto Cortex XSOAR · Rapid7 InsightConnect · Tines","Cortex XSOAR"],
+["🖥️ EDR / XDR","CrowdStrike Falcon · Microsoft Defender for Endpoint · SentinelOne · Palo Alto Cortex XDR · Halcyon (anti-ransomware)","CrowdStrike"],
+["📡 NDR","Darktrace · Vectra AI · ExtraHop · Zeek (free)","Darktrace"],
+["🔎 Threat intel","Recorded Future · Mandiant · VirusTotal · MISP (free)","VirusTotal"],
+["🧪 Forensics / IR","Velociraptor · KAPE · Volatility","Velociraptor"],
+["📜 Detection rules","Sigma (log rules) · YARA (malware signatures)","Sigma"],
+["🟣 Purple teaming","Atomic Red Team · MITRE Caldera · VECTR · ATT&CK Navigator · Prelude","Atomic Red Team"],
+["🤖 BAS","AttackIQ · Cymulate · Picus Security · Pentera · Atomic Red Team / Caldera (free)","AttackIQ · Cymulate"]]);
+rows('teamRows',[
+["🔴 Red","Primary","Offensive security: the attackers","Emulate real adversaries, find weaknesses, test whether defenders notice"],
+["🔵 Blue","Primary","Defensive security: SOC, detection, response","Detect, respond to and stop attacks"],
+["🟡 Yellow","Primary","Builders: developers, engineers, architects","Build and maintain the systems"],
+["🟣 Purple","🔴 + 🔵","Red and blue together, usually a function or session","Attack, check detection, tune, retest in a loop"],
+["🟠 Orange","🔴 + 🟡","Attackers teaching builders to think like hackers","Build security awareness into development"],
+["🟢 Green","🔵 + 🟡","Defenders working with builders","Build logging, monitoring and detection in from the start"],
+["⚪ White","Neutral","Referees and organizers of an exercise","Set rules of engagement, scope and scoring; keep it safe"],
+["⚫ Black","Informal","Physical security and social engineering testers","Test physical access, tailgating, in-person manipulation"]]);
+const tabs=document.getElementById('tabs');
+const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);try{localStorage.setItem('mitreTab',p)}catch(e){}};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)openTab(t.dataset.p)});
+let saved=null;try{saved=localStorage.getItem('mitreTab')}catch(e){}
+openTab(saved||'cust');
+}
+</script>
+<footer>🚀 <a href="../../">Sol Forghani</a> · Tactic names and IDs come from the public <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> framework.</footer></div>
+</body></html>

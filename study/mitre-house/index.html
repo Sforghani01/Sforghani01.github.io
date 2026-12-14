@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>🏠 MITRE ATT&amp;CK House Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="description" content="The 15 MITRE ATT&amp;CK tactics as a thief's route through a house: what the thief does, what it means in security, what spots it, plus the Cyber Kill Chain, APT and SOC.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
@@ -21,7 +22,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
 <h1>🏠 MITRE ATT&amp;CK House Analogy</h1>
-<p class="sub">🏠 The company is the house · 🥷 the attacker is a thief · 💎 the sensitive data is the jewelry in the safe. Follow the thief through all 15 MITRE ATT&amp;CK tactics, then open the real thing: 🔗 <a href="https://attack.mitre.org/matrices/enterprise/">MITRE ATT&amp;CK Enterprise Matrix</a>.</p>
+<p class="sub">🏠 The company is the house · 🥷 the attacker is a thief · 💎 the sensitive data is the jewelry in the safe. Follow the thief through all 15 MITRE ATT&amp;CK tactics, then open the real thing: 🔗 <a href="https://attack.mitre.org/matrices/enterprise/">MITRE ATT&amp;CK Enterprise Matrix</a> · 🛡️ <a href="../../cheatsheets/mitre/">MITRE ATT&amp;CK Cheat Sheet</a> (the technical version).</p>
 
 <style>
 .route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
@@ -35,6 +36,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .s:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .s[aria-pressed=true]{background:var(--c);color:#10151c;border-color:var(--c)}
 .s[aria-pressed=true] .th{color:#10151c}
+.s.hl{outline:3px solid var(--c);outline-offset:2px;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent)}
 .card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#11161f;border:1px solid var(--line);border-radius:10px;padding:16px}
 .card h3{margin:0 0 6px;font-size:22px}
 .card .thief{font-size:18px;color:var(--amb);margin:0 0 10px}
@@ -45,6 +47,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media(max-width:600px){.zones{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="hzslot"></div><script src="house-pic.js"></script>
+<p class="anchor" style="margin:4px 0 10px">👇 The 15 tactics are the thief's route below: click one to open it. Or see them all in the 🛡️ All 15 tactics tab.</p>
 <section class="route" aria-label="The thief's route">
 <p class="anchor">💬 Case it → Get in → Settle in → Room to room → Grab the jewels → Wreck it <span style="color:var(--amb);font-weight:600">🔄 roughly in this order</span></p>
 <style>.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}.loop div{background:#2a2414;border:1px solid #5a4a22;border-radius:8px;padding:8px 10px;font-size:14px}.loop b{color:var(--amb)}@media(max-width:800px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}}</style>
@@ -78,6 +81,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 </style>
 <div class="tabs" role="tablist" id="tabs">
 <button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="tactics" aria-selected="false">🛡️ All 15 tactics</button>
 <button class="tab" role="tab" data-p="map" aria-selected="true">🧠 Executive map</button>
 <button class="tab" role="tab" data-p="risk" aria-selected="false">🚨 Business risk</button>
 <button class="tab" role="tab" data-p="story" aria-selected="false">🎬 Burglary story</button>
@@ -90,9 +94,16 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <ul class="plain">
 <li>🚉 <b>Click a stop</b> to see what the thief does, what it means in security, what spots it, and a link to that tactic on the official MITRE matrix.</li>
 <li>💬 Practice the anchor out loud: <b>Case it → Get in → Settle in → Room to room → Grab the jewels → Wreck it</b>, and add "🔄 roughly in this order": a real thief skips, repeats and comes back (the amber boxes).</li>
-<li>👔 Use this with non-technical executives; use the 🔗 Enterprise Matrix for the technical version.</li>
+<li>👔 Use this with non-technical executives. For the technical version, see the <a href="../../cheatsheets/mitre/">🛡️ MITRE ATT&amp;CK Cheat Sheet</a> and the 🔗 Enterprise Matrix.</li>
 <li>🆕 Uses the current 15 tactics: Defense Evasion is now split into 🥷 Stealth and 🛑 Defense Impairment.</li>
 </ul>
+</div>
+
+<div class="pane" id="p-tactics" hidden>
+<h2>🛡️ All 15 MITRE ATT&amp;CK tactics</h2>
+<p style="margin-top:0">🔢 In order, from the thief casing the house to wrecking it. Click a tactic ID to open it on the official MITRE site.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>🛡️ Tactic</th><th>🆔 ID</th><th>🥷 In the house</th><th>💻 In security</th><th>👀 What spots it</th></tr></thead><tbody id="tacRows"></tbody></table></div>
+<p class="say">"MITRE ATT&amp;CK is the attacker's playbook: 15 tactics are the WHY (the goal at each stage), and the techniques under them are the HOW."</p>
 </div>
 
 <div class="pane" id="p-map">
@@ -163,6 +174,11 @@ const card=document.getElementById('card');
 const show=i=>{const s=S[i];card.innerHTML=`<div><h3>${s[0]}</h3><p class="thief">🥷 ${s[2]}</p></div><dl><dt>💻 In security</dt><dd>${s[3]}</dd><dt>👀 What spots it</dt><dd>${s[4]}</dd><dt>🔗 Official page</dt><dd><a href="https://attack.mitre.org/tactics/${s[1]}/">${s[1]} on attack.mitre.org</a></dd></dl>`;zs.querySelectorAll('.s').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 zs.addEventListener('click',e=>{const b=e.target.closest('.s');if(b)show(+b.dataset.i)});
 show(10);
+const PIN={"1":[0],"2":[1,13],"3":[2],"4":[2],"5":[8,4],"6":[6],"7":[7],"8":[2],"9":[9,10],"10":[5],"11":[],"12":[10],"13":[11,13],"14":[12],"15":[14]};
+const hz=document.getElementById('hz-mitre');
+if(hz)hz.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t)return;const m=PIN[t.dataset.n]||[];zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));if(m.length){show(m[0]);zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));const first=zs.querySelector('.s[data-i="'+m[0]+'"]');if(first)first.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+zs.addEventListener('click',()=>zs.querySelectorAll('.s.hl').forEach(b=>b.classList.remove('hl')));
+const tb2=document.getElementById('tacRows');tb2.innerHTML=S.map((x,i)=>`<tr><td>${i+1}</td><td>${x[0]}</td><td><a href="https://attack.mitre.org/tactics/${x[1]}/">${x[1]}</a></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join('');{const h=[...tb2.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb2.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))}
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
 rows('mapRows',[["🏠 House","Company"],["🚪 Doors and windows","Attack surface"],["👥 People living there","Employees"],["🔑 Keys","Credentials"],["🚨 Alarm and cameras","Security controls"],["🖥️ Security room","SOC"],["🚶 Moving room to room","Lateral movement"],["🛏️ Valuable rooms","Critical systems"],["💎 Jewelry and cash","Sensitive data"],["🔒 The safe","Protected database"],["🥷 The thief","Threat actor"]]);
 rows('storyRows',[
