@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏢 Containers + Kubernetes Building Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Kubernetes as an apartment building: clusters, nodes, pods, containers, the image registry, secrets, security, and common pod errors as building problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE calm study tool · IDEA an apartment complex seen from above · PICTURE labeled SVG map with numbered pins and legend · COLOUR navy ground, Kubernetes blue, Docker teal, amber warnings, green ok · TYPE Inter · LAYOUT title, picture, tabs */
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--k8s:#6fa8ff;--teal:#4fc3b5;--amb:#f0c46a;--ok:#6fd49a;--red:#f08a7a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:80ch}
+a{color:var(--k8s)}
+.pic{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+@media (max-width:860px){.pic{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+.legend{list-style:none;margin:0;padding:0;font-size:17px;display:grid;gap:5px}
+.legend li{display:flex;gap:8px}
+.pin{flex:0 0 22px;height:22px;border-radius:50%;background:var(--amb);color:#141821;font-weight:700;font-size:15px;display:grid;place-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
+.tabs button{background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--k8s);background:#23324a}
+.tabs button:focus-visible{outline:2px solid var(--k8s);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel[hidden]{display:none}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:17px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:#0f141c;border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.say{border-left:4px solid var(--teal);background:var(--pan2);padding:10px 14px;border-radius:6px;margin:10px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.flow span{background:var(--pan2);border:1px solid var(--line);border-top:3px solid var(--k8s);border-radius:8px;padding:6px 10px;font-size:17px}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
+<h1>🏢 Containers + ☸️ Kubernetes Building Analogy</h1>
+<p class="sub">🏙️ Kubernetes (K8s) is an <b>apartment complex</b>: 🏢 the management office decides who lives where, 🏠 each building is a node, 🚪 each unit is a pod, 🛋️ each room is a 🐳 container, and 🏪 the furniture comes from a warehouse (the registry). 🔗 Related: <a href="../../cheatsheets/cloud/">☁️ Cloud Cheat Sheet</a> · <a href="../cicd-house/">🏠 CI/CD House Analogy</a>.</p>
+
+<style>
+.hz{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin:0 0 18px}
+.hz .hzpic{align-self:start;background:#0f1a2b;border:1px solid #2c3746;border-radius:10px;overflow:hidden}
+.hz svg{display:block;width:100%;height:auto}
+.hz .pin{cursor:pointer}.hz .pin circle{fill:#f0c46a;stroke:#141821;stroke-width:3}.hz .pin text{font:700 14px Calibri,Carlito,system-ui,sans-serif;fill:#141821;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hz .pin.on circle{fill:#4fc3b5;stroke:#fff}
+.hz ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:640px;overflow:auto}
+.hz li button{width:100%;text-align:left;background:#1d2532;border:1px solid #2c3746;border-radius:8px;color:#e8edf4;font:inherit;font-size:19px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
+.hz li button .no{background:#f0c46a;color:#141821;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.hz li button b{display:block}.hz li button span.m{color:#9fb0c4}
+.hz li button.on{border-color:#4fc3b5;background:#1f3b44}.hz li button.on .no{background:#4fc3b5}
+.hz li button:focus-visible{outline:2px solid #7fb2e5;outline-offset:2px}
+.hz h2{grid-column:1/-1;margin:0;font-size:20px}
+@media(max-width:760px){.hz{grid-template-columns:minmax(0,1fr)}.hz ol{max-height:none}}
+</style><section class="hz" id="hz-k8s" aria-label="Labeled apartment complex picture"><h2>🖼️ The apartment complex, labeled: tap a number</h2><div class="hzpic"><svg viewBox="0 0 640 440" role="img" aria-label="Drawing of an apartment complex at night with numbered labels"><rect width="640" height="440" fill="#0f1a2b"/><circle cx="600" cy="48" r="18" fill="#f4e2b8"/><circle cx="60" cy="40" r="1.6" fill="#fff"/><circle cx="130" cy="80" r="1.2" fill="#fff"/><circle cx="250" cy="30" r="1.4" fill="#fff"/><circle cx="560" cy="110" r="1.2" fill="#fff"/><circle cx="430" cy="34" r="1.5" fill="#fff"/>
+<rect y="380" width="640" height="60" fill="#1d3a2a"/><rect y="396" width="640" height="34" fill="#2d333d"/><g fill="#cfd6df"><rect x="150" y="411" width="22" height="3"/><rect x="200" y="411" width="22" height="3"/><rect x="250" y="411" width="22" height="3"/><rect x="300" y="411" width="22" height="3"/><rect x="350" y="411" width="22" height="3"/><rect x="400" y="411" width="22" height="3"/><rect x="450" y="411" width="22" height="3"/><rect x="500" y="411" width="22" height="3"/><rect x="550" y="411" width="22" height="3"/><rect x="600" y="411" width="22" height="3"/></g>
+<rect x="150" y="110" width="180" height="270" fill="#8a7458"/><rect x="144" y="104" width="192" height="12" fill="#6b3b2e"/><rect x="162" y="140" width="66" height="46" fill="#f4d58a" stroke="#5a4a3a" stroke-width="3"/><line x1="195.0" y1="140" x2="195.0" y2="186" stroke="#5a4a3a" stroke-width="2"/><rect x="252" y="140" width="66" height="46" fill="#f4d58a" stroke="#5a4a3a" stroke-width="3"/><line x1="285.0" y1="140" x2="285.0" y2="186" stroke="#5a4a3a" stroke-width="2"/><rect x="162" y="205" width="66" height="46" fill="#f4d58a" stroke="#5a4a3a" stroke-width="3"/><line x1="195.0" y1="205" x2="195.0" y2="251" stroke="#5a4a3a" stroke-width="2"/><rect x="162" y="270" width="66" height="46" fill="#f4d58a" stroke="#5a4a3a" stroke-width="3"/><line x1="195.0" y1="270" x2="195.0" y2="316" stroke="#5a4a3a" stroke-width="2"/><rect x="252" y="270" width="66" height="46" fill="#f4d58a" stroke="#5a4a3a" stroke-width="3"/><line x1="285.0" y1="270" x2="285.0" y2="316" stroke="#5a4a3a" stroke-width="2"/><rect x="252" y="205" width="66" height="46" fill="#f08a7a" stroke="#5a4a3a" stroke-width="3"/><line x1="285.0" y1="205" x2="285.0" y2="251" stroke="#5a4a3a" stroke-width="2"/><polygon points="296,216 300,206 305,213 310,206 314,216" fill="#f0c46a"/>
+<rect x="222" y="326" width="36" height="54" fill="#7a4a2a"/><circle cx="252" cy="354" r="2.6" fill="#e9c46a"/><rect x="262" y="338" width="9" height="13" rx="2" fill="#3b3f46" stroke="#c99cf0" stroke-width="1.5"/>
+<circle cx="292" cy="345" r="7" fill="#f2d2b0"/><rect x="285" y="352" width="14" height="24" rx="3" fill="#6fa8ff"/><line x1="303" y1="340" x2="310" y2="378" stroke="#c8955a" stroke-width="3"/><rect x="304" y="374" width="12" height="6" fill="#c8955a"/>
+<rect x="350" y="140" width="180" height="240" fill="#7d6a52"/><rect x="344" y="134" width="192" height="12" fill="#56301f"/><rect x="392" y="112" width="96" height="22" rx="4" fill="#f0c46a"/><text x="440" y="128" font-size="13" font-weight="700" text-anchor="middle" fill="#141821" font-family="Calibri,Carlito,sans-serif">prod wing</text><rect x="362" y="160" width="66" height="44" fill="#7fd8cc" stroke="#5a4a3a" stroke-width="3"/><line x1="395.0" y1="160" x2="395.0" y2="204" stroke="#5a4a3a" stroke-width="2"/><rect x="452" y="160" width="66" height="44" fill="#7fd8cc" stroke="#5a4a3a" stroke-width="3"/><line x1="485.0" y1="160" x2="485.0" y2="204" stroke="#5a4a3a" stroke-width="2"/><rect x="362" y="222" width="66" height="44" fill="#7fd8cc" stroke="#5a4a3a" stroke-width="3"/><line x1="395.0" y1="222" x2="395.0" y2="266" stroke="#5a4a3a" stroke-width="2"/><rect x="452" y="222" width="66" height="44" fill="#7fd8cc" stroke="#5a4a3a" stroke-width="3"/><line x1="485.0" y1="222" x2="485.0" y2="266" stroke="#5a4a3a" stroke-width="2"/><rect x="362" y="284" width="66" height="44" fill="#7fd8cc" stroke="#5a4a3a" stroke-width="3"/><line x1="395.0" y1="284" x2="395.0" y2="328" stroke="#5a4a3a" stroke-width="2"/><rect x="452" y="284" width="66" height="44" fill="#7fd8cc" stroke="#5a4a3a" stroke-width="3"/><line x1="485.0" y1="284" x2="485.0" y2="328" stroke="#5a4a3a" stroke-width="2"/>
+<rect x="422" y="336" width="36" height="44" fill="#7a4a2a"/><circle cx="452" cy="358" r="2.6" fill="#e9c46a"/>
+<g><rect x="476" y="346" width="44" height="30" rx="3" fill="#5a7fa8"/><line x1="476" y1="356" x2="520" y2="356" stroke="#2b3647"/><line x1="476" y1="366" x2="520" y2="366" stroke="#2b3647"/><line x1="498" y1="346" x2="498" y2="376" stroke="#2b3647"/><rect x="494" y="376" width="8" height="4" fill="#5a7fa8"/></g>
+<g><rect x="552" y="270" width="12" height="110" fill="#8a7458"/><rect x="620" y="270" width="12" height="110" fill="#8a7458"/><path d="M552 272 Q592 236 632 272" fill="none" stroke="#6fd49a" stroke-width="8"/><rect x="564" y="330" width="58" height="6" fill="#f08a7a"/><rect x="564" y="330" width="14" height="6" fill="#fff"/><rect x="590" y="330" width="14" height="6" fill="#fff"/><circle cx="592" cy="350" r="7" fill="#f2d2b0"/><rect x="585" y="357" width="14" height="23" rx="3" fill="#2b3647"/><rect x="584" y="342" width="16" height="4" fill="#2b3647"/></g>
+<g><polygon points="16,292 75,258 134,292" fill="#6b3b2e"/><rect x="24" y="290" width="102" height="90" fill="#223150"/><rect x="40" y="298" width="70" height="16" rx="2" fill="#6fa8ff"/><text x="75" y="310" font-size="11" font-weight="700" text-anchor="middle" fill="#141821" font-family="Calibri,Carlito,sans-serif">OFFICE</text><rect x="36" y="322" width="44" height="30" fill="#9fd3ff" stroke="#5a4a3a" stroke-width="3"/><circle cx="58" cy="340" r="5" fill="#f2d2b0"/><rect x="88" y="330" width="22" height="22" rx="2" fill="#2a2030" stroke="#c99cf0" stroke-width="2"/><circle cx="99" cy="341" r="4" fill="none" stroke="#f0c46a" stroke-width="2"/><rect x="40" y="358" width="70" height="22" fill="#3b4a5e"/></g>
+<g><rect x="20" y="398" width="74" height="28" rx="3" fill="#f0a05a"/><rect x="94" y="404" width="28" height="22" rx="3" fill="#d98b45"/><rect x="100" y="408" width="14" height="9" fill="#9fd3ff"/><rect x="32" y="388" width="18" height="12" fill="#c8955a"/><rect x="54" y="390" width="16" height="10" fill="#c8955a"/><circle cx="38" cy="428" r="6" fill="#111"/><circle cx="106" cy="428" r="6" fill="#111"/></g><g class="pin" data-n="1" tabindex="0" role="button" aria-label="1 Management office"><circle cx="75" cy="276" r="11"/><text x="75" y="276">1</text></g><g class="pin" data-n="2" tabindex="0" role="button" aria-label="2 Apartment building"><circle cx="240" cy="96" r="11"/><text x="240" y="96">2</text></g><g class="pin" data-n="3" tabindex="0" role="button" aria-label="3 An apartment unit"><circle cx="195" cy="150" r="11"/><text x="195" y="150">3</text></g><g class="pin" data-n="4" tabindex="0" role="button" aria-label="4 A room in the unit"><circle cx="232" cy="216" r="11"/><text x="232" y="216">4</text></g><g class="pin" data-n="5" tabindex="0" role="button" aria-label="5 Furniture truck from the warehouse"><circle cx="57" cy="384" r="11"/><text x="57" y="384">5</text></g><g class="pin" data-n="6" tabindex="0" role="button" aria-label="6 Six identical teal units"><circle cx="520" cy="176" r="11"/><text x="520" y="176">6</text></g><g class="pin" data-n="7" tabindex="0" role="button" aria-label="7 Mailboxes"><circle cx="498" cy="334" r="11"/><text x="498" y="334">7</text></g><g class="pin" data-n="8" tabindex="0" role="button" aria-label="8 Gate + doorman"><circle cx="592" cy="252" r="11"/><text x="592" y="252">8</text></g><g class="pin" data-n="9" tabindex="0" role="button" aria-label="9 The prod wing sign"><circle cx="440" cy="100" r="11"/><text x="440" y="100">9</text></g><g class="pin" data-n="10" tabindex="0" role="button" aria-label="10 Key lockbox + keycard readers"><circle cx="99" cy="322" r="11"/><text x="99" y="322">10</text></g><g class="pin" data-n="11" tabindex="0" role="button" aria-label="11 Tenant with the master key"><circle cx="285" cy="196" r="11"/><text x="285" y="196">11</text></g><g class="pin" data-n="12" tabindex="0" role="button" aria-label="12 Superintendent at the door"><circle cx="292" cy="326" r="11"/><text x="292" y="326">12</text></g></svg></div><ol><li><button data-n="1"><span class="no">1</span><span><b>🏢 Management office</b><span class="m">💻 Control plane: API server (front desk), scheduler, etcd records</span></span></button></li><li><button data-n="2"><span class="no">2</span><span><b>🏠 Apartment building</b><span class="m">💻 Node: a machine (VM or server) in the cluster</span></span></button></li><li><button data-n="3"><span class="no">3</span><span><b>🚪 An apartment unit</b><span class="m">💻 Pod: the smallest thing Kubernetes places</span></span></button></li><li><button data-n="4"><span class="no">4</span><span><b>🛋️ A room in the unit</b><span class="m">💻 Container: one running app</span></span></button></li><li><button data-n="5"><span class="no">5</span><span><b>🚚 Furniture truck from the warehouse</b><span class="m">💻 Registry delivering images (built from a Dockerfile)</span></span></button></li><li><button data-n="6"><span class="no">6</span><span><b>📜 Six identical teal units</b><span class="m">💻 Deployment / ReplicaSet: keep N copies running</span></span></button></li><li><button data-n="7"><span class="no">7</span><span><b>📬 Mailboxes</b><span class="m">💻 Service: one stable address in front of changing pods</span></span></button></li><li><button data-n="8"><span class="no">8</span><span><b>🚧 Gate + doorman</b><span class="m">💻 Ingress: routes street (internet) traffic in</span></span></button></li><li><button data-n="9"><span class="no">9</span><span><b>🗂️ The prod wing sign</b><span class="m">💻 Namespace: separates teams or apps</span></span></button></li><li><button data-n="10"><span class="no">10</span><span><b>🔐 Key lockbox + keycard readers</b><span class="m">💻 Secrets, ConfigMaps and RBAC (who may open which door)</span></span></button></li><li><button data-n="11"><span class="no">11</span><span><b>👑 Tenant with the master key</b><span class="m">💻 Privileged pod: can touch the whole building (⚠️ risk)</span></span></button></li><li><button data-n="12"><span class="no">12</span><span><b>🧹 Superintendent at the door</b><span class="m">💻 kubelet: the agent on each node that starts the pods</span></span></button></li></ol></section><script>{const z=document.getElementById('hz-k8s');const on=n=>{z.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n===n));const b=z.querySelector('button[data-n="'+n+'"]');if(b)b.scrollIntoView({block:'nearest'})};z.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t)on(t.dataset.n)});z.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();on(t.dataset.n)}});}</script>
+<h2 style="margin-top:6px">🗺️ The complex as a map</h2>
+<div class="pic">
+<svg viewBox="0 0 900 540" role="img" aria-label="Apartment complex map: management office, two buildings with apartment units and rooms, a main gate, a furniture warehouse and a key lockbox, with numbered pins">
+<defs><style>.t{font:600 17px Calibri,Carlito,system-ui,sans-serif;fill:#e8edf4}.s{font:12.5px Calibri,Carlito,system-ui,sans-serif;fill:#9fb0c4}.pc{fill:#f0c46a}.pn{font:700 15px Calibri,Carlito,sans-serif;fill:#141821;text-anchor:middle}</style></defs>
+<rect x="10" y="10" width="880" height="520" rx="16" fill="#18202c" stroke="#2c3746" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="30" y="38" class="t">🏙️ Cluster = the apartment complex</text>
+<!-- office -->
+<rect x="30" y="60" width="210" height="220" rx="10" fill="#223150" stroke="#6fa8ff" stroke-width="2"/>
+<text x="45" y="86" class="t">🏢 Management office</text><text x="45" y="104" class="s">(control plane)</text>
+<rect x="45" y="118" width="180" height="30" rx="6" fill="#1c2331" stroke="#2c3746"/><text x="55" y="138" class="s">🛎️ Front desk (API server)</text>
+<rect x="45" y="156" width="180" height="30" rx="6" fill="#1c2331" stroke="#2c3746"/><text x="55" y="176" class="s">📋 Leasing agent (scheduler)</text>
+<rect x="45" y="194" width="180" height="30" rx="6" fill="#1c2331" stroke="#2c3746"/><text x="55" y="214" class="s">🗄️ Records cabinet (etcd)</text>
+<rect x="45" y="232" width="180" height="30" rx="6" fill="#1c2331" stroke="#2c3746"/><text x="55" y="252" class="s">🔧 Repair crew (controllers)</text>
+<!-- buildings -->
+<g><rect x="280" y="60" width="270" height="300" rx="10" fill="#1f2a38" stroke="#4fc3b5" stroke-width="2"/>
+<text x="295" y="86" class="t">🏠 Building A (node)</text><text x="295" y="104" class="s">🧹 superintendent = kubelet</text>
+<rect x="295" y="118" width="240" height="100" rx="8" fill="#263447" stroke="#6fa8ff"/><text x="305" y="138" class="t">🚪 Unit 1 (pod)</text>
+<rect x="305" y="148" width="105" height="58" rx="6" fill="#1c2331" stroke="#4fc3b5"/><text x="314" y="172" class="s">🛋️ room =</text><text x="314" y="190" class="s">🐳 container</text>
+<rect x="420" y="148" width="105" height="58" rx="6" fill="#1c2331" stroke="#4fc3b5"/><text x="429" y="172" class="s">🛋️ room =</text><text x="429" y="190" class="s">🐳 sidecar</text>
+<rect x="295" y="232" width="240" height="110" rx="8" fill="#263447" stroke="#6fa8ff"/><text x="305" y="252" class="t">🚪 Unit 2 (pod)</text>
+<rect x="305" y="262" width="105" height="58" rx="6" fill="#1c2331" stroke="#4fc3b5"/><text x="314" y="296" class="s">🐳 container</text>
+<rect x="420" y="262" width="105" height="58" rx="6" fill="#3a2424" stroke="#f08a7a"/><text x="428" y="286" class="s">👑 master key</text><text x="428" y="304" class="s">(privileged)</text></g>
+<g><rect x="580" y="60" width="290" height="300" rx="10" fill="#1f2a38" stroke="#4fc3b5" stroke-width="2"/>
+<text x="595" y="86" class="t">🏠 Building B (node)</text><text x="595" y="104" class="s">🗂️ east wing = namespace "prod"</text>
+<rect x="595" y="118" width="260" height="70" rx="8" fill="#263447" stroke="#6fa8ff"/><text x="605" y="140" class="t">🚪 Unit 3 (pod)</text><text x="605" y="162" class="s">📜 lease: keep 3 identical units</text><text x="605" y="178" class="s">(Deployment)</text>
+<rect x="595" y="198" width="260" height="70" rx="8" fill="#263447" stroke="#6fa8ff"/><text x="605" y="220" class="t">🚪 Unit 4 (pod)</text><text x="605" y="242" class="s">same floor plan, copy 2 of 3</text>
+<rect x="595" y="278" width="260" height="66" rx="8" fill="#1c2331" stroke="#6fd49a"/><text x="605" y="300" class="t">📬 Mailbox (Service)</text><text x="605" y="322" class="s">one address for units 3 + 4</text></g>
+<!-- gate, warehouse, lockbox, keycards -->
+<rect x="280" y="440" width="590" height="70" rx="10" fill="#22302a" stroke="#6fd49a" stroke-width="2"/>
+<text x="295" y="468" class="t">🚧 Main gate + doorman (Ingress)</text><text x="295" y="490" class="s">routes visitors from the street (internet) to the right mailbox</text>
+<rect x="30" y="300" width="210" height="100" rx="10" fill="#2c2a1c" stroke="#f0c46a" stroke-width="2"/>
+<text x="45" y="326" class="t">🏪 Furniture warehouse</text><text x="45" y="346" class="s">(registry: images)</text><text x="45" y="368" class="s">📄 build sheet = Dockerfile</text>
+<rect x="30" y="420" width="210" height="90" rx="10" fill="#2a2030" stroke="#c99cf0" stroke-width="2"/>
+<text x="45" y="446" class="t">🔐 Key lockbox</text><text x="45" y="464" class="s">(Secrets) · 📃 rules (ConfigMap)</text><text x="45" y="484" class="s">🪪 keycards (RBAC)</text>
+<path d="M240 350 C270 350 270 180 295 180" stroke="#f0c46a" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M725 344 L725 440" stroke="#6fd49a" stroke-width="2" fill="none"/>
+<!-- pins -->
+<g><circle cx="230" cy="70" r="12" class="pc"/><text x="230" y="75" class="pn">1</text>
+<circle cx="540" cy="70" r="12" class="pc"/><text x="540" y="75" class="pn">2</text>
+<circle cx="525" cy="128" r="12" class="pc"/><text x="525" y="133" class="pn">3</text>
+<circle cx="400" cy="158" r="12" class="pc"/><text x="400" y="163" class="pn">4</text>
+<circle cx="230" cy="310" r="12" class="pc"/><text x="230" y="315" class="pn">5</text>
+<circle cx="845" cy="128" r="12" class="pc"/><text x="845" y="133" class="pn">6</text>
+<circle cx="845" cy="288" r="12" class="pc"/><text x="845" y="293" class="pn">7</text>
+<circle cx="860" cy="450" r="12" class="pc"/><text x="860" y="455" class="pn">8</text>
+<circle cx="860" cy="70" r="12" class="pc"/><text x="860" y="75" class="pn">9</text>
+<circle cx="230" cy="430" r="12" class="pc"/><text x="230" y="435" class="pn">10</text>
+<circle cx="525" cy="242" r="12" class="pc"/><text x="525" y="247" class="pn">11</text></g>
+</svg>
+<ul class="legend">
+<li><span class="pin">1</span><span>🏢 <b>Control plane</b>: the office. 🛎️ kubectl talks to the front desk (API server).</span></li>
+<li><span class="pin">2</span><span>🏠 <b>Node</b>: a building (a VM or server) where units live.</span></li>
+<li><span class="pin">3</span><span>🚪 <b>Pod</b>: an apartment unit, the smallest thing Kubernetes places.</span></li>
+<li><span class="pin">4</span><span>🛋️ <b>Container</b>: a room in the unit, running one app.</span></li>
+<li><span class="pin">5</span><span>🏪 <b>Registry</b>: the warehouse that delivers the furniture (images).</span></li>
+<li><span class="pin">6</span><span>📜 <b>Deployment</b>: the lease that says "always keep 3 identical units."</span></li>
+<li><span class="pin">7</span><span>📬 <b>Service</b>: one mailbox address, even as units change.</span></li>
+<li><span class="pin">8</span><span>🚧 <b>Ingress</b>: the main gate letting street traffic in.</span></li>
+<li><span class="pin">9</span><span>🗂️ <b>Namespace</b>: a wing that keeps one team's units apart.</span></li>
+<li><span class="pin">10</span><span>🔐 <b>Secrets + RBAC</b>: the key lockbox and the keycards.</span></li>
+<li><span class="pin">11</span><span>👑 <b>Privileged pod</b>: a tenant holding the master key to the building (⚠️ risk).</span></li>
+</ul>
+</div>
+
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="map">🗺️ Building map</button>
+<button role="tab" aria-selected="false" data-t="sec">🛡️ Security</button>
+<button role="tab" aria-selected="false" data-t="ts">🛠️ Troubleshooting</button>
+<button role="tab" aria-selected="false" data-t="say">💡 Say it</button>
+</div>
+
+<section class="panel" id="map"><h2>🗺️ House map</h2><div class="tw"><table>
+<tr><th>🏠 House</th><th>☸️ Real thing</th><th>📖 Plain English</th></tr>
+<tr><td>🏙️ Apartment complex</td><td>Cluster</td><td>All the machines Kubernetes manages together</td></tr>
+<tr><td>🏢 Management office</td><td>Control plane</td><td>Decides where everything runs and keeps it matching the plan</td></tr>
+<tr><td>🛎️ Front desk</td><td>API server</td><td>Every request (kubectl, tools, integrations) goes through here</td></tr>
+<tr><td>📋 Leasing agent</td><td>Scheduler</td><td>Picks which node gets a new pod</td></tr>
+<tr><td>🗄️ Records cabinet</td><td>etcd</td><td>The cluster's database of what should exist</td></tr>
+<tr><td>🔧 Maintenance crew</td><td>Controllers</td><td>Notice a dead pod and replace it</td></tr>
+<tr><td>🏠 Building + 🧹 superintendent</td><td>Node + kubelet</td><td>A machine, and the agent on it that starts the pods</td></tr>
+<tr><td>🚪 Apartment unit</td><td>Pod</td><td>One or more containers that share an address</td></tr>
+<tr><td>🛋️ Room</td><td>🐳 Container</td><td>One running app</td></tr>
+<tr><td>📄 Build sheet → 🪑 furniture kit</td><td>Dockerfile → image</td><td>Instructions → the read-only template a container runs from</td></tr>
+<tr><td>🏪 Furniture warehouse</td><td>Registry (Docker Hub, 🔶 ECR, 🔷 ACR, 🟡 Artifact Registry)</td><td>Where images are stored and pulled from</td></tr>
+<tr><td>📜 Lease for 3 identical units</td><td>Deployment / ReplicaSet</td><td>Keeps N copies running and rolls out new versions</td></tr>
+<tr><td>📬 Mailbox</td><td>Service</td><td>A stable address in front of changing pods</td></tr>
+<tr><td>🚧 Main gate + doorman</td><td>Ingress</td><td>Routes outside web traffic to the right service</td></tr>
+<tr><td>🗂️ Wing of the complex</td><td>Namespace</td><td>Separates teams or apps</td></tr>
+<tr><td>📃 House rules sheet</td><td>ConfigMap</td><td>Settings handed to the app</td></tr>
+<tr><td>🔐 Key lockbox</td><td>Secret</td><td>Passwords and tokens handed to the app (only base64 by default)</td></tr>
+<tr><td>🪪 Keycards</td><td>RBAC + ServiceAccount</td><td>Who may do what; a pod's own identity</td></tr>
+<tr><td>🚪 Hallway doors</td><td>NetworkPolicy</td><td>Which units may talk to which</td></tr>
+</table></div></section>
+
+<section class="panel" id="sec" hidden><h2>🛡️ Security: where the burglar gets in</h2><div class="tw"><table>
+<tr><th>🏠 House problem</th><th>☸️ Real risk</th><th>🛡️ Fix</th></tr>
+<tr><td>🪑 Furniture with a hidden defect</td><td>Vulnerable image (CVE, Common Vulnerabilities and Exposures)</td><td>Scan images, use small trusted base images</td></tr>
+<tr><td>📦 Fake furniture from a shady supplier</td><td>Supply-chain attack: poisoned image or package</td><td>Pin images by digest, sign images, supply-chain package checks</td></tr>
+<tr><td>👑 Tenant with the master key</td><td>Privileged pod or running as root</td><td>Block privileged pods, run as non-root</td></tr>
+<tr><td>🏢 Office left unlocked</td><td>Exposed API server or dashboard</td><td>Private endpoint, strong auth</td></tr>
+<tr><td>🔑 Keys taped to the door</td><td>Secrets in the image or in plain YAML in Git</td><td>Vault or KMS (Key Management Service) encryption, RBAC on secrets</td></tr>
+<tr><td>🪪 Everyone gets a master keycard</td><td>cluster-admin for apps</td><td>Least-privilege Roles per namespace</td></tr>
+<tr><td>🚪 All hallway doors open</td><td>No NetworkPolicy, so attackers move sideways</td><td>Default-deny network policies</td></tr>
+</table></div></section>
+
+<section class="panel" id="ts" hidden><h2>🛠️ Troubleshooting: the house problems</h2>
+<div class="flow"><span>1️⃣ ☸️ Right complex? <code>kubectl config current-context</code></span><span>2️⃣ 🔎 Which unit? <code>kubectl get pods -n &lt;ns&gt;</code></span><span>3️⃣ 🧾 Office notes <code>kubectl describe pod</code> (Events)</span><span>4️⃣ 📜 Tenant's diary <code>kubectl logs --previous</code></span><span>5️⃣ 🛠️ Fix furniture, rules or keycards</span></div>
+<div class="tw"><table>
+<tr><th>⚠️ Status</th><th>🏠 In the house</th><th>🔎 Check</th><th>🛠️ Usual fix</th></tr>
+<tr><td>ImagePullBackOff</td><td>🚚 Furniture never delivered</td><td><code>kubectl describe pod</code></td><td>Fix the image name or tag, or the registry login</td></tr>
+<tr><td>CrashLoopBackOff</td><td>🔁 Tenant moves in, leaves, moves in again</td><td><code>kubectl logs &lt;pod&gt; --previous</code></td><td>Bad config, missing secret, app bug</td></tr>
+<tr><td>Pending</td><td>🏚️ No building has a free unit</td><td><code>kubectl describe pod</code></td><td>Not enough CPU or memory, or a volume can't attach</td></tr>
+<tr><td>OOMKilled</td><td>📦 Room too small, tenant evicted</td><td><code>kubectl describe pod</code></td><td>Raise the memory limit or fix the leak</td></tr>
+<tr><td>Forbidden (403)</td><td>🪪 Keycard denied</td><td><code>kubectl auth can-i …</code></td><td>Fix the Role or RoleBinding</td></tr>
+<tr><td>Service has no endpoints</td><td>📬 Mailbox with no unit behind it</td><td><code>kubectl get endpoints &lt;svc&gt;</code></td><td>Service selector labels don't match the pods</td></tr>
+<tr><td>Can't reach the app</td><td>🚧 Gate sends visitors to the wrong mailbox</td><td><code>kubectl get ingress,svc</code> · <code>port-forward</code></td><td>Fix the ingress host or path, the service port or a NetworkPolicy</td></tr>
+</table></div></section>
+
+<section class="panel" id="say" hidden><h2>💡 Say it</h2>
+<div class="say">🗣️ "Kubernetes is like an apartment complex: the control plane is the management office, nodes are the buildings, pods are the units and containers are the rooms."</div>
+<div class="say">🗣️ "The image is the furniture kit from the warehouse; the container is that kit set up and in use."</div>
+<div class="say">🗣️ "When a pod is broken, I check the office notes first with kubectl describe, then the tenant's diary with kubectl logs --previous."</div>
+<div class="say">🗣️ "A 403 from kubectl is a keycard problem: RBAC said no, so I check it with kubectl auth can-i."</div>
+<div class="say">🗣️ "The biggest risks are bad furniture, meaning vulnerable images, and tenants with master keys, meaning privileged pods."</div>
+</section>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+</div>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.t);}));
+</script>
+
+</body></html>

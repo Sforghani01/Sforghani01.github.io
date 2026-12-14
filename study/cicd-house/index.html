@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏠 CI/CD House Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Building an app is building a house: repos, registries, packages, npm and pip, CI/CD pipelines, the supply-chain inspector, and supply-chain attacks mapped to the Kill Chain.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE calm study tool, everyday register · IDEA a construction site plan: one build line from blueprint to move-in, inspector stamped on it · PICTURE the clickable 6-stop build line with the 🛡️ inspector stop highlighted, detail card under it · COLOUR deep navy ground, steel-blue stops, safety-orange inspector, green move-in · TYPE Calibri,Carlito, four sizes · LAYOUT title, anchor line, build line full width, card, tabs; stops stack on phones */
+:root{color-scheme:dark;--bg:#151a22;--panel:#1d2532;--pan2:#222c3b;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--blue:#3d7ab8;--blue2:#7fb2e5;--org:#f39a4a;--ok:#6fd49a;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:75ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
+<h1>🏠 CI/CD House Analogy</h1>
+<p class="sub">🧱 Building an application is like building a house: blueprints, materials, suppliers, delivery, a crew, an inspector and a finished home.</p>
+
+<style>
+.site{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.anchor{font-size:16px;font-weight:600;margin:0 0 14px;line-height:1.7}
+.line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.stop{background:var(--pan2);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:8px;color:var(--ink);font:inherit;padding:10px 8px;text-align:left;cursor:pointer;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.stop .n{font-size:16px;color:var(--mut)}.stop .h{font-size:26px;line-height:1}.stop .w{font-weight:700;font-size:18px;line-height:1.25}
+.stop.insp{border-top-color:var(--org);box-shadow:inset 0 0 0 1px var(--org)}
+.stop.done{border-top-color:var(--ok)}
+.stop:hover{background:#28344a}
+.stop:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.stop[aria-pressed=true]{background:var(--blue);border-color:var(--blue2)}
+.stop.insp[aria-pressed=true]{background:#7a4518}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#121820;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 4px;font-size:22px}
+.card .both{font-size:17px;color:var(--blue2);margin:0 0 10px}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:0;font-style:italic}
+.note{color:var(--mut);font-size:17px;margin:12px 0 0}
+@media(max-width:900px){.line{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="hzslot"></div><script src="house-pic.js"></script>
+<section class="site" aria-label="Where the inspector fits">
+<p class="anchor">🧠 📐 Repo = Blueprints · 🏬 Registry = Warehouse · 🪟 Library = Reusable parts · 📦 Package = Box · 🚚 npm/pip = Delivery · 👷 CI/CD = Crew · 🛡️ Security scanner = Inspector · 🏠 App = Finished house</p>
+<div class="line" id="line"></div>
+<div class="card" id="card"></div>
+<p class="note">⚠️ The exact order depends on how the pipeline is set up. 🛡️ A supply-chain scanner can check dependencies before install, on the pull request, or as a step in CI/CD.</p>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.big{font-size:17px;line-height:1.7;max-width:80ch}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="say" aria-selected="true">🎤 Say it</button>
+<button class="tab" role="tab" data-p="kc" aria-selected="false">⛓️ Attacks + Kill Chain</button>
+<button class="tab" role="tab" data-p="cmp" aria-selected="false">🏗️ Full comparison</button>
+<button class="tab" role="tab" data-p="rlp" aria-selected="false">🔍 Repo vs. library vs. package</button>
+<button class="tab" role="tab" data-p="ci" aria-selected="false">⚙️ CI/CD</button>
+</div>
+
+<div class="pane" id="p-how" hidden>
+<h2>📖 How to Use</h2>
+<ul class="plain">
+<li>🚉 <b>Click a stop</b> on the build line to see the house side, the software side and a line to say.</li>
+<li>🧠 Say the anchor line out loud until it sticks; it's the whole analogy in one breath.</li>
+<li>🎤 <b>Say it</b> has the interview-ready explanation; the other tabs have the full tables.</li>
+</ul>
+</div>
+
+<div class="pane" id="p-say">
+<h2>🎤 Interview-ready explanation</h2>
+<p class="say big">"Think of building an application like building a house. The repository holds the blueprints and source code. Developers use reusable libraries that come as packages, the way builders use prebuilt windows, doors and electrical parts. Package managers like npm and pip fetch those materials from package registries. CI/CD platforms like GitLab, GitHub Actions and Jenkins automate building, testing and deploying. A supply-chain security scanner is the building inspector: it catches malicious or risky dependencies before they compromise the application or the software supply chain."</p>
+<p class="note">💡 A supply-chain scanner doesn't only catch malware at install time. With the customer's policies configured, it also flags risky dependencies on the pull request, before the code is merged.</p>
+</div>
+
+<div class="pane" id="p-kc" hidden>
+<h2>⛓️ Supply-chain attacks, step by step (Cyber Kill Chain)</h2>
+<p style="margin-top:0">🧠 A poisoned package is a way to <b>deliver</b> malware: in the Kill Chain it's the 📧 Delivery step, and MITRE ATT&amp;CK files it under 🚪 Initial Access as <b>Supply Chain Compromise (T1195)</b>, sub-technique <b>Compromise Software Dependencies and Development Tools (T1195.001)</b>. In the house: the thief doesn't break a window, they hide inside a box of windows the builder orders.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>⛓️ Kill Chain step</th><th>🏠 In the house</th><th>💻 In the supply chain</th><th>🛡️ Where it gets caught</th></tr></thead><tbody id="kcRows"></tbody></table></div>
+<h3 style="font-size:18px;margin:18px 0 8px">💣 Common supply-chain attacks</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>💣 Attack</th><th>🏠 In the house</th><th>💡 What happens</th><th>🛡️ Typical defense</th></tr></thead><tbody id="scaRows"></tbody></table></div>
+<p class="say" style="margin-top:14px">"A supply-chain attack doesn't break into your house; it ships inside the materials you ordered. That's why the inspector checks every box before it's installed, on the pull request, not after move-in."</p>
+<p class="note">🔗 Related: <a href="../../cheatsheets/mitre/">🛡️ MITRE ATT&amp;CK Cheat Sheet</a> (⛓️ Cyber Kill Chain tab) · <a href="../mitre-house/">🏠 MITRE ATT&amp;CK House Analogy</a> · <a href="../k8s-building/">🏢 Containers + Kubernetes Building Analogy</a> · <a href="https://attack.mitre.org/techniques/T1195/">🔗 T1195 on attack.mitre.org</a></p>
+</div>
+
+<div class="pane" id="p-cmp" hidden>
+<h2>🏗️ Complete comparison</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏠 House</th><th>💻 Software</th><th>📖 Explanation</th></tr></thead><tbody id="cmpRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-rlp" hidden>
+<h2>🔍 Repository vs. library vs. package</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Term</th><th>🏠 House analogy</th><th>💡 Key difference</th></tr></thead><tbody id="rlpRows"></tbody></table></div>
+<p class="note">⚠️ GitHub and GitLab mainly host source-code repositories. npm usually downloads from a registry like npmjs.com and pip from PyPI, though both can install straight from a Git repo when set up to. A library may ship as a package, and a package may hold one or more libraries: related, not identical.</p>
+</div>
+
+<div class="pane" id="p-ci" hidden>
+<h2>⚙️ CI/CD: the construction crew</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>⚙️ Technology</th><th>🏠 House comparison</th><th>📖 Meaning</th></tr></thead><tbody id="ciRows"></tbody></table></div>
+</div>
+
+<script>
+{
+const S=[
+["1","👨‍💻","Developer writes code","📐 Drawing the blueprints","Creates the application in a GitHub or GitLab repository.","\"The repo is the blueprint: source code, config and the list of materials.\"",""],
+["2","🏬","Developer picks packages","🏬 Choosing parts at the warehouse","Chooses the reusable libraries and packages the app needs from a registry (npmjs.com, PyPI).","\"Nobody builds their own windows; developers pull prebuilt parts from a registry.\"",""],
+["3","🚚","Package manager installs them","🚚 The delivery truck","npm or pip fetches the dependencies, and their dependencies, from the registry.","\"npm is the truck: it brings whatever is on the order, good or bad.\"",""],
+["4","🛡️","A scanner inspects dependencies","🔍 The building inspector","Flags malware, suspicious package behavior and other supply-chain risks, on the pull request or before install.","\"The scanner is the inspector who opens the box before the window goes in the wall.\"","insp"],
+["5","👷","CI/CD builds and tests","👷 The construction crew","GitLab CI/CD, GitHub Actions or Jenkins builds, tests and runs security checks automatically.","\"CI/CD is the crew that assembles and tests every change.\"",""],
+["6","🚀","App gets deployed","🏡 Moving into the finished house","The software is released after the required tests and approvals, then maintained and updated.","\"Deployment is move-in day; maintenance is keeping the house in shape.\"","done"]];
+const line=document.getElementById('line');
+line.innerHTML=S.map((s,i)=>`<button class="stop ${s[6]}" data-i="${i}" aria-pressed="false"><span class="n">Step ${s[0]}</span><span class="h">${s[1]}</span><span class="w">${s[2]}</span></button>`).join('');
+const card=document.getElementById('card');
+const show=i=>{const s=S[i];card.innerHTML=`<div><h3>${s[1]} ${s[2]}</h3><p class="both">🏠 ${s[3]}</p><p style="margin:0">💻 ${s[4]}</p></div><p class="say">💬 ${s[5]}</p>`;line.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+line.addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)show(+b.dataset.i)});
+show(3);
+const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
+rows('kcRows',[
+["🔍 1. Reconnaissance","Finds out which supplier the builder always orders windows from","Looks for popular packages, abandoned projects and the dependencies a target company uses","Know your dependencies (SBOM), watch for unmaintained packages"],
+["🛠️ 2. Weaponization","Builds a window with a hidden hatch","Writes a package with a malicious install script, or a look-alike name (typosquat)","Package behavior analysis (supply-chain scanner)"],
+["📧 3. Delivery","Gets the trap window onto the warehouse shelf","Publishes it to npm or PyPI, or takes over a real maintainer's account and pushes a bad update","Registry scanning, maintainer MFA, alerts on new or changed packages"],
+["💥 4. Exploitation","The crew installs the window","A developer or CI/CD runs npm install / pip install and the install script runs","🛡️ Block risky packages on the pull request, before install"],
+["💾 5. Installation","The hatch stays in the wall after move-in","Malware drops a backdoor in the build or the shipped app","Lockfiles, pinned versions, EDR on build servers"],
+["📡 6. Command & Control","The hidden hatch radios a partner outside","The package calls out to the attacker's server from the build or the app","Network egress rules on CI/CD, NDR"],
+["🎯 7. Actions on Objectives","Empties every house the builder ever built","Steals secrets and tokens from the pipeline, spreads to every customer of the app","Secrets in a vault, short-lived tokens, rotate after an incident"]]);
+rows('scaRows',[
+["🔤 Typosquatting","A look-alike brand on the shelf (\"Andersen\" vs \"Andersn\" windows)","A package named one letter off a popular one gets installed by mistake","Name checks, allow-lists, supply-chain scanner alerts"],
+["🔀 Dependency confusion","A public box with the same label as your private custom window","The package manager pulls a public package instead of the company's internal one","Scoped / private registries, pinned sources"],
+["🔐 Maintainer account takeover","The thief steals the real supplier's delivery uniform","A trusted package gets a malicious update from a hijacked account","Maintainer MFA, alerts on unusual new versions"],
+["📦 Malicious install script","A window that unlocks itself the moment it's installed","Code runs automatically during npm install / pip install","Block install scripts, behavior analysis"],
+["🏝️ Abandoned package hijack","A closed supplier's name bought by a crook","An unmaintained package is taken over and turned malicious","Watch for unmaintained deps, replace them"],
+["👷 Compromised CI/CD pipeline","The thief joins the construction crew","Attacker changes the build so every release ships with malware","Least privilege on pipelines, signed builds, protected branches"],
+["🔑 Leaked secrets in a repo","The house key taped inside the blueprints","API keys or tokens committed to Git get found and used","Secret scanning, vault, rotate on leak"]]);
+rows('cmpRows',[
+["🏠 Finished house","📱 Application","The working software people use"],
+["📐 Blueprints and project plans","🗂️ Code repository (repo)","Holds the source code, configuration, dependency list and instructions"],
+["🏬 Home Depot / warehouse","🏬 Package registry","Central place where developers find and download prebuilt packages"],
+["🪟 Windows, doors, electrical systems","🧩 Software libraries","Reusable code that does a specific job"],
+["📦 Box containing a window","📦 Software package","A distributable bundle of reusable code, metadata and its dependencies"],
+["🚚 Delivery service","🚚 Package manager (npm / pip)","Downloads, installs and manages the packages the app needs"],
+["👷 Construction crew","👷 CI/CD pipeline","Automates building, testing and deploying"],
+["🏗️ Construction management system","⚙️ GitHub Actions, GitLab CI/CD, Jenkins","Tools that run and coordinate the automated workflows"],
+["🔍 Building inspector","🛡️ Supply-chain security scanner","Inspects dependencies for malicious behavior and supply-chain risk"],
+["📋 Inspection report","📋 Security scan results","Points out risky or malicious packages to investigate"],
+["🔧 Repairing a defective window","🔧 Replacing or updating a dependency","Fixes a vulnerable or malicious component"],
+["🚪 Moving in","🚀 Deployment","Releases the app where people can use it"],
+["🏡 Maintaining the house","🛠️ Maintenance","Updates, bug fixes and security fixes over time"]]);
+rows('rlpRows',[
+["🗂️ Repository (repo)","📐 Project folder with the blueprints and plans","Stores source code and development files; public or private"],
+["🧩 Library","🪟 Reusable windows or electrical systems","A collection of reusable functionality"],
+["📦 Package","📦 Box with a window and its install instructions","A distributable unit that developers install"],
+["🏬 Package registry","🏬 Home Depot warehouse","Hosts packages for developers to download"],
+["🚚 Package manager","🚚 Delivery truck","Fetches and installs the packages"]]);
+rows('ciRows',[
+["🔄 CI","🔍 Inspect and test each construction change","Continuous Integration: merges code changes and tests them automatically"],
+["🚀 CD","🚪 Deliver the finished house to its owners","Continuous Delivery or Deployment: prepares or automatically releases the software"],
+["🦊 GitLab CI/CD","🏗️ Automated construction management","Runs build, test, security and deploy pipelines"],
+["🐙 GitHub Actions","🏗️ Another automated construction system","Automates workflows from GitHub repositories"],
+["🔧 Jenkins","🔧 Customizable construction automation","Automates builds, tests and deployments"],
+["📦 npm","🚚 JavaScript supply delivery","Installs JavaScript and Node.js packages"],
+["🐍 pip","🚚 Python supply delivery","Installs Python packages"]]);
+const tabs=document.getElementById('tabs');
+const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);try{localStorage.setItem('houseTab',p)}catch(e){}};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)openTab(t.dataset.p)});
+let saved=null;try{saved=localStorage.getItem('houseTab')}catch(e){}
+openTab(saved||'say');
+}
+</script>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+</div>
+</body></html>

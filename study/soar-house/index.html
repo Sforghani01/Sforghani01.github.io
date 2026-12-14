@@ -13,20 +13,20 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:
 h2{font-size:22px;margin:0 0 12px;line-height:1.2}
 .sub{color:var(--mut);margin:0 0 18px;max-width:78ch}
 a{color:var(--blue2)}
-.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.back{display:inline-block;margin:0 0 16px;font-size:18px;text-decoration:none}
 .back:hover{text-decoration:underline}
-footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* labeled pictures */
 .hz{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin:0 0 18px}
 .hz .pic{align-self:start;background:#0f1a2b;border:1px solid #2c3746;border-radius:10px;overflow:hidden}
 .hz svg{display:block;width:100%;height:auto}
-.hz .pin{cursor:pointer}.hz .pin circle{fill:#f0c46a;stroke:#141821;stroke-width:3}.hz .pin text{font:700 12px Calibri,Carlito,"Segoe UI",system-ui,sans-serif;fill:#141821;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hz .pin{cursor:pointer}.hz .pin circle{fill:#f0c46a;stroke:#141821;stroke-width:3}.hz .pin text{font:700 14px Calibri,Carlito,"Segoe UI",system-ui,sans-serif;fill:#141821;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .hz .pin.on circle{fill:#4fc3b5;stroke:#fff}
-.hz ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}
-.hz li button{width:100%;text-align:left;background:#1d2532;border:1px solid #2c3746;border-radius:8px;color:#e8edf4;font:inherit;font-size:14px;padding:7px 10px;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
-.hz li button .no{background:#f0c46a;color:#141821;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:12px}
+.hz ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:640px;overflow:auto}
+.hz li button{width:100%;text-align:left;background:#1d2532;border:1px solid #2c3746;border-radius:8px;color:#e8edf4;font:inherit;font-size:19px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
+.hz li button .no{background:#f0c46a;color:#141821;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:15px}
 .hz li button b{display:block}.hz li button span.m{color:#9fb0c4}
 .hz li button.on{border-color:#4fc3b5;background:#1f3b44}.hz li button.on .no{background:#4fc3b5}
 .hz li button:focus-visible{outline:2px solid #7fb2e5;outline-offset:2px}
@@ -39,9 +39,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .hook b{color:var(--teal)}
 .track{display:flex;flex-wrap:wrap;gap:8px}
 .zone{display:flex;flex-wrap:wrap;gap:8px;border:2px dashed var(--amb);border-radius:10px;padding:22px 8px 8px;position:relative;flex:1 1 420px}
-.zone::before{content:"🔁 for each room that's ringing";position:absolute;top:2px;left:10px;font-size:13px;color:var(--amb);font-weight:600}
+.zone::before{content:"🔁 for each room that's ringing";position:absolute;top:2px;left:10px;font-size:16px;color:var(--amb);font-weight:600}
 .st{flex:1 1 92px;min-height:76px;background:var(--pan2);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;color:var(--ink);font:inherit;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
-.st .n{font-size:13px;color:var(--mut)}.st .w{font-weight:700}
+.st .n{font-size:16px;color:var(--mut)}.st .w{font-weight:700}
 .st.catch{border-top-color:var(--red)}.st.close{border-top-color:var(--ok)}.st.story{border-top-color:var(--mut)}
 .st:hover{background:#28344a}
 .st:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
@@ -56,12 +56,12 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 /* tabs + tables */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
-.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
 .tab[aria-selected=true]{background:#24303f;font-weight:700}
 .tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:18px}
 th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
 td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
 tr:nth-child(even) td{background:#223040}
@@ -69,18 +69,18 @@ td:first-child{font-weight:700}
 ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
-.note{color:var(--mut);font-size:15px;margin:10px 0 0}
+.note{color:var(--mut);font-size:18px;margin:10px 0 0}
 .tree{background:#121820;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.7}
 .tree .l2{padding-left:22px;border-left:2px dashed var(--amb);margin-left:6px}.tree .l3{padding-left:22px;border-left:2px dashed var(--blue2);margin-left:6px}
-.tree .tag{color:var(--mut);font-size:14px}
+.tree .tag{color:var(--mut);font-size:17px}
 .zone.box::before{content:"📦 Box loop (outer): for each box"}
 .zone.fruit{border-color:var(--blue2);flex:1 1 100%}
 .zone.fruit::before{content:"🍎 Fruit loop (inner): for each fruit in this box";color:var(--blue2)}
 .nesthouse{margin:0 0 22px}
 .part{font-size:26px;margin:8px 0 14px}.part span{color:var(--mut);font-weight:400;font-size:20px}.part.p2{margin-top:34px;padding-top:22px;border-top:3px solid var(--line)}
-.tabgrp{width:100%;font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:700}.tabgrp.l2{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.tabgrp span{color:var(--mut);font-weight:400;font-size:15px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
-.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.tabgrp{width:100%;font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:700}.tabgrp.l2{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.tabgrp span{color:var(--mut);font-weight:400;font-size:18px}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:18px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
 <h1>🏠 SOAR House Analogy &amp; Logic</h1>
