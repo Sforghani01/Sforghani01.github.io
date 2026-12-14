@@ -69,7 +69,7 @@
   <a href="#experience">💼 Experience</a>
   <a href="#certs">🎓 Certifications</a>
   <a href="#projects">☁️ Projects</a>
-  <a href="#study">🏠 Study Pages</a>
+  <a href="#analogies">🏠 Analogies</a>
   <a href="#cheatsheets">📚 Cheat Sheets</a>
   <a href="#contact">📬 Contact</a>
 </div></nav>
@@ -91,8 +91,8 @@
     <a class="btn" id="resumeBtn" href="Sol_Resume.pdf" target="_blank" hidden>📄 Resume (PDF)</a>
     <a class="btn" href="#certs">🎓 Certifications</a>
     <a class="btn" href="#projects">☁️ Projects</a>
-    <a class="btn" href="#study">🏠 Study Pages / Analogies</a>
-    <a class="btn" href="#cheatsheets">📚 Cheat Sheets</a>
+    <a class="btn" href="#analogies">🏠 Analogies</a>
+    <a class="btn" href="#cheatsheets">📚 Troubleshooting / Cheat Sheets</a>
   </div>
   </div>
   </div>
@@ -131,12 +131,11 @@
   </div>
 </section>
 
-<section id="study">
-  <h2>🏠 Study Pages / Analogies</h2>
+<section id="analogies">
+  <h2>🏠 Analogies</h2>
   <div class="grid">
-    <a class="card" href="study/troubleshooting/" style="color:inherit;text-decoration:none"><h3>🛠️ Troubleshooting Playbook</h3><p>One master flow plus 15 topic flows, each with 🧩 Basics, 🛠️ Steps and ⌨️ Commands, and a Say it line.</p><p class="inside">📂 Inside: 🎟️ Kerberos · 🧭 DNS · 🐧 Linux · 🪟 Windows · 🔐 PAM rotation · 🌉 AD bridging · 📇 LDAP · ☁️ Cloud · 📜 TLS · 🔑 SSO · 🌐 API · ⚙️ SOAR · ☸️ Kubernetes · 🧾 JSON · 🏢 ERP</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <a class="card" href="study/soar-house/" style="color:inherit;text-decoration:none"><h3>🏠 SOAR House Analogy &amp; Logic</h3><p>SOAR (Security Orchestration, Automation and Response) as a smart-home brain, plus the logic behind any workflow.</p><p class="inside">📂 Inside: 🏠 House pictures · 🚉 12 steps · 🧠 Logic · 🔁 Nested loops (🍎 fruit box) · ⚠️ Exceptions · 🧮 Scoring</p><span class="tag live">🟢 Live: open it ➡️</span></a>
-    <a class="card" href="study/osi-house/" style="color:inherit;text-decoration:none"><h3>🏢 OSI House Analogy</h3><p>The 7 network layers as a seven-floor building: what each floor does, what breaks there, and the command that proves it.</p><p class="inside">📂 Inside: 🏢 Building picture · 🗺️ Building map · 🛠️ Troubleshoot bottom-up · 🎤 Say it</p><span class="tag live">🟢 Live: open it ➡️</span></a>
+    <a class="card" href="study/osi-house/" style="color:inherit;text-decoration:none"><h3>🏢 OSI Building Analogy</h3><p>The 7 network layers as a seven-floor building: what each floor does, what breaks there, and the command that proves it.</p><p class="inside">📂 Inside: 🏢 Building picture · 🗺️ Building map · 🛠️ Troubleshoot bottom-up · 🎤 Say it</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <div class="card"><h3>🏠 MITRE ATT&amp;CK House Analogy</h3><p>The 15 tactics as a thief's route through a house, plus the Cyber Kill Chain.</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🏠 CI/CD House Analogy</h3><p>Building an app = building a house: repos, packages, pipelines and supply-chain attacks.</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🏠 Containers + Kubernetes House Analogy</h3><p>Kubernetes as an apartment complex: pods, security and common errors.</p><span class="tag">⏳ Coming soon</span></div>
@@ -144,8 +143,9 @@
 </section>
 
 <section id="cheatsheets">
-  <h2>📚 Cheat Sheets</h2>
+  <h2>📚 Troubleshooting / Cheat Sheets</h2>
   <div class="grid">
+    <a class="card" href="study/troubleshooting/" style="color:inherit;text-decoration:none"><h3>🛠️ Troubleshooting Playbook</h3><p>One master flow plus 15 topic flows, each with 🧩 Basics, 🛠️ Steps and ⌨️ Commands, and a Say it line.</p><p class="inside">📂 Inside: 🎟️ Kerberos · 🧭 DNS · 🐧 Linux · 🪟 Windows · 🔐 PAM rotation · 🌉 AD bridging · 📇 LDAP · ☁️ Cloud · 📜 TLS · 🔑 SSO · 🌐 API · ⚙️ SOAR · ☸️ Kubernetes · 🧾 JSON · 🏢 ERP</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <a class="card" href="cheatsheets/linux/" style="color:inherit;text-decoration:none"><h3>🐧 Linux</h3><p>Everyday commands for files, processes, logs, networking and permissions.</p><p class="inside">📂 Inside: 🐧 Linux · 🐚 Bash</p><span class="tag live">🟢 Live: open it ➡️</span></a>
     <div class="card"><h3>🪟 Windows</h3><p>CMD commands for services, event logs, networking and users.</p><p class="inside">📂 Inside: 🪟 Windows · ⚡ PowerShell · 🗄️ SQL</p><span class="tag">⏳ Coming soon</span></div>
     <div class="card"><h3>🐍 Python</h3><p>The basics for reading scripts: data types, loops, requests and JSON.</p><span class="tag">⏳ Coming soon</span></div>
@@ -167,7 +167,7 @@
 
 <script>
 {
-const ids=['experience','certs','projects','study','cheatsheets','contact'];
+const ids=['experience','certs','projects','analogies','cheatsheets','contact'];
 const hero=document.getElementById('about');
 const secs=ids.map(i=>document.getElementById(i));
 const links=[...document.querySelectorAll('nav a[href^="#"]')];
