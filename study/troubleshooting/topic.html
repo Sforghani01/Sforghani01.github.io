@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th{background:#2a5f8f;color:#fff;text-align:left;padding:8px 10px}
 td{padding:8px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
 tr:nth-child(even) td{background:#223040}
-td.sec{background:#1f3b44!important;font-weight:700;color:var(--teal)}
+td.sec{background:#1f3b44!important;font-weight:800;color:var(--teal);font-size:20px;padding:12px 12px;border-top:3px solid var(--teal);letter-spacing:.01em}
 td:first-child{font-weight:600}
 code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
 </style>
@@ -74,9 +74,11 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 const F=window.PLAYBOOK,M=window.TOPIC_META;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${esc(r[1])}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+const STEPN=['🗣️ Story','⚡ Trigger','✅ Check','🗂️ Group','🔁 Loop','🔍 Look','🧮 Pick','❓ Ask','🎛️ Settings','🚨 Act','📣 Tell','🛡️ Catch','📋 Close'];
+const fitTable=rows=>`<p style="margin:0 0 8px;font-size:15px;color:var(--mut)">📍 <b>Where it fits</b> links to that step in the <a href="../soar-house/#logic">🏠 SOAR House › 🧠 12-step logic</a>.</p><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th>📍 Where it fits</th><th>❓ Ask yourself</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].length?r[3].map(n=>`<a href="../soar-house/#step-${n}" style="white-space:nowrap">${n} ${STEPN[n]}</a>`).join('<br>'):(r[4]?'🌐 Used everywhere':'—')}</td><td>${esc(r[4]).replace(/ (?=[②③④⑤⑥⑦])/g,'\n')}</td></tr>`).join('')}</tbody></table>`;
 let uid=0;
 const block=f=>{const id='t'+(uid++);const tabs=[];
- if(f.basics.length)tabs.push(['🧩 Basics',table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics)]);
+ if(f.basics.length)tabs.push(['🧩 Basics',f.basicsFit?fitTable(f.basics):table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics)]);
  if(f.steps.length)tabs.push(['🛠️ Troubleshooting steps',table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps)]);
  if(f.cmds.length)tabs.push(['⌨️ Troubleshooting commands',table(['⌨️ Command','🎯 What it does','🗝️ When to use'],f.cmds,0)]);
  if(f.auto&&f.auto.length)tabs.push(['🤖 Automation',table(['⚡ Trigger','🔍 Check → 🚨 Act','📣 Tell'],f.auto)]);

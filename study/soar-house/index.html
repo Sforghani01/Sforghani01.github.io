@@ -43,6 +43,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .zone::before{content:"🔁 for each room that's ringing";position:absolute;top:2px;left:10px;font-size:16px;color:var(--amb);font-weight:600}
 .st{flex:1 1 92px;min-height:76px;background:var(--pan2);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;color:var(--ink);font:inherit;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
 .st .n{font-size:16px;color:var(--mut)}.st .w{font-weight:700}
+.st.set{border-top-color:var(--amb);border-style:dashed}.st.set .w::after{content:" ⬆️ sits at top";font-size:12px;color:var(--amb);display:block}
 .st.catch{border-top-color:var(--red)}.st.close{border-top-color:var(--ok)}.st.story{border-top-color:var(--mut)}
 .st:hover{background:#28344a}
 .st:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
@@ -91,10 +92,10 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <h2 class="part">🏠 Part 1: SOAR House Analogy <span>(simple, one loop)</span></h2>
 <p style="color:var(--mut);margin:0 0 18px">1️⃣ First <b>the parts</b>: who's in the house (sensors, cameras, the recorder, the SOC, the smart-home hub). 2️⃣ Then <b>the process</b>: what they do when the alarm rings (the 12 steps).</p>
 <div id="hzslot"></div><script src="house-pic.js?v=2"></script>
-<div id="hzslot2"></div><script src="house-pic-wf.js?v=2"></script>
+<div id="hzslot2"></div><script src="house-pic-wf.js?v=3"></script>
 
 <section class="route" aria-label="The smart home handling one alarm">
-<p class="hook">🚨 One alarm, handled end to end: <b>(Story first.)</b> Trigger, Settings, Check, Group, Loop · Look, Pick, Ask, Act, Tell · Catch, Close.</p>
+<p class="hook">🚨 One alarm, handled end to end: <b>(Story first.)</b> Trigger, Check, Group, Loop · Look, Pick, Ask, Settings · Act, Tell, Catch, Close. <span style="font-weight:400">🎛️ Settings are found last, but on the canvas they sit at the top.</span></p>
 <div class="track" id="track"></div>
 <div class="card" id="card"></div>
 </section>
@@ -136,7 +137,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 
 <h2 class="part p2">🧠 Part 2: SOAR Logic House Analogy <span>(nested loops)</span></h2>
 <p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). Then the tabs show how to build any workflow.</p>
-<div id="hzslot3"></div><script src="house-pic-nest.js?v=2"></script>
+<div id="hzslot3"></div><script src="house-pic-nest.js?v=3"></script>
 <section class="route" style="margin:0 0 22px" aria-label="The grocery delivery: a nested loop in the house">
 <p class="hook">🏠 <b>In the house: the grocery delivery.</b> 🚉 The same 0 to 12 steps, with a 📦 box loop holding a 🍎 fruit loop. 👆 Click a step.</p>
 <div class="track" id="ntrack"></div>
@@ -153,8 +154,8 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 </div>
 <div class="pane" id="p-logic" hidden>
 <h2>🧠 The 12-step logic: one question per step</h2>
-<p class="note" style="margin:0 0 12px">🗣️ Tell the story first, then run it through the same 12 questions. A rule of thumb, not a recipe: small workflows skip steps, some repeat or nest.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>🚉 Step</th><th>❓ Question</th><th>🔧 Step type</th><th>💡 Examples</th><th>📍 Where it sits</th></tr></thead><tbody id="logicRows"></tbody></table></div>
+<p class="note" style="margin:0 0 12px">🗣️ Tell the story first, then run it through the same 12 questions, in <b>blueprint order</b> (the order you think in). 🧠 Memory hook: <b>Trigger, Check, Group, Loop · Look, Pick, Ask, Settings · Act, Tell, Catch, Close.</b> Loops first ("once per what?"), then get the data, then the yes-or-no questions, then the settings those questions need. 🖼️ On the canvas, settings still sit at the top. A rule of thumb, not a recipe: small workflows skip steps, some repeat or nest. 🧩 Each building block links to the <a href="../troubleshooting/topic.html?t=soar#basics">⚙️ SOAR Basics</a>, which link back here.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🚉 Step</th><th>❓ Ask yourself</th><th>🔧 Step type</th><th>💡 Examples</th><th>📍 Where it sits</th><th>🔎 Then also ask</th><th>🧩 Building blocks used</th></tr></thead><tbody id="logicRows"></tbody></table></div>
 </div>
 
 <div class="pane" id="p-nest" hidden>
@@ -175,7 +176,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 </div>
 <div>
 <div class="tree" aria-label="Nested loop layout">
-<div>⚡ Trigger → 🎛️ Settings → ✅ Check → 🗂️ Group by user</div>
+<div>⚡ Trigger → 🎛️ Settings → ✅ Check → 🗂️ Group by user <span class="tag">(canvas order: settings sit at the top)</span></div>
 <div>🔁 <b>Outer loop: each user</b> <span class="tag">(item name: user_group)</span></div>
 <div class="l2">🧮 Count this user's public links → ❓ Burst? → 🚨 Disable user, revoke sessions</div>
 <div class="l2">🔍 List this user's files <span class="tag">(returns a list → needs a loop)</span></div>
@@ -229,22 +230,22 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <script>
 {
 const S=[
-["0","🗣️","Story","story","Write the house rules: what counts as trouble, what to do, who to call","The playbook, told in plain words first","(no step: the plan)","\"First I say what I want the house to do, in plain words.\""],
-["1","⚡","Trigger","","A sensor goes off: the doorbell rings or a window alarm trips","An alert arrives from a SIEM or EDR (webhook), on a schedule, or on demand","Trigger","\"The trigger is the doorbell.\""],
-["2","🎛️","Settings","","How sensitive the sensors are, who's on the contact list","Thresholds, time windows, channels the customer can tune","Variables","\"Settings are the dials the owner can turn.\""],
-["3","✅","Check","","Is it a real alarm, or did the cat walk past?","Is the input empty or broken? Stop and alert if so","If / condition","\"Before anything moves, I make sure the alarm is real.\""],
-["4","🗂️","Group","","Sort the alerts by room","Group events by user, host or account","Group by","\"I sort the alarms by room.\""],
-["5","🔁","Loop","","Check each ringing room, one at a time","One pass per user, host, file or IP","Loop","\"Then I walk room to room.\""],
-["6","📹","Look","in","Pull up the camera footage, ask the neighbors' watch list","Look up threat intel, identity, EDR","Integration step","\"I check the cameras and ask the neighbors.\""],
-["7","🔍","Pick","in","Zoom in on the face","Pull out the score or the field you need","jq / utility","\"I zoom in on the detail that matters.\""],
-["8","❓","Ask","in","Is it someone we know? Is it a stranger?","Malicious? Over the threshold? VIP?","If (one per question)","\"Every yes-or-no question is an If.\""],
-["9","🔒","Act","in","Lock the doors, cancel the copied key, turn on the lights","Block, isolate, revoke sessions, delete the link","Action steps","\"Then the house acts on its own, or asks first if it's risky.\""],
-["10","📱","Tell","in","Text the owner and the security room: what happened and what was done","Slack / Teams / ticket after the action","Chat / ticketing","\"I only report what actually happened.\""],
-["11","🛡️","Catch","catch","If the smart lock doesn't answer, call a human","Retries, failure checks, alert on errors","Retry + failure If","\"If a device doesn't respond, a person gets the call.\""],
-["12","📋","Close","close","Write the night's log","One summary, status Success / Failed","Exit","\"And it ends with a clear report.\""]];
+["0", "🗣️", "Story", "story", "Write the house rules: what counts as trouble, what to do, who to call", "The playbook, told in plain words first", "(no step: the plan)", "\"First I say what I want the house to do, in plain words.\""],
+["1", "⚡", "Trigger", "", "A sensor goes off: the doorbell rings or a window alarm trips", "An alert arrives from a SIEM or EDR (webhook), on a schedule, or on demand", "Trigger", "\"The trigger is the doorbell.\""],
+["2", "✅", "Check", "", "Is it a real alarm, or did the cat walk past?", "Is the input empty or broken? Stop and alert if so", "If / condition", "\"Before anything moves, I make sure the alarm is real.\""],
+["3", "🗂️", "Group", "", "Sort the alerts by room", "Group events by user, host or account", "Group by", "\"I sort the alarms by room.\""],
+["4", "🔁", "Loop", "", "Check each ringing room, one at a time", "One pass per user, host, file or IP", "Loop", "\"Then I walk room to room.\""],
+["5", "📹", "Look", "in", "Pull up the camera footage, ask the neighbors' watch list", "Look up threat intel, identity, EDR", "Integration step", "\"I check the cameras and ask the neighbors.\""],
+["6", "🔍", "Pick", "in", "Zoom in on the face", "Pull out the score or the field you need", "jq / utility", "\"I zoom in on the detail that matters.\""],
+["7", "❓", "Ask", "in", "Is it someone we know? Is it a stranger?", "Malicious? Over the threshold? VIP?", "If (one per question)", "\"Every yes-or-no question is an If.\""],
+["8", "🎛️", "Settings", "set", "How sensitive the sensors are, who's on the contact list. You only know what to set once you know the questions, but the dials sit right by the front door", "Every If that needs a number (5 links, score 75) hands you a setting: thresholds, time windows, channels the customer can tune. Found last, but it sits at the TOP of the canvas, right after the trigger", "Variables", "\"I find the settings last, but they go at the top.\""],
+["9", "🔒", "Act", "in", "Lock the doors, cancel the copied key, turn on the lights", "Block, isolate, revoke sessions, delete the link", "Action steps", "\"Then the house acts on its own, or asks first if it's risky.\""],
+["10", "📱", "Tell", "in", "Text the owner and the security room: what happened and what was done", "Slack / Teams / ticket after the action", "Chat / ticketing", "\"I only report what actually happened.\""],
+["11", "🛡️", "Catch", "catch", "If the smart lock doesn't answer, call a human", "Retries, failure checks, alert on errors", "Retry + failure If", "\"If a device doesn't respond, a person gets the call.\""],
+["12", "📋", "Close", "close", "Write the night's log", "One summary, status Success / Failed", "Exit", "\"And it ends with a clear report.\""]];
 const st=s=>`<button class="st ${s[3]==='in'?'':s[3]}" data-i="${s[0]}" aria-pressed="false"><span class="n">${s[0]} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
 const tr=document.getElementById('track');
-tr.innerHTML=S.slice(0,6).map(st).join('')+`<div class="zone">${S.filter(s=>s[3]==='in').map(st).join('')}</div>`+S.slice(11).map(st).join('');
+tr.innerHTML=S.slice(0,5).map(st).join('')+`<div class="zone">${S.filter(s=>s[3]==='in'||s[3]==='set').map(st).join('')}</div>`+S.slice(11).map(st).join('');
 const card=document.getElementById('card');
 const show=i=>{const s=S[+i];card.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.dataset.i)});
@@ -261,20 +262,7 @@ rows('sayRows',[
 ["⚡ Why does it matter?","\"A guard can't watch a thousand alarms a night. The smart home handles the cat walking past, so people focus on the real break-in.\""],
 ["🧠 What does AI add?","\"Classic automation follows the house rules exactly. AI agents are like a smart assistant that can investigate a strange noise on its own, while the rules still decide what's allowed.\""],
 ["🙋 What about trust?","\"For anything big, like boarding up the house, the smart home texts the owner first and waits. Small, reversible fixes happen instantly with an undo button.\""]]);
-rows('logicRows',[
-["0 🗣️ Story","What do I want to happen, in plain words?","(no step: the plan)","Routes, actions, who gets told. If I can't say it simply, I'm not ready to build it.","Before you build"],
-["1 ⚡ Trigger","What kicks it off?","Trigger (any)","Webhook from a SIEM or EDR · schedule · on-demand · app event (new sign-in, new file share)","Start"],
-["2 🎛️ Settings","What would a customer tune?","Variables","Thresholds (score ≥ 75) · time windows · chat channel · allow/block lists · scoring: total = 0, empty results list []","Start"],
-["3 ✅ Check","Is the input empty or broken?","If","Empty? Right format (valid IP, email, URL, hash)? Required field missing? → No: alert + exit (Failed)","Before the loop"],
-["4 🗂️ Group","Do I need piles (by user, account, host)?","Utility (group, filter, dedupe)","Group by user / account / host · filter noise · remove duplicates. Skip if there's one item.","Before the loop"],
-["5 🔁 Loop","Go through the piles one at a time","Loop","For each user · host · file · IP. Skip if there's one item. A loop can sit inside a loop: see 🔁 Nested loops.","Opens the loop"],
-["6 🔍 Look","What do I need to look up?","Integration step","Threat intel · identity provider · EDR · ticket history","Inside the loop"],
-["7 🧮 Pick","Which part of the answer do I need?","Utility / jq","Pull out a score · count matches · keep certain items · scoring: add 1 to the total","Inside the loop"],
-["8 ❓ Ask","Yes or no? (one If per question)","If (can chain) / Switch","Malicious? · Over the threshold? · VIP user? · Public?","Inside the loop"],
-["9 🚨 Act","What do I do about it? (automatic, or ask first?)","Action steps","Block user / IP · isolate host · revoke sessions · delete link · open ticket. See ⚖️ Act or ask.","Inside the loop"],
-["10 📣 Tell","Who needs to know? (after the action)","Chat / email / ticket","Alert the SOC after the action, so it only claims what happened","Inside the loop"],
-["11 🛡️ Catch","What if a step fails?","Retries / timeouts / failure path","Retry 3× · timeout · failure → alert a human. Never treat a failed lookup as \"safe\".","On every outside step"],
-["12 📋 Close","What's the result?","Return / Exit","One summary report after the loop · status Success / Failed","After the loop"]]);
+rows('logicRows',[["0 🗣️ Story", "What do I want to happen, in plain words?", "(no step: the plan)", "Routes, actions, who gets told. If I can't say it simply, I'm not ready to build it.", "Before you build", "① What am I catching? ② What are the routes? ③ What happens on each route, and who gets told? ④ Can I say it simply?", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">📋 Playbook / workflow</a>"], ["1 ⚡ Trigger", "What kicks it off?", "Trigger (any)", "Webhook from a SIEM or EDR · schedule · on-demand · app event (new sign-in, new file share)", "Start", "① Webhook, schedule, app event or on-demand? ② What data arrives with it? ③ No runs at all? → send a test event (curl / Invoke-RestMethod).", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">⚡ Trigger</a>"], ["2 ✅ Check", "Is the input empty or broken?", "If", "Empty? Right format (valid IP, email, URL, hash)? Required field missing? → No: alert + exit (Failed)", "Before the loop", "① Empty? ② Right format? ③ Required field missing? ④ Can it stop the run? → keep checks in a line, not side by side.", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">❓ If (format check)</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🛑 Exit</a>"], ["3 🗂️ Group", "Do I need piles (by user, account, host)?", "Utility (group, filter, dedupe)", "Group by user / account / host · filter noise · remove duplicates. Skip if there's one item.", "Before the loop", "① One item or a list? (one item → skip Group and Loop) ② Group by what: user, account, host? ③ Filter noise or duplicates first?", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🗂️ Group</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🧮 Utility</a>"], ["4 🔁 Loop", "Once per what? (this gives the shape)", "Loop", "For each user · host · file · IP. Skip if there's one item. A loop can sit inside a loop: see 🔁 Nested loops.", "Opens the loop", "⓪ Where's my list? Every loop needs its own list, set up before it. ① One list = one loop; a list inside a list = a loop inside a loop. ② Is every step that needs the item inside the loop? ③ What happens once, after the loop? ④ Found what I need? → Break. ⑤ Calls multiply: rate limits? (A retry loop is different: see Catch.)", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🔁 Loop: list loop</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🛑 Break</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🧩 Sub-workflow</a>"], ["5 🔍 Look", "What do I need to look up?", "Integration step", "Threat intel · identity provider · EDR · ticket history", "Inside the loop", "① Does this talk to an outside system? → check it worked. ② Integration connected, not expired? (401) ③ Right permissions? (403) ④ Rate limit? (429) ⑤ Do the lookups need each other? No → run side by side.", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🔌 Integration</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🔍 Enrichment</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🔀 Parallel</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🔗 Reference</a>"], ["6 🧮 Pick", "Which part of the answer do I need?", "Utility / jq", "Pull out a score · count matches · keep certain items · scoring: add 1 to the total", "Inside the loop", "① Which one value do I need? → jq. ② Count, group, filter or add? → jq or math. ③ Did the data actually arrive (Data Found?)? ④ Tested the jq on real output?", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🧮 Utility</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">❓ If (Data Found?)</a>"], ["7 ❓ Ask", "What yes-or-no questions do I ask about this item? (one If per question)", "If (can chain) / Switch", "Malicious? · Over the threshold? · VIP user? · Public? · Burst detected?", "Inside the loop", "① Yes or no? → one If, named as the question. ② More than two answers? → Switch (first match wins, Default = none of the above). ③ Rules can't decide (tone, intent)? → AI Task, then the If acts on its verdict. ④ Does this question need a number? → that's a setting (step 8).", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">❓ If</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🔀 Switch</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🤖 AI Task</a>"], ["8 🎛️ Settings", "Which numbers do my Ifs need? What would a customer tune?", "Variables", "Thresholds (score ≥ 75, 5 links) · time windows · chat channel · allow/block lists · scoring: total = 0, empty results list []", "⬆️ Found last, but sits at the TOP of the canvas (right after the trigger)", "⓪ Every If that needs a number hands me a setting. ① Would a customer tune it? → variable. ② Used by more than one workflow? → shared variable. ③ Adding things up? → total = 0, lists = [] here. ④ An on/off switch per source?", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🎛️ Variables / settings</a>"], ["9 🚨 Act", "What do I do about it? (automatic, or ask first?)", "Action steps", "Block user / IP · isolate host · revoke sessions · delete link · open ticket. See ⚖️ Act or ask.", "Inside the loop", "① Act automatically or ask first? ② Is it reversible? → undo button. ③ Is the action proportionate to the risk? ④ Does it need an earlier result? → keep it in order.", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🔌 Integration (action steps)</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🙋 Human-in-the-loop</a>"], ["10 📣 Tell", "Who needs to know? (after the action)", "Chat / email / ticket", "Alert the SOC after the action, so it only claims what happened", "Inside the loop", "① Who needs to know? ② Only after the action? ③ Which channel (a variable)? ④ One message per item, or one summary after the loop?", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🔌 Integration (chat / email)</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🎛️ Variables (channel)</a>"], ["11 🛡️ Catch", "What if a step fails?", "Retries / timeouts / failure path", "Retry 3× · timeout · failure → alert a human. Never treat a failed lookup as \"safe\".", "On every outside step", "① Stop, retry, or carry on and alert? ② Built-in Retry setting (+ delay)? If not → retry loop. ③ Break as soon as a try works? ④ Ignore failure + a \"…Failed?\" If → alert \"needs manual action\". ⑤ Never assume \"safe\".", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🔁 Loop: retry loop</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🛑 Break</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">✅ Step status + Ignore failure</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">🛡️ Error handling</a>"], ["12 📋 Close", "What's the result?", "Return / Exit", "One summary report after the loop · status Success / Failed", "After the loop", "① Right status (Success / Failed)? ② One summary of what happened? ③ Green ≠ right: checked each loop pass? ④ Tested every branch (forcing the input) with good AND empty data?", "<a href=\"../troubleshooting/topic.html?t=soar#basics\">🛑 Exit</a> · <a href=\"../troubleshooting/topic.html?t=soar#basics\">📜 Run log</a>"]]);
 rows('nestRows',[
 ["🏷️ Different item names","Each loop names its current item; the inner one needs its own name so steps point at the right thing."],
 ["📍 Placement = how often it runs","Inside the inner loop runs users × files times; inside the outer runs once per user; after both runs once. Wrong spot = 5 alerts instead of 1."],
@@ -294,12 +282,12 @@ rows('excRows',[
 ["🛑 Break out early","Stop the loop as soon as you've found what you need.","First malicious IP found → stop and escalate"],
 ["🔀 Switch instead of chained Ifs","One question with several answers stays tidy in a Switch-style step.","Low → log · Medium → chat · High → ticket + chat"],
 ["⏳ Wait for a callback","The workflow pauses until another system replies, then continues.","Sandbox scan finishes · ticket gets approved"],
-["🧮 Scoring / running totals","Set the total in step 2; each check adds to it; read the result at the end.","Score starts at 0; each source that says \"bad\" adds 1"],
+["🧮 Scoring / running totals","Set the total in Settings (step 8); each check adds to it; read the result at the end.","Score starts at 0; each source that says \"bad\" adds 1"],
 ["🎚️ On/off switches","A true/false variable per source + an If lets a customer switch a source off without touching the logic.","use_source_a = true, use_source_b = true"]]);
 rows('scoreRows',[
-["1️⃣ Settings (step 2)","Score → 0 · results basket → empty list [] · number of sources → count of sources switched on"],
-["2️⃣ Look + Pick (6–7)","Once per source: crossed its own threshold? add 1 → append its details to the basket"],
-["3️⃣ Ask (8)","Read the final score (or score ÷ sources) and compare to the cutoffs with Ifs"],
+["1️⃣ Settings (step 8)","Score → 0 · results basket → empty list [] · number of sources → count of sources switched on"],
+["2️⃣ Look + Pick (5–6)","Once per source: crossed its own threshold? add 1 → append its details to the basket"],
+["3️⃣ Ask (7)","Read the final score (or score ÷ sources) and compare to the cutoffs with Ifs"],
 ["⚠️ Divide by zero","No source answered → sources = 0: guard it with an If first"],
 ["⚠️ Failed lookup ≠ 0 points","An errored source didn't say \"clean\": track failures separately, alert and stop"],
 ["⚠️ Not tuned","Thresholds are variables; starting values (0 and []) never change"]]);
@@ -316,30 +304,38 @@ rows('ruleRows',[
 ["📍 Placement is logic","Where a step sits decides how often it runs."],
 ["✅ Green ≠ right","Check each loop pass in the run log, and test with good AND empty data."]]);
 const N=[
-["0","🗣️","Story","","\"Check every grocery box, throw out bad fruit, and tell me what was tossed.\"","Say the plan in plain words first","(no step: the plan)","\"Story first, even for a nested loop.\""],
-["1","🚚","Trigger","","The delivery truck drops a stack of boxes at the door","A batch of events arrives (e.g. file-sharing events for many users)","Trigger","\"The delivery is the doorbell.\""],
-["2","🎛️","Settings","","How many bad fruits is too many for one box? Who gets the text?","Thresholds (5 public links in 5 minutes), channel","Variables","\"The owner sets what 'too many' means.\""],
-["3","✅","Check","","Did anything actually arrive?","No events? Alert and stop","If","\"No boxes, no work.\""],
-["4","🗂️","Group","","Sort the fruit into boxes, same fruit in the same box","Group events by user","Group by","\"Grouping makes the boxes.\""],
-["5","🧾","Read the slip","box","Read the box's packing slip: too many in this box?","Count this user's public links → burst? → disable the user","Count + If (inside the box loop, before the fruit loop)","\"Anything about the whole box goes in the box loop.\""],
-["6","📂","Open the box","box","Open the box and take out the fruit","List this user's files (returns a list → needs a loop)","Integration step","\"Opening the box gives me another list.\""],
-["7","🔍","Look","fruit","Pick up one fruit and look at it","Check this file's sharing links","Integration step","\"One fruit in my hand at a time.\""],
-["8","❓","Ask","fruit","Is this fruit fresh or rotten?","Shared with anyone? Sensitive data?","If (inside the fruit loop)","\"I can only judge the fruit I'm holding.\""],
-["9","🗑️","Act","fruit","Toss the rotten fruit","Delete the public link","Action step","\"Bad fruit goes in the bin.\""],
-["10","📱","Tell","box","After the box is done: text the owner what was tossed from it","One alert per user, after the file loop","Chat (after the inner loop, still inside the outer)","\"One text per box, not one per fruit.\""],
-["11","🛡️","Catch","catch","A box is torn or a fruit can't be checked: call a human","Retries, failure alerts on every outside step","Retry + failure If","\"No silent failures.\""],
-["12","📋","Close","close","Write one note for the whole delivery","One summary after both loops","Exit","\"One summary at the very end.\""]];
-const nst=s=>`<button class="st ${s[3]==='catch'||s[3]==='close'?s[3]:''}" data-i="${s[0]}" aria-pressed="false"><span class="n">${s[0]} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
+["0", "🗣️", "Story", "", "\"Check every grocery box, throw out bad fruit, and tell me what was tossed.\"", "Say the plan in plain words first", "(no step: the plan)", "\"Story first, even for a nested loop.\""],
+["1", "🚚", "Trigger", "", "The delivery truck drops a stack of boxes at the door", "A batch of events arrives (e.g. file-sharing events for many users)", "Trigger", "\"The delivery is the doorbell.\""],
+["2", "✅", "Check", "", "Did anything actually arrive?", "No events? Alert and stop", "If", "\"No boxes, no work.\""],
+["3", "🗂️", "Group", "", "Sort the fruit into boxes, same fruit in the same box", "Group events by user", "Group by", "\"Grouping makes the boxes.\""],
+["4", "🧾", "Read the slip", "box", "Read the box's packing slip: too many in this box?", "Count this user's public links → burst? → disable the user", "Count + If (inside the box loop, before the fruit loop)", "\"Anything about the whole box goes in the box loop.\""],
+["5", "📂", "Open the box", "box", "Open the box and take out the fruit", "List this user's files (returns a list → needs a loop)", "Integration step", "\"Opening the box gives me another list.\""],
+["6", "🔍", "Look", "fruit", "Pick up one fruit and look at it", "Check this file's sharing links", "Integration step", "\"One fruit in my hand at a time.\""],
+["7", "❓", "Ask", "fruit", "Is this fruit fresh or rotten?", "Shared with anyone? Sensitive data?", "If (inside the fruit loop)", "\"I can only judge the fruit I'm holding.\""],
+["8", "🎛️", "Settings", "set", "How many bad fruits is too many for one box? Who gets the text?", "Thresholds (5 public links in 5 minutes), channel. Found last, but set up at the TOP of the canvas", "Variables", "\"The owner sets what 'too many' means.\""],
+["9", "🗑️", "Act", "fruit", "Toss the rotten fruit", "Delete the public link", "Action step", "\"Bad fruit goes in the bin.\""],
+["10", "📱", "Tell", "box", "After the box is done: text the owner what was tossed from it", "One alert per user, after the file loop", "Chat (after the inner loop, still inside the outer)", "\"One text per box, not one per fruit.\""],
+["11", "🛡️", "Catch", "catch", "A box is torn or a fruit can't be checked: call a human", "Retries, failure alerts on every outside step", "Retry + failure If", "\"No silent failures.\""],
+["12", "📋", "Close", "close", "Write one note for the whole delivery", "One summary after both loops", "Exit", "\"One summary at the very end.\""]];
+const nst=s=>`<button class="st ${s[3]==='catch'||s[3]==='close'||s[3]==='set'?s[3]:''}" data-i="${s[0]}" aria-pressed="false"><span class="n">${s[0]} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
 const nt=document.getElementById('ntrack');
-nt.innerHTML=N.slice(0,5).map(nst).join('')+`<div class="zone box">${N.filter(s=>s[3]==='box'&&+s[0]<7).map(nst).join('')}<div class="zone fruit">${N.filter(s=>s[3]==='fruit').map(nst).join('')}</div>${N.filter(s=>s[3]==='box'&&+s[0]>9).map(nst).join('')}</div>`+N.slice(11).map(nst).join('');
+nt.innerHTML=N.slice(0,4).map(nst).join('')+`<div class="zone box">${N.filter(s=>s[3]==='box'&&+s[0]<6).map(nst).join('')}<div class="zone fruit">${N.filter(s=>s[3]==='fruit'||s[3]==='set').map(nst).join('')}</div>${N.filter(s=>s[3]==='box'&&+s[0]>9).map(nst).join('')}</div>`+N.slice(11).map(nst).join('');
 const nc=document.getElementById('ncard');
 const nshow=i=>{const s=N[+i];nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<5?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 nt.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)nshow(b.dataset.i)});
-nshow(8);
+nshow(7);
 for(const [id,def] of [['tabs','map'],['tabs2','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
 const open=p=>{tl.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));ps.forEach(x=>{const el=document.getElementById('p-'+x);if(el)el.hidden=x!==p})};
 tl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)open(t.dataset.p)});open(def)}
 }
 </script>
 </div>
+<script>
+{const tb=document.getElementById('logicRows');[...tb.rows].forEach((r,i)=>r.id='step-'+i);
+const go=()=>{const h=location.hash;if(!/^#(step-\d+|logic)$/.test(h))return;const t=document.querySelector('#tabs2 .tab[data-p="logic"]');if(t)t.click();
+ const r=h.startsWith('#step-')?document.getElementById(h.slice(1)):document.getElementById('p-logic');if(!r)return;
+ tb.querySelectorAll('tr').forEach(x=>x.style.outline='');if(r.tagName==='TR')r.style.outline='3px solid #f0c46a';
+ setTimeout(()=>r.scrollIntoView({block:'center'}),50)};
+window.addEventListener('hashchange',go);setTimeout(go,0);}
+</script>
 </body></html>
