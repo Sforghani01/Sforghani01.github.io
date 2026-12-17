@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🛠️ Troubleshooting | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.master{background:linear-gradient(135deg,#1f3b44,#1c2331);border:1px solid var(--teal);border-radius:12px;padding:18px;margin:0 0 20px}
+.master h2{margin:0 0 8px;font-size:22px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.count{color:var(--mut);font-size:14px;margin:0 0 10px}
+.grid{display:grid;gap:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:17px;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--teal);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+summary .n{color:var(--mut);font-weight:600;font-size:14px}
+.body{padding:0 16px 16px}
+.flow{white-space:pre-line;background:#11161f;border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 10px}
+.say{border-left:3px solid var(--amb);padding:6px 0 6px 12px;color:#f4e2b8;margin:0 0 10px;font-style:italic}
+.hook{display:inline-block;background:#1f3b44;border:1px solid var(--teal);border-radius:99px;padding:4px 12px;font-size:14px}
+.btnrow{display:flex;gap:8px;margin:0 0 12px}
+.btnrow button{background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.ttabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.ttab{background:#11161f;color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.ttab[aria-selected=true]{background:#24303f;font-weight:700;border-color:var(--teal)}
+.tpane{background:#161c27;border:1px solid var(--line);border-radius:0 8px 8px 8px;padding:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:8px 10px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+td.sec{background:#1f3b44!important;font-weight:700;color:var(--teal)}
+td:first-child{font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+</style>
+<style>
+.topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.topic h1{margin:0 0 12px}
+.related{background:#1a2230;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 0}
+.related h2{font-size:19px;margin:0 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills a{display:inline-block;font-weight:700;font-size:16px;padding:6px 14px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
+.pills .none{color:var(--mut);font-size:15px}
+.pair{margin:0 0 10px;font-weight:700;font-size:16px}.pair a{white-space:nowrap}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+.pn a{font-weight:700;text-decoration:none}
+.ttab{font-size:16px}table{font-size:16px}code{font-size:15px}
+</style></head><body><div class="wrap">
+<nav class="crumbs">
+<a href="../../#troubleshooting">⬅️ 🛠️ Back to Troubleshooting</a>
+<a href="./">👑 Master flow</a>
+<a href="../../">🚀 Home</a>
+</nav>
+<section class="topic" id="topic"></section>
+<section class="related" id="related"></section>
+<div class="pn" id="pn"></div>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+<script src="playbook-data.js"></script><script src="topics-meta.js"></script>
+<script>
+{
+const F=window.PLAYBOOK,M=window.TOPIC_META;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${esc(r[1])}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+let uid=0;
+const block=f=>{const id='t'+(uid++);const tabs=[];
+ if(f.basics.length)tabs.push(['🧩 Basics',table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics)]);
+ if(f.steps.length)tabs.push(['🛠️ Troubleshooting steps',table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps)]);
+ if(f.cmds.length)tabs.push(['⌨️ Troubleshooting commands',table(['⌨️ Command','🎯 What it does','🗝️ When to use'],f.cmds,0)]);
+ if(f.auto&&f.auto.length)tabs.push(['🤖 Automation',table(['⚡ Trigger','🔍 Check → 🚨 Act','📣 Tell'],f.auto)]);
+ const t=tabs.length?`<div class="ttabs" role="tablist">${tabs.map((x,i)=>`<button class="ttab" role="tab" data-g="${id}" data-i="${i}" aria-selected="${i===0}">${x[0]}</button>`).join('')}</div>${tabs.map((x,i)=>`<div class="tpane" data-g="${id}" data-i="${i}"${i?' hidden':''}>${x[1]}</div>`).join('')}`:'';
+ return `<div class="flow">${esc(f.flow)}</div><p class="say">💡 Say it: "${esc(f.say)}"</p><span class="hook">🧠 ${esc(f.hook)}</span>${t}`};
+
+const slug=new URLSearchParams(location.search).get('t');
+let i=M.findIndex(m=>m&&m.slug===slug);if(i<1)i=1;
+const f=F[i],m=M[i];
+document.title=f.t+' | Troubleshooting | Sol Forghani';
+document.getElementById('topic').innerHTML=`<h1>${f.t}</h1>${block(f)}`;
+const pill=x=>`<a href="${x.href}">${x.label} ➡️</a>`;
+const cs=m.cheat.length?m.cheat.map(pill).join(''):'<span class="none">No cheat sheet for this topic yet</span>';
+const an=m.analogy.length?m.analogy.map(pill).join(''):'<span class="none">No analogy for this topic yet</span>';
+const SEC={basics:'Basics',steps:'Troubleshooting steps',commands:'Troubleshooting commands'};
+const tabFor=k=>[...document.querySelectorAll('#topic .ttab')].find(b=>b.textContent.includes(SEC[k]));
+const paneFor=b=>document.querySelector(`#topic .tpane[data-g="${b.dataset.g}"][data-i="${b.dataset.i}"]`);
+['basics','commands'].forEach(k=>{const b=tabFor(k),pr=(m.pairs||{})[k]||[];if(!b||!pr.length)return;
+ paneFor(b).insertAdjacentHTML('afterbegin',`<p class="pair">↔️ Same section in the cheat sheet: ${pr.map(x=>`<a href="../../cheatsheets/${x.c}/#tab=${encodeURIComponent(x.tab)}">${x.label} › ${x.tab} ➡️</a>`).join(' · ')}</p>`)});
+setTimeout(()=>{const hk=location.hash.slice(1);if(SEC[hk]){const b=tabFor(hk);if(b)b.click();}},0);
+document.getElementById('related').innerHTML=`<h2>🔗 Related</h2><div class="pills">${cs}${an}</div>`;
+const nav=j=>`<a href="?t=${M[j].slug}">${F[j].t}</a>`;
+document.getElementById('pn').innerHTML=`<span>${i>1?'⬅️ '+nav(i-1):''}</span><span>${i<F.length-1?nav(i+1)+' ➡️':''}</span>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)return;const g=b.dataset.g;
+ document.querySelectorAll(`.ttab[data-g="${g}"]`).forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll(`.tpane[data-g="${g}"]`).forEach(x=>x.hidden=x.dataset.i!==b.dataset.i)});
+}
+</script></div></body></html>

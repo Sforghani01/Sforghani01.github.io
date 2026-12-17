@@ -45,9 +45,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .score{font-weight:700;margin:4px 0 12px}
 #qreset{background:none;border:0;color:var(--blue2);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
 </style></head><body><div class="wrap">
-<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to troubleshooting / cheat sheets</a><a href="../../">🚀 Home</a></nav>
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to Cheat Sheets</a><a href="../../">🚀 Home</a></nav>
 <h1>🌐 API Cheat Sheet <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 🧾 JSON / 🧮 jq · 🧠 Practice quiz</span></h1>
 <p class="sub">🌐 The API commands you run when a customer's integration or script fails: test the call, read the status code, find the layer that broke. 🪟 = Windows · 🐧 = Linux. Study the 🗝️ <b>When to use</b> column, not the exact syntax.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../../study/troubleshooting/topic.html?t=api" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🌐 API ➡️</a><a href="../../study/troubleshooting/topic.html?t=json" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🧾 JSON ➡️</a><a href="../../study/troubleshooting/topic.html?t=sso" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔑 SSO ➡️</a></div>
 <div class="flow">🌐 URL + 🔤 method + 🧾 headers + 📦 body → 🔐 auth (key or token) → 📟 status code tells you where it broke → 🧪 reproduce in curl or Postman → 🛠️ fix the one layer that failed</div>
 <div class="flow">💬 Say it: "4xx is my request, 5xx is their server. 401 is who you are, 403 is what you're allowed to do. I reproduce it in curl to take the script out of the picture."</div>
 <p class="sub">🔗 Related: 🛠️ <a href="../../study/troubleshooting/">Troubleshooting Playbook</a> (🌐 API and 🧾 JSON flows) · ⚙️ <a href="../soar/">SOAR cheat sheet</a></p>
@@ -122,4 +123,5 @@ const tabs=document.getElementById('tabs');
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
 }
 </script>
-</div></body></html>
+</div><script src="../../study/troubleshooting/playbook-data.js"></script><script src="../../study/troubleshooting/topics-meta.js"></script><script src="../ts-links.js" data-prefer="api,json,sso" data-sheet="api"></script>
+</body></html>

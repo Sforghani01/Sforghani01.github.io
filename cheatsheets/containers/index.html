@@ -35,9 +35,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
-<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to troubleshooting / cheat sheets</a><a href="../../">🚀 Home</a></nav>
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to Cheat Sheets</a><a href="../../">🚀 Home</a></nav>
 <h1>🐳 Containers + ☸️ Kubernetes Cheat Sheet <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 🐳 Docker · ☸️ kubectl · 🛠️ Common errors</span></h1>
 <p class="sub">🐳 The commands for a customer whose app or agent runs in containers or on Kubernetes. 🪟 = Windows · 🐧 = Linux (Docker and kubectl commands work on both unless marked). Study the 🗝️ <b>When to use</b> column, not the exact syntax.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../../study/troubleshooting/topic.html?t=containers" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🐳 Containers + K8s ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🏠 Analogy:</span><a href="../../study/k8s-building/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏢 Containers + Kubernetes Building ➡️</a><a href="../../study/cicd-house/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏠 CI/CD House ➡️</a></div>
 <div class="flow">📄 Dockerfile → 🖼️ image → 🏪 registry → 🐳 container → 🫘 pod on a 🖥️ node → 🚀 deployment keeps copies running → 🌐 service / ingress lets traffic in → 🔐 RBAC and secrets control access</div>
 <div class="flow">💬 Say it: "I check ☸️ I'm on the right cluster, 🔎 get the pods, 🧾 describe the broken one and read its Events, 📜 read the logs from the crashed run, then 🛠️ fix the image, the config or the RBAC."</div>
 <p class="sub">🔗 Related: 🏢 <a href="../../study/k8s-building/">Containers + Kubernetes Building Analogy</a> (the picture version) · 🛠️ <a href="../../study/troubleshooting/">Troubleshooting Playbook</a> (☸️ Kubernetes flow) · ☁️ <a href="../cloud/">Cloud Cheat Sheet</a></p>
@@ -79,4 +80,5 @@ const tabs=document.getElementById('tabs');
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
 }
 </script>
-</div></body></html>
+</div><script src="../../study/troubleshooting/playbook-data.js"></script><script src="../../study/troubleshooting/topics-meta.js"></script><script src="../ts-links.js" data-prefer="containers" data-sheet="containers"></script>
+</body></html>

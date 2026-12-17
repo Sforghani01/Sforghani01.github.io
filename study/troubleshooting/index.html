@@ -46,9 +46,9 @@ td.sec{background:#1f3b44!important;font-weight:700;color:var(--teal)}
 td:first-child{font-weight:600}
 code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
 </style></head><body><div class="wrap">
-<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to troubleshooting / cheat sheets</a><a href="../../">🚀 Home</a></nav>
+<nav class="crumbs"><a href="../../#troubleshooting">⬅️ 🛠️ Back to Troubleshooting</a><a href="../../">🚀 Home</a></nav>
 <h1>🛠️ Troubleshooting Playbook</h1>
-<p class="sub">🧭 How I troubleshoot any customer issue. One 👑 master flow that never changes, then 15 topic flows where only the middle step (⚙️ Config / Auth / Network) changes. Open a topic for its 🧩 Basics, 🛠️ Steps and ⌨️ Commands. Study the process, not the commands. 🪟 = Windows · 🐧 = Linux.</p>
+<p class="sub">🧭 How I troubleshoot any customer issue. One 👑 master flow that never changes, then 15 topic flows where only the middle step (⚙️ Config / Auth / Network) changes. Open a topic for its 🧩 Basics, 🛠️ Troubleshooting steps and ⌨️ Troubleshooting commands. Study the process, not the commands. 🪟 = Windows · 🐧 = Linux.</p>
 
 <section class="master" id="master"></section>
 
@@ -59,6 +59,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 
+<script src="topics-meta.js"></script>
 <script src="playbook-data.js"></script>
 <script>
 {
@@ -68,8 +69,8 @@ const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</t
 let uid=0;
 const block=f=>{const id='t'+(uid++);const tabs=[];
  if(f.basics.length)tabs.push(['🧩 Basics',table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics)]);
- if(f.steps.length)tabs.push(['🛠️ Steps',table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps)]);
- if(f.cmds.length)tabs.push(['⌨️ Commands',table(['⌨️ Command','🎯 What it does','🗝️ When to use'],f.cmds,0)]);
+ if(f.steps.length)tabs.push(['🛠️ Troubleshooting steps',table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps)]);
+ if(f.cmds.length)tabs.push(['⌨️ Troubleshooting commands',table(['⌨️ Command','🎯 What it does','🗝️ When to use'],f.cmds,0)]);
  if(f.auto&&f.auto.length)tabs.push(['🤖 Automation',table(['⚡ Trigger','🔍 Check → 🚨 Act','📣 Tell'],f.auto)]);
  const t=tabs.length?`<div class="ttabs" role="tablist">${tabs.map((x,i)=>`<button class="ttab" role="tab" data-g="${id}" data-i="${i}" aria-selected="${i===0}">${x[0]}</button>`).join('')}</div>${tabs.map((x,i)=>`<div class="tpane" data-g="${id}" data-i="${i}"${i?' hidden':''}>${x[1]}</div>`).join('')}`:'';
  return `<div class="flow">${esc(f.flow)}</div><p class="say">💡 Say it: "${esc(f.say)}"</p><span class="hook">🧠 ${esc(f.hook)}</span>${t}`};
@@ -79,7 +80,7 @@ const list=document.getElementById('list'),q=document.getElementById('q'),cnt=do
 const rest=F.slice(1);
 const txt=f=>JSON.stringify(f).toLowerCase();
 const draw=()=>{const t=q.value.trim().toLowerCase();const r=rest.map((f,i)=>[i+1,f]).filter(([,f])=>!t||txt(f).includes(t));
- list.innerHTML=r.map(([n,f])=>`<details${t?' open':''}><summary><span class="n">${n}</span>${esc(f.t)}</summary><div class="body">${block(f)}</div></details>`).join('')||'<p>🤷 No matches</p>';
+ list.innerHTML=r.map(([n,f])=>`<details${t?' open':''}><summary><span class="n">${n}</span>${esc(f.t)}</summary><div class="body"><p style="margin:0 0 10px"><a href="topic.html?t=${window.TOPIC_META[n].slug}" style="font-weight:700">🔗 Open this topic on its own page ➡️</a></p>${block(f)}</div></details>`).join('')||'<p>🤷 No matches</p>';
  cnt.textContent=`📋 Showing ${r.length} of ${rest.length} topic flows`};
 q.addEventListener('input',draw);draw();
 document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)return;const g=b.dataset.g;
