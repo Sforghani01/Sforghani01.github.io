@@ -65,7 +65,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 {
 const F=window.PLAYBOOK;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${esc(r[1])}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+const LOGO={'🔶 AWS':'aws.svg','🔷 Azure':'azure.svg','🟡 Google Cloud':'gcp.svg'};
+const secLogo=t=>{for(const k in LOGO)if(t.startsWith(k))return `<img src="../../assets/logos/${LOGO[k]}" alt="" style="height:1.3em;vertical-align:-.3em;background:#fff;border-radius:5px;padding:2px 5px;margin-right:8px">`+k.split(' ').slice(1).join(' ')+t.slice(k.length);return t};
+const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${secLogo(esc(r[1]))}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
 const STEPN=['🗣️ Story','⚡ Trigger','✅ Check','🗂️ Group','🔁 Loop','🔍 Look','🧮 Pick','❓ Ask','🎛️ Settings','🚨 Act','📣 Tell','🛡️ Catch','📋 Close'];
 const fitTable=rows=>`<p style="margin:0 0 8px;font-size:15px;color:var(--mut)">📍 <b>Where it fits</b> links to that step in the <a href="../soar-house/#logic">🏠 SOAR House › 🧠 12-step logic</a>.</p><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th>📍 Where it fits</th><th>❓ Ask yourself</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].length?r[3].map(n=>`<a href="../soar-house/#step-${n}" style="white-space:nowrap">${n} ${STEPN[n]}</a>`).join('<br>'):(r[4]?'🌐 Used everywhere':'—')}</td><td>${esc(r[4]).replace(/ (?=[②③④⑤⑥⑦])/g,'\n')}</td></tr>`).join('')}</tbody></table>`;
 let uid=0;
