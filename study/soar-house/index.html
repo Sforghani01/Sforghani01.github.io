@@ -335,9 +335,11 @@ tl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)open(t.dat
 {const tb=document.getElementById('logicRows');[...tb.rows].forEach((r,i)=>r.id='step-'+i);
 const tbl=tb.closest('table');const bar=document.createElement('p');bar.style.cssText='margin:0 0 10px;font-weight:700;font-size:17px';bar.hidden=true;tbl.parentElement.parentElement.insertBefore(bar,tbl.parentElement);
 const showAll=()=>{[...tb.rows].forEach(x=>{x.hidden=false;x.style.outline=''});bar.hidden=true};
-const go=()=>{const h=location.hash;if(!/^#(step-\d+|logic)$/.test(h))return;const t=document.querySelector('#tabs2 .tab[data-p="logic"]');if(t)t.click();
- if(h==='#logic'){showAll();setTimeout(()=>document.getElementById('p-logic').scrollIntoView({block:'start'}),50);return}
+let first=true;
+const go=()=>{const h=location.hash;const load=first;first=false;if(!/^#(step-\d+|logic)$/.test(h))return;const t=document.querySelector('#tabs2 .tab[data-p="logic"]');if(t)t.click();
+ if(h==='#logic'){showAll();history.replaceState(null,'',location.pathname);setTimeout(()=>document.getElementById('p-logic').scrollIntoView({block:'start'}),50);return}
  const r=document.getElementById(h.slice(1));if(!r)return;
+ if(load){showAll();r.style.outline='3px solid #f0c46a';setTimeout(()=>r.scrollIntoView({block:'center'}),50);return}
  [...tb.rows].forEach(x=>{x.hidden=x!==r;x.style.outline=''});r.style.outline='3px solid #f0c46a';
  bar.innerHTML=`🔎 Showing only step ${r.id.slice(5)}. <a href="#logic" style="padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block;margin-left:8px">📋 Show all 12 steps</a>`;bar.hidden=false;
  setTimeout(()=>document.getElementById('p-logic').scrollIntoView({block:'start'}),50)};
@@ -345,7 +347,9 @@ window.addEventListener('hashchange',go);setTimeout(go,0);
 document.addEventListener('click',e=>{const a=e.target.closest('a.tolog, a[href="#logic"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();go();}});
 /* Grocery-route cards: clicking one opens that step in the 12-step logic below */
 const NM2=[0,1,2,3,4,5,5,7,8,9,10,11,12];
-document.getElementById('ntrack').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const h='#step-'+NM2[+b.dataset.i];if(location.hash===h)go();else location.hash=h;});
+document.getElementById('ntrack').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const h='#step-'+NM2[+b.dataset.i];
+ if(location.hash===h&&!bar.hidden){location.hash='#logic';b.setAttribute('aria-pressed','false');return}
+ if(location.hash===h)go();else location.hash=h;});
 /* Show all again when the 12-step tab is opened by hand */
 document.querySelector('#tabs2 .tab[data-p="logic"]').addEventListener('click',e=>{if(e.isTrusted)showAll()});}
 </script>
