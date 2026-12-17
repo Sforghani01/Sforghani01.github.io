@@ -247,7 +247,7 @@ const st=s=>`<button class="st ${s[3]==='in'?'':s[3]}" data-i="${s[0]}" aria-pre
 const tr=document.getElementById('track');
 tr.innerHTML=S.slice(0,5).map(st).join('')+`<div class="zone">${S.filter(s=>s[3]==='in'||s[3]==='set').map(st).join('')}</div>`+S.slice(11).map(st).join('');
 const card=document.getElementById('card');
-const show=i=>{const s=S[+i];card.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+const show=i=>{const s=S[+i];card.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${s[0]}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${s[0]} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.dataset.i)});
 show(9);
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
@@ -321,7 +321,8 @@ const nst=s=>`<button class="st ${s[3]==='catch'||s[3]==='close'||s[3]==='set'?s
 const nt=document.getElementById('ntrack');
 nt.innerHTML=N.slice(0,4).map(nst).join('')+`<div class="zone box">${N.filter(s=>s[3]==='box'&&+s[0]<6).map(nst).join('')}<div class="zone fruit">${N.filter(s=>s[3]==='fruit'||s[3]==='set').map(nst).join('')}</div>${N.filter(s=>s[3]==='box'&&+s[0]>9).map(nst).join('')}</div>`+N.slice(11).map(nst).join('');
 const nc=document.getElementById('ncard');
-const nshow=i=>{const s=N[+i];nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<5?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+const NMAP=[0,1,2,3,4,5,5,7,8,9,10,11,12];
+const nshow=i=>{const s=N[+i];const ls=NMAP[+s[0]];nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${ls}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${ls} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<5?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 nt.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)nshow(b.dataset.i)});
 nshow(7);
 for(const [id,def] of [['tabs','map'],['tabs2','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
@@ -336,6 +337,7 @@ const go=()=>{const h=location.hash;if(!/^#(step-\d+|logic)$/.test(h))return;con
  const r=h.startsWith('#step-')?document.getElementById(h.slice(1)):document.getElementById('p-logic');if(!r)return;
  tb.querySelectorAll('tr').forEach(x=>x.style.outline='');if(r.tagName==='TR')r.style.outline='3px solid #f0c46a';
  setTimeout(()=>r.scrollIntoView({block:'center'}),50)};
-window.addEventListener('hashchange',go);setTimeout(go,0);}
+window.addEventListener('hashchange',go);setTimeout(go,0);
+document.addEventListener('click',e=>{const a=e.target.closest('a.tolog');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();go();}});}
 </script>
 </body></html>
