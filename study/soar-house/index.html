@@ -83,6 +83,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .tabgrp{width:100%;font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:700}.tabgrp.l2{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.tabgrp span{color:var(--mut);font-weight:400;font-size:18px}
 @media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:18px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+#p-why tbody{counter-reset:q}#p-why tbody tr{counter-increment:q}#p-why tbody td:nth-child(2)::before{content:counter(q) ". ";font-weight:700}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
 <h1>🏠 SOAR House Analogy &amp; Logic</h1>
@@ -148,7 +149,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <button class="tab" role="tab" data-p="logic" aria-selected="false">🧠 12-step logic</button>
 <button class="tab" role="tab" data-p="nest" aria-selected="false">🔁 Nested loops</button>
 <button class="tab" role="tab" data-p="exc" aria-selected="false">⚠️ Exceptions</button>
-<button class="tab" role="tab" data-p="score" aria-selected="false">🧮 Scoring</button>
+<button class="tab" role="tab" data-p="score" aria-selected="false">🧮 Scoring system</button>
 <button class="tab" role="tab" data-p="rules" aria-selected="false">📏 Rules of thumb</button>
 <button class="tab" role="tab" data-p="cust" aria-selected="false">🤝 With a customer</button>
 <button class="tab" role="tab" data-p="why" aria-selected="false">🔀 Design choices</button>
@@ -200,7 +201,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 </div>
 
 <div class="pane" id="p-score" hidden>
-<h2>🧮 Scoring workflows: start the total at 0</h2>
+<h2>🧮 Scoring system for any workflow: start the total at 0</h2>
 <div class="two">
 <div><p style="margin-top:0">A running total is a tally sheet: there has to be a blank sheet with 0 on it before anyone adds a mark, or the first "add 1" fails or gives a wrong answer. Use it whenever a workflow adds things up across steps: a risk score from several sources, a count of bad results, a list of findings.</p>
 <p class="say">"Any time I add things up across steps, I start the total at zero first, the same way you'd put a blank tally sheet down before anyone makes a mark."</p></div>
@@ -370,4 +371,5 @@ for(const id of Object.keys(NM)){const z=document.getElementById(id);if(!z)conti
 }
 </script>
 <script src="../../assets/study-check.js"></script>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

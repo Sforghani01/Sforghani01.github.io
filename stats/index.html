@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>📈 Site stats</title><link rel="icon" href="../favicon.png">
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--line:#26304a;--text:#e6eaf2;--muted:#9aa5bd;--accent:#4f9cff}
+body{margin:0;background:var(--bg);color:var(--text);font:19px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:720px;margin:60px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+a.btn,button{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;font:inherit;text-decoration:none;cursor:pointer;margin:6px 8px 6px 0}
+button.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.muted{color:var(--muted);font-size:.9rem}
+</style></head><body><div class="wrap">
+<div class="card"><h1>📈 Site stats</h1>
+<p>🔐 Your private visitor dashboard. It asks for your GoatCounter login, so nobody else can see the numbers.</p>
+<a class="btn" href="https://sforghani01.goatcounter.com" target="_blank" rel="noopener">📊 Open my dashboard ➡️</a></div>
+<div class="card"><h2>🙈 Don't count my own visits</h2>
+<p>Turn this on once on each browser you use, so your own clicks don't pad the numbers.</p>
+<button id="off">🙈 Stop counting me on this browser</button><button class="ghost" id="on">↩️ Count me again</button>
+<p id="st" class="muted"></p></div>
+<p class="muted">🤫 This page isn't linked anywhere on the site. Bookmark it.</p>
+<p><a href="../" style="color:var(--accent)">⬅️ 🚀 Home</a></p>
+</div>
+<script>
+const st=document.getElementById('st');
+const show=()=>{let v=null;try{v=localStorage.getItem('skipgc')}catch(e){}st.textContent=v==='t'?'✅ Right now: your visits on this browser are NOT counted.':'📈 Right now: your visits on this browser ARE counted.'};
+document.getElementById('off').onclick=()=>{try{localStorage.setItem('skipgc','t')}catch(e){}show()};
+document.getElementById('on').onclick=()=>{try{localStorage.removeItem('skipgc')}catch(e){}show()};
+show();
+</script></body></html>
