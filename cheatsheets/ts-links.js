@@ -47,3 +47,25 @@ document.addEventListener('click',function(e){if(e.target.closest('[role=tab]'))
 var h=decodeURIComponent(location.hash||'');if(h.indexOf('#tab=')===0){var want=h.slice(5);var b=tabs.find(function(x){return name(x)===want});if(b)b.click();}
 setTimeout(draw,0);
 })();
+/* 🛠️ Troubleshooting steps tab: shows the troubleshooting steps of this sheet's topics, from the same data the Playbook uses. */
+(function(){
+var M=window.TOPIC_META,F=window.PLAYBOOK;if(!M||!F)return;
+var me=[].slice.call(document.scripts).find(function(s){return s.src.indexOf('ts-links.js')>=0});
+var sheet=me&&me.dataset.sheet;if(!sheet)return;
+var prefer=(me.dataset.prefer||'').split(',').filter(Boolean);
+var ids=[];M.forEach(function(m,i){if(m&&m.pairs&&(m.pairs.basics||[]).some(function(x){return x.c===sheet}))ids.push(i)});
+if(!ids.length)prefer.forEach(function(s){var i=M.findIndex(function(m){return m&&m.slug===s});if(i>0)ids.push(i)});
+ids=ids.filter(function(i){return F[i].steps&&F[i].steps.length});if(!ids.length)return;
+var tab=document.querySelector('[role=tab]');if(!tab)return;
+var list=tab.parentElement,panes=document.querySelectorAll('.pane');if(!panes.length)return;
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var b=document.createElement('button');b.className=tab.className.replace(/\bactive\b/,'');b.setAttribute('role','tab');b.dataset.p='ts';b.setAttribute('aria-selected','false');b.textContent='🛠️ Troubleshooting steps';list.appendChild(b);
+var pane=document.createElement('div');pane.className='pane';pane.id='p-ts';pane.hidden=true;
+var base='../../study/troubleshooting/topic.html?t=';
+pane.innerHTML='<h2 style="margin-top:0">🛠️ Troubleshooting steps</h2><p class="tsnote">The same steps as the 🛠️ Troubleshooting Playbook (one source, so they always match). '+ids.map(function(i){return '<a href="'+base+M[i].slug+'#steps">↔️ '+esc(F[i].t.replace(/[:(].*$/,'').trim())+' › 🛠️ Troubleshooting steps ➡️</a>'}).join(' · ')+'</p>'+
+ ids.map(function(i,k){var f=F[i];return '<details class="tsd"'+(k?'':' open')+'><summary>'+esc(f.t)+'</summary><div class="tsflow">'+esc(f.flow)+'</div><p class="tssay">💡 Say it: "'+esc(f.say)+'"</p><div class="tsscroll"><table><thead><tr><th>🧭 Stage</th><th>🛠️ What you do</th><th>⌨️ Tool / command</th></tr></thead><tbody>'+f.steps.map(function(r){return r[0]==='§'?'<tr><td colspan="3" class="tssec">'+esc(r[1])+'</td></tr>':'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><code>'+esc(r[2])+'</code></td></tr>'}).join('')+'</tbody></table></div></details>'}).join('');
+panes[panes.length-1].parentElement.insertBefore(pane,panes[panes.length-1].nextSibling);
+var st=document.createElement('style');st.textContent='.tsnote{font-weight:700;font-size:16px}.tsnote a{white-space:nowrap}.tsd{border:1px solid rgba(127,178,229,.35);border-radius:10px;margin:0 0 12px;padding:0 12px 12px}.tsd summary{cursor:pointer;font-weight:800;font-size:19px;padding:12px 0}.tsflow{white-space:pre-line;border:1px solid rgba(127,178,229,.3);border-radius:8px;padding:10px 12px;margin:0 0 10px}.tssay{font-style:italic;border-left:3px solid #f0c46a;padding-left:10px}.tsscroll{overflow-x:auto}.tssec{font-weight:800;font-size:18px;color:#4fc3b5}td code{white-space:pre-wrap}';document.head.appendChild(st);
+b.addEventListener('click',function(){[].slice.call(list.querySelectorAll('[role=tab]')).forEach(function(x){x.setAttribute('aria-selected',x===b)});[].slice.call(document.querySelectorAll('.pane')).forEach(function(p){p.hidden=p!==pane})});
+var h=decodeURIComponent(location.hash||'');if(h==='#tab=🛠️ Troubleshooting steps')b.click();
+})();

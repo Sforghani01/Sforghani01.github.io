@@ -96,6 +96,7 @@ const an=m.analogy.length?m.analogy.map(pill).join(''):'<span class="none">No an
 const SEC={basics:'Basics',steps:'Troubleshooting steps',commands:'Troubleshooting commands'};
 const tabFor=k=>[...document.querySelectorAll('#topic .ttab')].find(b=>b.textContent.includes(SEC[k]));
 const paneFor=b=>document.querySelector(`#topic .tpane[data-g="${b.dataset.g}"][data-i="${b.dataset.i}"]`);
+{const b=tabFor('steps'),seen={},pr=((m.pairs||{}).basics||[]).filter(x=>!seen[x.c]&&(seen[x.c]=1));if(b&&pr.length)paneFor(b).insertAdjacentHTML('afterbegin',`<p class="pair">↔️ Same section in the cheat sheet: ${pr.map(x=>`<a href="../../cheatsheets/${x.c}/#tab=${encodeURIComponent('🛠️ Troubleshooting steps')}">${x.label} › 🛠️ Troubleshooting steps ➡️</a>`).join(' · ')}</p>`);}
 ['basics','commands'].forEach(k=>{const b=tabFor(k),pr=(m.pairs||{})[k]||[];if(!b||!pr.length)return;
  paneFor(b).insertAdjacentHTML('afterbegin',`<p class="pair">↔️ Same section in the cheat sheet: ${pr.map(x=>`<a href="../../cheatsheets/${x.c}/#tab=${encodeURIComponent(x.tab)}">${x.label} › ${x.tab} ➡️</a>`).join(' · ')}</p>`)});
 setTimeout(()=>{const hk=location.hash.slice(1);if(SEC[hk]){const b=tabFor(hk);if(b)b.click();}},0);
