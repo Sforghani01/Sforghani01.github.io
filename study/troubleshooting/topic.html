@@ -56,7 +56,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 .pills .none{color:var(--mut);font-size:15px}
 .pair{margin:0 0 10px;font-weight:700;font-size:16px}.pair a{white-space:nowrap}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 0}
-.pn a{font-weight:700;text-decoration:none}
+.pn a{display:inline-block;font-weight:700;font-size:18px;text-decoration:none;padding:8px 18px;border:2px solid currentColor;border-radius:99px}.pn a:hover{opacity:.8}
 .ttab{font-size:16px}table{font-size:16px}code{font-size:15px}
 </style></head><body><div class="wrap">
 <nav class="crumbs">
@@ -103,8 +103,8 @@ const paneFor=b=>document.querySelector(`#topic .tpane[data-g="${b.dataset.g}"][
  paneFor(b).insertAdjacentHTML('afterbegin',`<p class="pair">↔️ Same section in the cheat sheet: ${pr.map(x=>`<a href="../../cheatsheets/${x.c}/#tab=${encodeURIComponent(x.tab)}">${x.label} › ${x.tab} ➡️</a>`).join(' · ')}</p>`)});
 setTimeout(()=>{const hk=location.hash.slice(1);if(SEC[hk]){const b=tabFor(hk);if(b)b.click();}},0);
 document.getElementById('related').innerHTML=`<h2>🔗 Related</h2><div class="pills">${cs}${an}</div>`;
-const nav=j=>`<a href="?t=${M[j].slug}">${F[j].t}</a>`;
-document.getElementById('pn').innerHTML=`<span>${i>1?'⬅️ '+nav(i-1):''}</span><span>${i<F.length-1?nav(i+1)+' ➡️':''}</span>`;
+const nav=(j,a='',b='')=>`<a href="?t=${M[j].slug}">${a}${F[j].t}${b}</a>`;
+document.getElementById('pn').innerHTML=`<span>${i>1?nav(i-1,'⬅️ Previous: ',''):''}</span><span>${i<F.length-1?nav(i+1,'Next: ',' ➡️'):''}</span>`;
 document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)return;const g=b.dataset.g;
  document.querySelectorAll(`.ttab[data-g="${g}"]`).forEach(x=>x.setAttribute('aria-selected',x===b));
  document.querySelectorAll(`.tpane[data-g="${g}"]`).forEach(x=>x.hidden=x.dataset.i!==b.dataset.i)});
