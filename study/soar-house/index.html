@@ -94,7 +94,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="tabs parts" role="tablist" id="parts">
 <button class="tab" role="tab" data-part="3" aria-selected="true">🧠 Part 1: My Logic</button>
 <button class="tab" role="tab" data-part="1" aria-selected="false">🏠 Part 2: SOAR House Analogy</button>
-<button class="tab" role="tab" data-part="2" aria-selected="false">🏘️ Part 3: SOAR Logic House Analogy</button>
+<button class="tab" role="tab" data-part="2" aria-selected="false">🏘️ Part 3: SOAR Logic House Analogy (Nested Loops)</button>
 </div>
 <div class="partpane" id="part-1" hidden>
 <h2 class="part">🏠 Part 2: SOAR House Analogy <span>(simple, one loop)</span></h2>
@@ -144,16 +144,9 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 </div>
 
 <div class="partpane" id="part-2" hidden>
-<h2 class="part">🏘️ Part 3: SOAR Logic House Analogy <span>(nested loops)</span></h2>
-<p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). Then the 🔁 nested-loop rules below. The 12 steps on their own are in 🧠 Part 1: My Logic.</p>
-<div id="hzslot3"></div><script src="house-pic-nest.js?v=3"></script>
-<section class="route" style="margin:0 0 22px" aria-label="The grocery delivery: a nested loop in the house">
-<p class="hook">🏠 <b>In the house: the grocery delivery.</b> 🚉 The same 0 to 12 steps, with a 📦 box loop holding a 🍎 fruit loop. 👆 Click a step.</p>
-<div class="track" id="ntrack"></div>
-<div class="card" id="ncard"></div>
-</section>
-
-<div class="pane" id="p-nest">
+<h2 class="part">🏘️ Part 3: SOAR Logic House Analogy (Nested Loops)</h2>
+<p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). First what a nested loop is, then the house, then the 📏 nested-loop rules. The 12 steps on their own are in 🧠 Part 1: My Logic.</p>
+<div class="pane" id="p-nest-intro" style="margin:0 0 22px;border-radius:8px">
 <h2>🔁 Nested loops: a loop inside a loop</h2>
 <div class="two">
 <div>
@@ -184,7 +177,16 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <p class="note">☁️ Example: a file-oversharing workflow.</p>
 </div>
 </div>
-<h2 style="margin-top:20px">📏 Nested-loop rules</h2>
+</div>
+<div id="hzslot3"></div><script src="house-pic-nest.js?v=3"></script>
+<section class="route" style="margin:0 0 22px" aria-label="The grocery delivery: a nested loop in the house">
+<p class="hook">🏠 <b>In the house: the grocery delivery.</b> 🚉 The same 0 to 12 steps, with a 📦 box loop holding a 🍎 fruit loop. 👆 Click a step.</p>
+<div class="track" id="ntrack"></div>
+<div class="card" id="ncard"></div>
+</section>
+
+<div class="pane" id="p-nest">
+<h2>📏 Nested-loop rules</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>🧩 Rule</th><th>📖 Plain English</th></tr></thead><tbody id="nestRows"></tbody></table></div>
 </div>
 
