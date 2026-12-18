@@ -84,12 +84,19 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 @media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
 .crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:18px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
 #p-why tbody{counter-reset:q}#p-why tbody tr{counter-increment:q}#p-why tbody td:nth-child(2)::before{content:counter(q) ". ";font-weight:700}
+.tabs.parts{margin:0 0 22px;border-bottom:3px solid var(--line)}.tabs.parts .tab{font-size:19px;font-weight:700}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
 <h1>🏠 SOAR House Analogy &amp; Logic</h1>
 <p class="sub">📹 The detection tools are the cameras and sensors · 🖥️ the SOC (Security Operations Center) is the security room · 🤖 <b>SOAR (Security Orchestration, Automation and Response) is the smart-home brain</b> that checks every alarm the second it rings, locks the doors and calls for help, so the people in the security room only chase real burglars.</p>
 <div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../../study/troubleshooting/topic.html?t=soar" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">⚙️ SOAR ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">📚 Cheat sheet:</span><a href="../../cheatsheets/soar/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">⚙️ SOAR ➡️</a></div>
 
+<div class="tabs parts" role="tablist" id="parts">
+<button class="tab" role="tab" data-part="1" aria-selected="true">🏠 Part 1: SOAR House Analogy</button>
+<button class="tab" role="tab" data-part="2" aria-selected="false">🏘️ Part 2: SOAR Logic House Analogy</button>
+<button class="tab" role="tab" data-part="3" aria-selected="false">🧠 My Logic</button>
+</div>
+<div class="partpane" id="part-1">
 <h2 class="part">🏠 Part 1: SOAR House Analogy <span>(simple, one loop)</span></h2>
 <p style="color:var(--mut);margin:0 0 18px">1️⃣ First <b>the parts</b>: who's in the house (sensors, cameras, the recorder, the SOC, the smart-home hub). 2️⃣ Then <b>the process</b>: what they do when the alarm rings (the 12 steps).</p>
 <div id="hzslot"></div><script src="house-pic.js?v=2"></script>
@@ -134,10 +141,11 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <h2>🎤 Say it</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>❓ If they ask</th><th>💬 What to say</th></tr></thead><tbody id="sayRows"></tbody></table></div>
 </div>
+</div>
 
-
-<h2 class="part p2">🧠 Part 2: SOAR Logic House Analogy <span>(nested loops)</span></h2>
-<p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). Then the tabs show how to build any workflow.</p>
+<div class="partpane" id="part-2" hidden>
+<h2 class="part">🧠 Part 2: SOAR Logic House Analogy <span>(nested loops)</span></h2>
+<p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). Then the 🔁 nested-loop rules below. The 12 steps on their own are in 🧠 My Logic.</p>
 <div id="hzslot3"></div><script src="house-pic-nest.js?v=3"></script>
 <section class="route" style="margin:0 0 22px" aria-label="The grocery delivery: a nested loop in the house">
 <p class="hook">🏠 <b>In the house: the grocery delivery.</b> 🚉 The same 0 to 12 steps, with a 📦 box loop holding a 🍎 fruit loop. 👆 Click a step.</p>
@@ -145,22 +153,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="card" id="ncard"></div>
 </section>
 
-<div class="tabs" role="tablist" id="tabs2">
-<button class="tab" role="tab" data-p="logic" aria-selected="false">🧠 12-step logic</button>
-<button class="tab" role="tab" data-p="nest" aria-selected="false">🔁 Nested loops</button>
-<button class="tab" role="tab" data-p="exc" aria-selected="false">⚠️ Exceptions</button>
-<button class="tab" role="tab" data-p="score" aria-selected="false">🧮 Scoring system</button>
-<button class="tab" role="tab" data-p="rules" aria-selected="false">📏 Rules of thumb</button>
-<button class="tab" role="tab" data-p="cust" aria-selected="false">🤝 With a customer</button>
-<button class="tab" role="tab" data-p="why" aria-selected="false">🔀 Design choices</button>
-</div>
-<div class="pane" id="p-logic" hidden>
-<h2>🧠 The 12-step logic: one question per step</h2>
-<p class="note" style="margin:0 0 12px">🗣️ Tell the story first, then run it through the same 12 questions, in <b>blueprint order</b> (the order you think in). 🧠 Memory hook: <b>Trigger, Check, Group, Loop · Look, Pick, Ask, Settings · Act, Tell, Catch, Close.</b> Loops first ("once per what?"), then get the data, then the yes-or-no questions, then the settings those questions need. 🖼️ On the canvas, settings still sit at the top. A rule of thumb, not a recipe: small workflows skip steps, some repeat or nest. 🧩 Each building block links to the <a href="../troubleshooting/topic.html?t=soar#basics">⚙️ SOAR Basics</a>, which link back here.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>🚉 Step</th><th>❓ Ask yourself</th><th>🔧 Step type</th><th>💡 Examples</th><th>📍 Where it sits</th><th>🔎 Then also ask</th><th>🧩 Building blocks used</th></tr></thead><tbody id="logicRows"></tbody></table></div>
-</div>
-
-<div class="pane" id="p-nest" hidden>
+<div class="pane" id="p-nest">
 <h2>🔁 Nested loops: a loop inside a loop</h2>
 <div class="two">
 <div>
@@ -193,6 +186,25 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 </div>
 <h2 style="margin-top:20px">📏 Nested-loop rules</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>🧩 Rule</th><th>📖 Plain English</th></tr></thead><tbody id="nestRows"></tbody></table></div>
+</div>
+
+</div>
+
+<div class="partpane" id="part-3" hidden>
+<h2 class="part">🧠 My Logic <span>(the 12 steps on their own, no house)</span></h2>
+<p style="color:var(--mut);margin:0 0 18px">🧭 The method I use for any SOAR workflow: one question per step, plus the exceptions, scoring, rules, customer build and design choices.</p>
+<div class="tabs" role="tablist" id="tabs3">
+<button class="tab" role="tab" data-p="logic" aria-selected="false">🧠 12-step logic</button>
+<button class="tab" role="tab" data-p="exc" aria-selected="false">⚠️ Exceptions</button>
+<button class="tab" role="tab" data-p="score" aria-selected="false">🧮 Scoring system</button>
+<button class="tab" role="tab" data-p="rules" aria-selected="false">📏 Rules of thumb</button>
+<button class="tab" role="tab" data-p="cust" aria-selected="false">🤝 With a customer</button>
+<button class="tab" role="tab" data-p="why" aria-selected="false">🔀 Design choices</button>
+</div>
+<div class="pane" id="p-logic" hidden>
+<h2>🧠 The 12-step logic: one question per step</h2>
+<p class="note" style="margin:0 0 12px">🗣️ Tell the story first, then run it through the same 12 questions, in <b>blueprint order</b> (the order you think in). 🧠 Memory hook: <b>Trigger, Check, Group, Loop · Look, Pick, Ask, Settings · Act, Tell, Catch, Close.</b> Loops first ("once per what?"), then get the data, then the yes-or-no questions, then the settings those questions need. 🖼️ On the canvas, settings still sit at the top. A rule of thumb, not a recipe: small workflows skip steps, some repeat or nest. 🧩 Each building block links to the <a href="../troubleshooting/topic.html?t=soar#basics">⚙️ SOAR Basics</a>, which link back here.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🚉 Step</th><th>❓ Ask yourself</th><th>🔧 Step type</th><th>💡 Examples</th><th>📍 Where it sits</th><th>🔎 Then also ask</th><th>🧩 Building blocks used</th></tr></thead><tbody id="logicRows"></tbody></table></div>
 </div>
 
 <div class="pane" id="p-exc" hidden>
@@ -230,6 +242,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <h2>🔀 Design choices: other routes, and why I picked mine</h2>
 <p class="note" style="margin:0 0 12px">🧭 There's more than one way to build any workflow. These are the questions people ask after a walkthrough, the other routes, and how I'd answer. 🗣️ The pattern: <b>"I chose X because of Y; if Z changed, I'd go the other route."</b></p>
 <div class="scroll"><table class="stack"><thead><tr><th>❓ The question</th><th>🔀 Other routes</th><th>🎤 Say it</th></tr></thead><tbody><tr><td>🔄 What would you do differently?</td><td>🛟 More error handling up front: a retry on every outside call, and a clear alert when one still fails. ✋ An approval step before the risky fixes. 🧪 A test run on sample data before going live.</td><td><span class="say" style="display:block">"Version one proves the logic. Version two adds retries, an approval step and better alerts, because that's what keeps it running at 3 AM."</span></td></tr><tr><td>⚡ How else could it start?</td><td>🔔 <b>Webhook</b> (the alert pushes in, right away) vs ⏰ <b>schedule / polling</b> (the workflow checks every few minutes) vs 🖱️ <b>on demand</b> (an analyst clicks run).</td><td><span class="say" style="display:block">"I picked a webhook because speed matters for a live alert. If the tool couldn't send webhooks, I'd poll on a schedule and accept a few minutes' delay."</span></td></tr><tr><td>🧱 One workflow or several?</td><td>📄 <b>One workflow</b>: easy to read end to end. 🧩 <b>Sub-workflows</b>: reusable pieces (e.g. one 'look up an IP' block that many workflows call).</td><td><span class="say" style="display:block">"I kept it in one workflow so it's easy to follow. If a second workflow needed the same lookup, I'd pull it out into a sub-workflow so it's fixed in one place."</span></td></tr><tr><td>🔌 Built-in step or raw API call?</td><td>🧰 <b>Built-in integration step</b>: faster to build, handles login for you. 🌐 <b>Raw HTTP / API call</b>: works with anything, but you own the auth and parsing.</td><td><span class="say" style="display:block">"I use the built-in step when it does what I need, so there's less to break. I drop to a raw API call only when it's missing a field or an endpoint."</span></td></tr><tr><td>📈 How would it scale?</td><td>🔁 Loops over hundreds of items: batch them, watch API rate limits, and group first so you loop over users, not every single event.</td><td><span class="say" style="display:block">"Grouping first is the big one: 500 events from 3 users becomes 3 passes, not 500. Then I watch the rate limits on the outside calls."</span></td></tr><tr><td>💥 What if a step fails?</td><td>🚫 Never treat a failed lookup as 'safe'. ✅ Check the answer actually arrived, ⚠️ route failures to a human, 📜 read the run log to see exactly which step broke.</td><td><span class="say" style="display:block">"A failed lookup isn't a clean result, it's an unknown. So it goes to a person instead of being marked safe."</span></td></tr><tr><td>🤖 Act on its own or ask first?</td><td>🟢 Low-risk, easy to undo (remove a public link): act. 🔴 High-impact (disable a user, block an IP for everyone): ask a human first.</td><td><span class="say" style="display:block">"If it's easy to undo, the workflow acts and offers a one-click undo. If it could hurt the business, it asks first."</span></td></tr><tr><td>🎛️ What would a customer change?</td><td>🔢 Thresholds, 📋 allow-lists, 📣 who gets told and where. Those live in variables at the top, so nobody edits the logic.</td><td><span class="say" style="display:block">"Anything a customer would tune is a variable at the top, so they change a number, not the workflow."</span></td></tr></tbody></table></div>
+</div>
 </div>
 </div>
 
@@ -333,18 +346,30 @@ const NMAP=[0,1,2,3,4,5,5,7,8,9,10,11,12];
 const nshow=i=>{const s=N[+i];const ls=NMAP[+s[0]];nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${ls}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${ls} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<5?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 nt.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)nshow(b.dataset.i)});
 nshow(7);
-for(const [id,def] of [['tabs','map'],['tabs2','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
+for(const [id,def] of [['tabs','map'],['tabs3','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
 const open=p=>{tl.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));ps.forEach(x=>{const el=document.getElementById('p-'+x);if(el)el.hidden=x!==p})};
 tl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)open(t.dataset.p)});open(def)}
 }
 </script>
 </div>
 <script>
+{/* 🗂️ Part tabs: Part 1 · Part 2 · My Logic */
+const bar=document.getElementById('parts');
+const show=(n,scroll)=>{bar.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.part===String(n)));
+ document.querySelectorAll('.partpane').forEach(p=>p.hidden=p.id!=='part-'+n);
+ if(scroll)bar.scrollIntoView({block:'start'})};
+window.showPart=show;
+bar.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;show(t.dataset.part,false);
+ history.replaceState(null,'',location.pathname+({'1':'','2':'#part-2','3':'#my-logic'})[t.dataset.part])});
+const fromHash=()=>{const h=location.hash;if(h==='#part-2')show(2,true);else if(h==='#my-logic'||/^#(step-\d+|logic)$/.test(h))show(3,false);else if(h==='#part-1')show(1,true)};
+window.addEventListener('hashchange',fromHash);fromHash();}
+</script>
+<script>
 {const tb=document.getElementById('logicRows');[...tb.rows].forEach((r,i)=>r.id='step-'+i);
 const tbl=tb.closest('table');const bar=document.createElement('p');bar.style.cssText='margin:0 0 10px;font-weight:700;font-size:17px';bar.hidden=true;tbl.parentElement.parentElement.insertBefore(bar,tbl.parentElement);
 const showAll=()=>{[...tb.rows].forEach(x=>{x.hidden=false;x.style.outline=''});bar.hidden=true};
 let first=true;
-const go=()=>{const h=location.hash;const load=first;first=false;if(!/^#(step-\d+|logic)$/.test(h))return;const t=document.querySelector('#tabs2 .tab[data-p="logic"]');if(t)t.click();
+const go=()=>{const h=location.hash;const load=first;first=false;if(!/^#(step-\d+|logic)$/.test(h))return;const t=document.querySelector('#tabs3 .tab[data-p="logic"]');if(t)t.click();
  if(h==='#logic'){showAll();history.replaceState(null,'',location.pathname);setTimeout(()=>document.getElementById('p-logic').scrollIntoView({block:'start'}),50);return}
  const r=document.getElementById(h.slice(1));if(!r)return;
  if(load){showAll();r.style.outline='3px solid #f0c46a';setTimeout(()=>r.scrollIntoView({block:'center'}),50);return}
@@ -359,7 +384,7 @@ document.getElementById('ntrack').addEventListener('click',e=>{const b=e.target.
  if(location.hash===h&&!bar.hidden){location.hash='#logic';b.setAttribute('aria-pressed','false');return}
  if(location.hash===h)go();else location.hash=h;});
 /* Show all again when the 12-step tab is opened by hand */
-document.querySelector('#tabs2 .tab[data-p="logic"]').addEventListener('click',e=>{if(e.isTrusted)showAll()});}
+document.querySelector('#tabs3 .tab[data-p="logic"]').addEventListener('click',e=>{if(e.isTrusted)showAll()});}
 </script>
 <script>
 {/* Picture pins and list → open that step in the 12-step logic */
