@@ -38,7 +38,7 @@ var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));if(!tabs.length)
 var name=function(b){return b.textContent.trim()};
 var pairsFor=function(tab){var out=[];M.forEach(function(m,i){if(!m||!m.pairs)return;['basics','commands'].forEach(function(k){(m.pairs[k]||[]).forEach(function(x){if(x.c===sheet&&x.tab===tab)out.push([i,k])})})});return out};
 var bar=document.createElement('p');bar.className='pairbar';
-var st=document.createElement('style');st.textContent='.pairbar{margin:8px 0;font-weight:700;font-size:16px}.pairbar a{white-space:nowrap}.pairbar:empty{display:none}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='.pairbar{margin:8px 0;font-weight:700;font-size:16px}.pairbar a{white-space:nowrap;display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0}.pairbar:empty{display:none}';document.head.appendChild(st);
 var list=tabs[0].parentElement;list.parentElement.insertBefore(bar,list.nextSibling);
 var lbl={basics:'🧩 Basics',commands:'⌨️ Troubleshooting commands'};
 var draw=function(){var sel=tabs.find(function(b){return b.getAttribute('aria-selected')==='true'});var ps=sel?pairsFor(name(sel)):[];
