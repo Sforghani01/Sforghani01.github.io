@@ -378,11 +378,9 @@ const go=()=>{const h=location.hash;const load=first;first=false;if(!/^#(step-\d
  setTimeout(()=>document.getElementById('p-logic').scrollIntoView({block:'start'}),50)};
 window.addEventListener('hashchange',go);setTimeout(go,0);
 document.addEventListener('click',e=>{const a=e.target.closest('a.tolog, a[href="#logic"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();go();}});
-/* Grocery-route cards: clicking one opens that step in the 12-step logic below */
-const NM2=[0,1,2,3,4,5,5,7,8,9,10,11,12];
-document.getElementById('ntrack').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const h='#step-'+NM2[+b.dataset.i];
- if(location.hash===h&&!bar.hidden){location.hash='#logic';b.setAttribute('aria-pressed','false');return}
- if(location.hash===h)go();else location.hash=h;});
+/* Step cards (Part 2 + Part 3): stay on this tab, light the step's number on the house picture above; the description shows in the card below. "Open step N" in the card is the manual jump. */
+for(const [tid,pid] of [['track','hz-wf'],['ntrack','hz-nest']]){const t=document.getElementById(tid),z=document.getElementById(pid);if(!t||!z)continue;
+ t.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;z.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x.dataset.n===b.dataset.i));});}
 /* Show all again when the 12-step tab is opened by hand */
 document.querySelector('#tabs3 .tab[data-p="logic"]').addEventListener('click',e=>{if(e.isTrusted)showAll()});}
 </script>
