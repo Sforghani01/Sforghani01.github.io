@@ -380,9 +380,13 @@ const go=()=>{const h=location.hash;const load=first;first=false;if(!/^#(step-\d
  setTimeout(()=>document.getElementById('p-logic').scrollIntoView({block:'start'}),50)};
 window.addEventListener('hashchange',go);setTimeout(go,0);
 document.addEventListener('click',e=>{const a=e.target.closest('a.tolog, a[href="#logic"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();go();}});
-/* Step cards (Part 2 + Part 3): stay on this tab, light the step's number on the house picture above; the description shows in the card below. "Open step N" in the card is the manual jump. */
+/* Step cards (Part 2 + Part 3), both ways: a card lights its number on the picture, a number on the picture opens its card. Stay on this tab, light the step's number on the house picture above; the description shows in the card below. "Open step N" in the card is the manual jump. */
 for(const [tid,pid] of [['track','hz-wf'],['ntrack','hz-nest']]){const t=document.getElementById(tid),z=document.getElementById(pid);if(!t||!z)continue;
- t.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;z.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x.dataset.n===b.dataset.i));});}
+ t.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;z.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x.dataset.n===b.dataset.i));});
+ /* and the other way: a number on the picture opens that step's card below */
+ const pick=n=>{const b=t.querySelector('.st[data-i="'+n+'"]');if(b)b.click()};
+ z.addEventListener('click',e=>{const p=e.target.closest('[data-n]');if(p)pick(p.dataset.n)});
+ z.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' '))pick(p.dataset.n)});}
 /* Show all again when the 12-step tab is opened by hand */
 document.querySelector('#tabs3 .tab[data-p="logic"]').addEventListener('click',e=>{if(e.isTrusted)showAll()});}
 </script>
