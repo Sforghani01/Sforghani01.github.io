@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🗺️ Diagram topic | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="One Security Diagrams topic: redrawn diagrams with emoji step-by-step explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:24px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:85ch}
+a{color:var(--blue2)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a,.pill{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover,.pill:hover{opacity:.8}
+.pill{font-size:16px;padding:4px 12px;margin:3px 0}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 14px;font-weight:600}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:12px 0 0;font-style:italic}
+.hook{display:inline-block;background:#2a2414;border:1px solid #5a4a22;color:var(--amb);border-radius:99px;padding:4px 14px;font-weight:700;margin:6px 0 10px}
+.rel{margin:0 0 12px;font-weight:700}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+summary{cursor:pointer;padding:14px 16px;font-size:21px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"▶ ";color:var(--amb)}details[open] summary::before{content:"▼ "}
+summary .n{display:inline-block;min-width:32px;color:var(--amb)}summary .cnt{float:right;color:var(--mut);font-weight:400;font-size:17px}
+.body{padding:0 16px 16px}
+.q{columns:2 320px;gap:24px;margin:6px 0 0;padding-left:20px;color:var(--mut);font-size:17px}.q li{margin:3px 0;break-inside:avoid}
+.done{color:var(--ink)}
+.dg{background:#11161f;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 26px}
+.dg h2{font-size:clamp(24px,3vw,32px)}
+.src{color:var(--mut);font-size:15px;margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.col{border-top:6px solid var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);border-radius:10px;padding:12px}
+.col h3{margin:0 0 8px;color:var(--c);font-size:21px}
+.term{background:var(--pan2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 10px;margin:0 0 8px}.term b{display:block;font-size:18px}.term span{color:var(--mut);font-size:16px}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:r}
+.rt{position:relative;background:var(--pan2);border:1px solid var(--line);border-left:5px solid #f08a7a;border-radius:10px;padding:12px 12px 12px 54px;counter-increment:r}.rt::before{content:counter(r);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#f08a7a;color:#10151c;font-weight:700;display:grid;place-items:center}
+.rt b{font-size:19px}.rt p{margin:4px 0 0}.rt small{display:block;color:var(--mut);font-size:16px;margin-top:4px}
+.chain{display:grid;gap:8px;max-width:980px}
+.ch{display:grid;grid-template-columns:56px minmax(170px,280px) minmax(0,1fr);gap:12px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;border-left:6px solid hsl(calc(205 - var(--i) * 26) 60% 55%)}
+.ch .ic{font-size:26px;text-align:center}.ch b{font-size:20px}.ch b i{font-style:normal;color:var(--amb);margin-right:8px}
+.ch+.ch{position:relative}.ch+.ch::before{content:"⬇️";position:absolute;left:18px;top:-19px;font-size:15px}
+.tips{background:#13202a;border:1px solid var(--teal);border-radius:10px;padding:12px 16px;margin-top:14px;max-width:980px}
+.stack{display:grid;gap:8px;max-width:1100px}
+.ly{display:grid;grid-template-columns:44px 52px minmax(180px,300px) minmax(0,1fr);gap:10px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ly .no{width:36px;height:36px;border-radius:50%;background:var(--amb);color:#10151c;font-weight:700;display:grid;place-items:center}.ly .ic{font-size:26px}.ly b{font-size:19px}.ly span{color:var(--mut)}
+.tw{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px}
+table{border-collapse:collapse;width:100%;font-size:18px}th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px}td{padding:8px 10px;border-bottom:1px solid var(--line);background:#1f2a38}tr:nth-child(even) td{background:#223040}td:nth-child(2){color:#9ff0e2;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+.box{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}.box b{display:block;margin-bottom:4px}
+.steps{margin:14px 0 0;padding-left:26px}.steps li{margin:5px 0}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 0}.pn a{display:inline-block;font-weight:700;font-size:18px;text-decoration:none;padding:8px 18px;border:2px solid currentColor;border-radius:99px}
+.scroll{overflow-x:auto}.queue{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:16px}
+@media(max-width:700px){.tw{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:40px minmax(0,1fr)}.ch span{grid-column:2}.ly{grid-template-columns:40px minmax(0,1fr)}.ly .ic{display:none}.ly span{grid-column:2}}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="./">⬅️ 👑 All diagram topics</a><a href="../../#diagrams">🗺️ Diagrams section</a><a href="../../">🚀 Home</a></nav>
+<h1 id="h"></h1>
+<p class="sub" id="d"></p>
+<p class="rel" id="rel"></p>
+<span class="hook" id="hook"></span>
+<div id="out" style="margin-top:12px"></div>
+<div class="pn" id="pn"></div>
+<script src="diagrams-data.js?v=1"></script>
+<script>{
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const draw=d=>{let b='';
+ if(d.kind==='cols')b=`<div class="cols">${d.data.map(([h,c,it])=>`<div class="col" style="--c:${c}"><h3>${esc(h)}</h3>${it.map(([a,x])=>`<div class="term" style="--c:${c}"><b>${esc(a)}</b><span>${esc(x)}</span></div>`).join('')}</div>`).join('')}</div>`;
+ if(d.kind==='route')b=`<div class="route">${d.data.map(([a,x,s])=>`<div class="rt"><b>${esc(a)}</b><p>${esc(x)}</p><small>${esc(s)}</small></div>`).join('')}</div>`;
+ if(d.kind==='chain')b=`<div class="chain">${d.data.map(([ic,a,q],i)=>`<div class="ch" style="--i:${i}"><div class="ic">${esc(ic)}</div><b><i>${i+1}</i>${esc(a)}</b><span>${esc(q)}</span></div>`).join('')}</div>${d.tips?`<div class="tips"><b>💡 Best practices</b><ul class="steps">${d.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}`;
+ if(d.kind==='stack')b=`<div class="stack">${d.data.map(([ic,a,x],i)=>`<div class="ly"><div class="no">${i+1}</div><div class="ic">${esc(ic)}</div><b>${esc(a)}</b><span>${esc(x)}</span></div>`).join('')}</div>`;
+ if(d.kind==='table')b=`<div class="tw"><div class="scroll"><table><thead><tr>${d.data.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${d.data.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div>${d.data.side.map(([a,x])=>`<div class="box"><b>${esc(a)}</b>${esc(x)}</div>`).join('')}</div></div>`;
+ return b};
+const stepsOf=d=>`<p style="margin:16px 0 4px;font-weight:700">🗺️ Step by step</p><ol class="steps">${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="say">💬 Say it: "${esc(d.say)}"</p><p class="src">✏️ Redrawn in my own words. 💡 ${esc(d.src)}.</p>`;
+const relRow=t=>t.related.length?`🔗 Related: ${t.related.map(([h,x])=>`<a class="pill" href="${h}">${esc(x)} ➡️</a>`).join(' · ')}`:'';
+
+const T=window.DIAGRAMS,slug=new URLSearchParams(location.search).get('t');let i=T.findIndex(t=>t.slug===slug);if(i<0)i=0;const t=T[i];
+document.title=t.t+' | Sol Forghani';
+document.getElementById('h').textContent=t.t;
+document.getElementById('d').textContent='📖 '+t.desc+` · ✅ ${t.diagrams.length} of ${t.total} redrawn`;
+document.getElementById('rel').innerHTML=relRow(t);
+document.getElementById('hook').textContent='🧠 '+t.hook;
+document.getElementById('out').innerHTML=t.diagrams.map(d=>`<div class="dg"><h2>${esc(d.t)}</h2>${draw(d)}${stepsOf(d)}</div>`).join('')+(t.queue.length?`<div class="queue"><b>🚧 Still to redraw (${t.queue.length})</b><ul class="q">${t.queue.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');
+const nav=(j,a,b)=>`<a href="?t=${T[j].slug}">${a}${esc(T[j].t)}${b}</a>`;
+document.getElementById('pn').innerHTML=`<span>${i>0?nav(i-1,'⬅️ Previous: ',''):''}</span><span>${i<T.length-1?nav(i+1,'Next: ',' ➡️'):''}</span>`;
+}</script>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+</div>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+</body></html>

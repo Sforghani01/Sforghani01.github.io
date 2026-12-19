@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🚗 MITRE ATT&amp;CK Car Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="The 15 MITRE ATT&amp;CK tactics as a thief stealing a car: what the thief does, what it means in security, what spots it, plus a car-theft story and how it maps to the house version.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<meta name="claude:search" content="An interview study page that explains the MITRE ATT&CK Enterprise tactics with a car and thief analogy: the company is the car, the attacker is a car thief and the sensitive data is the laptop bag in the trunk. A labeled side-view picture of the car points out the key fob, door lock, diagnostic port, GPS tracker, glovebox, garage opener and trunk. A clickable path of 15 stops goes from scouting the car to stripping it for parts.">
+<style>
+/* VOICE calm study tool, everyday register · IDEA a burglar's route through a house, room by room, like a floor-plan legend · PICTURE the clickable 15-stop route grouped by where the thief is (outside → door → settling in → room to room → the safe → damage), card under it · COLOUR deep navy night ground, warm window-light amber for the house, red for damage · TYPE Calibri,Carlito, four sizes · LAYOUT title, route full width, card, tabs; zones stack on phones */
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:78ch}
+a{color:var(--blue2)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../mitre-house/">🏠 House version</a><a href="../../">🚀 Home</a></nav>
+<h1>🚗 MITRE ATT&amp;CK Car Analogy</h1>
+<p class="sub">🚗 The company is the car · 🥷 the attacker is a car thief · 💼 the sensitive data is the laptop bag in the trunk. Same 15 MITRE ATT&amp;CK tactics as the 🏠 <a href="../mitre-house/">House version</a>, told as a car theft. Then open the real thing: 🔗 <a href="https://attack.mitre.org/matrices/enterprise/">MITRE ATT&amp;CK Enterprise Matrix</a> · 🛡️ <a href="../../cheatsheets/mitre/">MITRE ATT&amp;CK Cheat Sheet</a>.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">📚 Cheat sheet:</span><a href="../../cheatsheets/mitre/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🛡️ MITRE ATT&amp;CK ➡️</a><span style="font-weight:700">🏠 Analogy:</span><a href="../mitre-house/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏠 MITRE House ➡️</a></div>
+
+<style>
+.route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.anchor{font-size:17px;font-weight:600;margin:0 0 12px}
+.zones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.zone{border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--c) 9%,transparent);border-top:5px solid var(--c)}
+.zone h3{margin:0 0 2px;font-size:16px;color:var(--c)}
+.s{background:var(--pan2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;color:var(--ink);font:inherit;font-size:16px;padding:7px 8px;text-align:left;cursor:pointer;min-height:44px;line-height:1.25}
+.s .th{display:block;font-size:16px;color:var(--mut)}
+.s:hover{background:#28344a}
+.s:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.s[aria-pressed=true]{background:var(--c);color:#10151c;border-color:var(--c)}
+.s[aria-pressed=true] .th{color:#10151c}
+.s.hl{outline:3px solid var(--c);outline-offset:2px;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent)}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#11161f;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card .thief{font-size:18px;color:var(--amb);margin:0 0 10px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.note{color:var(--mut);font-size:17px;margin:12px 0 0}
+@media(max-width:900px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.zones{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>.carpic{background:#0f141c;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px}.carpic svg{width:100%;height:auto;display:block}.pin{cursor:pointer}.pin circle{fill:#f0c46a;stroke:#10151c;stroke-width:3}.pin text{font:700 17px Calibri,Carlito,sans-serif;fill:#10151c;pointer-events:none}.pin:hover circle,.pin.on circle{fill:#f08a7a}.pin:focus-visible circle{stroke:#7fb2e5}.lgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lg{background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:99px;font:inherit;font-size:15px;padding:5px 12px;cursor:pointer}.lg.on{background:#f0c46a;color:#10151c}</style>
+<figure class="carpic" id="hz-car" aria-label="A labeled car: the places the thief goes for">
+<svg viewBox="0 0 900 330" role="img" aria-label="Side view of a car with numbered pins">
+<rect x="0" y="282" width="900" height="48" fill="#1b2230"/><line x1="0" y1="306" x2="900" y2="306" stroke="#f0c46a" stroke-width="4" stroke-dasharray="34 22"/>
+<path d="M60 250 L60 200 Q62 176 100 170 L215 160 L300 96 Q318 84 345 84 L560 84 Q590 84 612 100 L690 160 L790 172 Q830 178 838 205 L840 250 Z" fill="#2a5f8f" stroke="#7fb2e5" stroke-width="4"/>
+<path d="M240 162 L310 104 Q320 98 335 98 L440 98 L440 162 Z" fill="#9fd3ff" opacity=".35"/><path d="M455 98 L555 98 Q578 98 596 112 L660 162 L455 162 Z" fill="#9fd3ff" opacity=".35"/>
+<line x1="447" y1="98" x2="447" y2="250" stroke="#7fb2e5" stroke-width="3"/><line x1="300" y1="190" x2="330" y2="190" stroke="#e8edf4" stroke-width="5" stroke-linecap="round"/>
+<rect x="640" y="130" width="40" height="6" rx="3" fill="#f08a7a"/><circle cx="805" cy="206" r="9" fill="#f0c46a"/><rect x="66" y="204" width="20" height="10" rx="3" fill="#f08a7a"/>
+<circle cx="205" cy="255" r="40" fill="#11161f" stroke="#9fb0c4" stroke-width="6"/><circle cx="205" cy="255" r="14" fill="#9fb0c4"/><circle cx="690" cy="255" r="40" fill="#11161f" stroke="#9fb0c4" stroke-width="6"/><circle cx="690" cy="255" r="14" fill="#9fb0c4"/>
+<text x="140" y="40" fill="#9fb0c4" font-size="18" font-family="Calibri,Carlito,sans-serif">🥷 The thief's targets, numbered in the order they come up</text>
+<g class="pin" data-n="0" tabindex="0" role="button" aria-label="🔑 Key fob signal"><circle cx="170" cy="178" r="17"/><text x="170" y="184" text-anchor="middle">1</text></g><g class="pin" data-n="1" tabindex="0" role="button" aria-label="🚪 Door lock"><circle cx="330" cy="150" r="17"/><text x="330" y="156" text-anchor="middle">2</text></g><g class="pin" data-n="2" tabindex="0" role="button" aria-label="🔌 Diagnostic (OBD) port"><circle cx="300" cy="232" r="17"/><text x="300" y="238" text-anchor="middle">3</text></g><g class="pin" data-n="3" tabindex="0" role="button" aria-label="📍 GPS tracker"><circle cx="612" cy="236" r="17"/><text x="612" y="242" text-anchor="middle">4</text></g><g class="pin" data-n="4" tabindex="0" role="button" aria-label="🚨 Alarm"><circle cx="560" cy="150" r="17"/><text x="560" y="156" text-anchor="middle">5</text></g><g class="pin" data-n="5" tabindex="0" role="button" aria-label="🧤 Glovebox"><circle cx="400" cy="214" r="17"/><text x="400" y="220" text-anchor="middle">6</text></g><g class="pin" data-n="6" tabindex="0" role="button" aria-label="📡 Garage opener"><circle cx="370" cy="108" r="17"/><text x="370" y="114" text-anchor="middle">7</text></g><g class="pin" data-n="7" tabindex="0" role="button" aria-label="💼 Trunk"><circle cx="690" cy="168" r="17"/><text x="690" y="174" text-anchor="middle">8</text></g><g class="pin" data-n="8" tabindex="0" role="button" aria-label="📱 Thief's phone"><circle cx="95" cy="80" r="17"/><text x="95" y="86" text-anchor="middle">9</text></g><g class="pin" data-n="9" tabindex="0" role="button" aria-label="🛣️ Getaway road"><circle cx="820" cy="300" r="17"/><text x="820" y="306" text-anchor="middle">10</text></g>
+</svg>
+<div class="lgs" id="lgs"><button class="lg" data-n="0">1 🔑 Key fob signal</button><button class="lg" data-n="1">2 🚪 Door lock</button><button class="lg" data-n="2">3 🔌 Diagnostic (OBD) port</button><button class="lg" data-n="3">4 📍 GPS tracker</button><button class="lg" data-n="4">5 🚨 Alarm</button><button class="lg" data-n="5">6 🧤 Glovebox</button><button class="lg" data-n="6">7 📡 Garage opener</button><button class="lg" data-n="7">8 💼 Trunk</button><button class="lg" data-n="8">9 📱 Thief's phone</button><button class="lg" data-n="9">10 🛣️ Getaway road</button></div>
+</figure>
+<p class="anchor" style="margin:4px 0 10px">👆 Click a number on the car, or 👇 a stop on the thief's route below. Both open the same card.</p>
+<section class="route" aria-label="The thief's route">
+<p class="anchor">💬 Scout it → Get in → Make it yours → Beyond the car → Grab the goods → Strip it <span style="color:var(--amb);font-weight:600">🔄 roughly in this order</span></p>
+<style>.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}.loop div{background:#2a2414;border:1px solid #5a4a22;border-radius:8px;padding:8px 10px;font-size:17px}.loop b{color:var(--amb)}@media(max-width:800px){.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.loop{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="loop" aria-label="A real thief doesn't follow a straight line">
+<div><b>⏭️ Skip</b><br>A thief with a cloned key fob walks up, unlocks it and drives off.</div>
+<div><b>🔁 Repeat</b><br>Every new compartment: open it, look for keys and codes, move on.</div>
+<div><b>🌫️ Always on</b><br>Dodging cameras and staying on the phone with the buyer never stop.</div>
+<div><b>↩️ Go back</b><br>Car recovered? The spare fob they programmed gets them back in.</div>
+</div>
+<div class="zones" id="zones"></div>
+<div class="card" id="card"></div>
+<p class="note">🚨 You're at risk the moment the thief is in the driver's seat, not only when the car is gone. The earlier on this route you see them, the less they take.</p>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:12px 0 0;font-style:italic}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.flow{font-size:17px;font-weight:600;margin:8px 0}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="tactics" aria-selected="false">🛡️ All 15 tactics</button>
+<button class="tab" role="tab" data-p="map" aria-selected="true">🧠 Executive map</button>
+<button class="tab" role="tab" data-p="risk" aria-selected="false">🚨 Business risk</button>
+<button class="tab" role="tab" data-p="story" aria-selected="false">🎬 Car-theft story</button>
+<button class="tab" role="tab" data-p="vs" aria-selected="false">🏠 vs 🚗 House vs car</button>
+<button class="tab" role="tab" data-p="apt" aria-selected="false">🕵️ APT</button>
+<button class="tab" role="tab" data-p="soc" aria-selected="false">🖥️ SOC</button>
+</div>
+
+<div class="pane" id="p-how" hidden>
+<h2>📖 How to Use</h2>
+<ul class="plain">
+<li>🚉 <b>Click a number on the car or a stop</b> to see what the thief does, what it means in security, what spots it, and a link to that tactic on the official MITRE matrix.</li>
+<li>💬 Practice the anchor out loud: <b>Scout it → Get in → Make it yours → Beyond the car → Grab the goods → Strip it</b>, and add "🔄 roughly in this order": a real thief skips, repeats and comes back (the amber boxes).</li>
+<li>👔 Use this with non-technical executives. For the technical version, see the <a href="../../cheatsheets/mitre/">🛡️ MITRE ATT&amp;CK Cheat Sheet</a> and the 🔗 Enterprise Matrix.</li>
+<li>🆕 Uses the current 15 tactics: Defense Evasion is now split into 🥷 Stealth and 🛑 Defense Impairment.</li>
+</ul>
+</div>
+
+<div class="pane" id="p-tactics" hidden>
+<h2>🛡️ All 15 MITRE ATT&amp;CK tactics</h2>
+<p style="margin-top:0">🔢 In order, from the thief scouting the car to stripping it. Click a tactic ID to open it on the official MITRE site.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>🛡️ Tactic</th><th>🆔 ID</th><th>🥷 In the car theft</th><th>💻 In security</th><th>👀 What spots it</th></tr></thead><tbody id="tacRows"></tbody></table></div>
+<p class="say">"MITRE ATT&amp;CK is the attacker's playbook: 15 tactics are the WHY (the goal at each stage), and the techniques under them are the HOW."</p>
+</div>
+
+<div class="pane" id="p-map">
+<h2>🧠 Executive-level map</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🚗 In the car</th><th>💻 In the company</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+<p class="say">"Think of your company as a car. The doors and the key fob signal are your attack surface, the keys are credentials, the alarm and GPS tracker are your security controls, and the bag in the trunk is your most sensitive data."</p>
+</div>
+
+<div class="pane" id="p-risk" hidden>
+<h2>🚨 Where the business risk comes in</h2>
+<p style="margin-top:0">❌ The biggest mistake is thinking "as long as the car is still in the driveway, we're okay." 🚨 You're already at risk the moment someone unauthorized is in the driver's seat.</p>
+<p class="flow">👀 See the thief → 🚨 spot abnormal behavior → 🛑 stop their movement → 🔒 protect the valuables</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Approach</th><th>❓ The question it answers</th></tr></thead><tbody>
+<tr><td>📁 Data security</td><td>"How do we protect the trunk and what's in it?" 🔒💼</td></tr>
+<tr><td>🧠 Threat detection</td><td>"Is somebody in my car who shouldn't be, and what are they doing?" 🥷🚗</td></tr>
+</tbody></table></div>
+<p class="say">"Locking the trunk matters, but the real question is whether you'd notice a stranger sitting in your driver's seat. That's the difference between data protection and threat detection."</p>
+</div>
+
+<div class="pane" id="p-story" hidden>
+<h2>🎬 The car theft, step by step</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🎬 Step</th><th>🥷 In the car theft</th><th>💻 What really happened</th><th>⛓️ Kill Chain step</th></tr></thead><tbody id="storyRows"></tbody></table></div>
+<p class="say">"🔓 Exploitation is getting in the car, ⬆️ privilege escalation is going from the valet key to the master fob, ➡️ lateral movement is using the garage opener to get into the house, and 🎯 actions on objectives is driving off with it."</p>
+</div>
+
+<div class="pane" id="p-apt" hidden>
+<h2>🕵️ APT (Advanced Persistent Threat)</h2>
+<p style="margin-top:0">An APT isn't a kid who tries a car door handle and runs. It's a professional crew that clones your fob quietly, learns your routine, plants a spare key and waits days or weeks for the right moment.</p>
+<ul class="plain"><li>🎓 <b>Advanced</b> = skilled attacker and tools</li><li>⏳ <b>Persistent</b> = stays in the environment a long time</li><li>🥷 <b>Threat</b> = a malicious person or group</li></ul>
+<p class="say">"An APT is like a professional car-theft crew: they get a copy of your key quietly, study your routine and wait, so when they finally take the car the alarm never goes off."</p>
+</div>
+
+<div class="pane" id="p-soc" hidden>
+<h2>🖥️ SOC (Security Operations Center)</h2>
+<p style="margin-top:0">🚗 The SOC is the team watching the parking-garage cameras, the car alarm and the GPS tracker, to see if a thief is trying to take a car.</p>
+<ul class="plain"><li>🚨 Monitoring security alerts</li><li>🔍 Investigating suspicious behavior</li><li>🛡️ Responding to incidents</li><li>🧪 Analyzing malware and phishing</li><li>📊 Using SIEM, XDR and EDR tools (and SOAR to automate the response)</li><li>📞 Escalating serious threats</li></ul>
+<p class="say">"The SOC is the security control room. SOAR (Security Orchestration, Automation and Response) is the extra pair of hands that checks every alarm the second it goes off, so the people in the room only chase real thieves."</p>
+</div>
+
+<div class="pane" id="p-vs" hidden>
+<h2>🏠 vs 🚗 Same tactic, two stories</h2>
+<p style="margin-top:0">🧠 Pick whichever story your listener gets faster. The tactic underneath is the same.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🛡️ Tactic</th><th>🏠 House</th><th>🚗 Car</th></tr></thead><tbody id="vsRows"></tbody></table></div>
+<p class="say">"Whether it's a house or a car, the thief always does the same things: scout it, get in, make it theirs, grab the goods and get away. MITRE just gives each of those a name."</p>
+</div>
+
+<script>
+{
+const Z=[
+["🔭 Scout it","#7fb2e5",[
+["🔎 Reconnaissance","TA0043","Watches where the car is parked, when the owner leaves and which alarm brand it has","Researches the company, employees, systems and weaknesses","Attack surface monitoring, threat intel, OSINT monitoring"],
+["🛠️ Resource Development","TA0042","Buys a key-fob relay kit, fake plates and lines up a tow truck","Prepares malware, domains, accounts and infrastructure","Threat intel, new-domain monitoring"]]],
+["🚪 Get in","#6fd4c4",[
+["🚪 Initial Access","TA0001","Copies the key fob signal from the house, or finds a door left unlocked","Phishing, stolen credentials, exploiting a vulnerability","Email security, MFA, WAF, EDR"],
+["⚙️ Execution","TA0002","Sits down and starts the engine","Malicious code or commands start running","EDR, application control"]]],
+["🛠️ Make it yours","#a8d46f",[
+["🔁 Persistence","TA0003","Programs a spare key fob through the diagnostic (OBD) port","Sets up a way to keep access after a reboot or cleanup","EDR, configuration monitoring"],
+["⬆️ Privilege Escalation","TA0004","Goes from the valet key (doors only) to the master fob (engine, glovebox, trunk)","Gains admin or higher privileges","PAM, patching, EDR"],
+["🥷 Stealth","TA0005","Wears a hoodie, drives normally, looks like the owner","Blends in so security tools don't notice","EDR behavior analytics, SIEM"],
+["🛑 Defense Impairment","TA0112","Rips out the GPS tracker and kills the alarm","Disables or blinds security tools and logs","EDR tamper protection, alerts on log clearing"]]],
+["🏠 Beyond the car","#f0c46a",[
+["🔐 Credential Access","TA0006","Finds the spare house key and the garage code in the glovebox","Steals passwords, tokens and credentials","EDR, MFA, identity protection"],
+["🧭 Discovery","TA0007","Checks the glovebox, trunk and phone mount for what's worth taking","Maps systems, users, apps, data and network","EDR, NDR"],
+["🚶 Lateral Movement","TA0008","Uses the garage opener on the visor to get into the owner's house","Moves between systems, accounts, servers or clouds","NDR, segmentation, identity monitoring"]]],
+["💼 Grab the goods","#f0a05a",[
+["💼 Collection","TA0009","Loads the laptop bag and anything valuable into the trunk","Gathers valuable or sensitive data","DLP, data access monitoring"],
+["📱 Command and Control","TA0011","Texts the buyer, who says where to drive","Compromised systems talk to attacker infrastructure","Firewall, proxy, DNS monitoring, NDR"],
+["🛣️ Exfiltration","TA0010","Drives the car out of town to the chop shop","Sensitive data leaves the organization","DLP, egress filtering, NDR"]]],
+["💥 Strip it","#f08a7a",[
+["💥 Impact","TA0040","Strips it for parts, or holds it and asks the owner to pay to get it back","Ransomware, destruction, manipulation or outage","Backups, EDR, resilience planning"]]]];
+const S=[];
+const zs=document.getElementById('zones');
+zs.innerHTML=Z.map(([n,c,ss])=>`<div class="zone" style="--c:${c}"><h3>${n}</h3>${ss.map(s=>{S.push(s);return `<button class="s" style="--c:${c}" data-i="${S.length-1}" aria-pressed="false">${s[0]}<span class="th">${s[1]}</span></button>`}).join('')}</div>`).join('');
+const card=document.getElementById('card');
+const show=i=>{const s=S[i];card.innerHTML=`<div><h3>${s[0]}</h3><p class="thief">🥷 ${s[2]}</p></div><dl><dt>💻 In security</dt><dd>${s[3]}</dd><dt>👀 What spots it</dt><dd>${s[4]}</dd><dt>🔗 Official page</dt><dd><a href="https://attack.mitre.org/tactics/${s[1]}/">${s[1]} on attack.mitre.org</a></dd></dl>`;zs.querySelectorAll('.s').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+zs.addEventListener('click',e=>{const b=e.target.closest('.s');if(b)show(+b.dataset.i)});
+show(10);
+const PINC=[2, 2, 4, 7, 7, 8, 10, 11, 12, 13];
+const hz=document.getElementById('hz-car'),lgs=document.getElementById('lgs');
+const hit=n=>{hz.querySelectorAll('[data-n]').forEach(p=>p.classList.toggle('on',p.dataset.n===String(n)));show(PINC[n]);const b=zs.querySelector('.s[data-i="'+PINC[n]+'"]');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'})};
+hz.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t)hit(+t.dataset.n)});
+hz.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hit(+t.dataset.n)}});
+zs.addEventListener('click',()=>hz.querySelectorAll('.on').forEach(b=>b.classList.remove('on')));
+const tb2=document.getElementById('tacRows');tb2.innerHTML=S.map((x,i)=>`<tr><td>${i+1}</td><td>${x[0]}</td><td><a href="https://attack.mitre.org/tactics/${x[1]}/">${x[1]}</a></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join('');{const h=[...tb2.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb2.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))}
+const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
+rows('mapRows',[["🚗 Car","Company"],["🚪 Doors and key fob signal","Attack surface"],["👤 The owner","Employees"],["🔑 Keys and fobs","Credentials"],["🚨 Alarm and GPS tracker","Security controls"],["🎥 Garage security office","SOC"],["📡 Garage opener into the house","Lateral movement"],["🧤 Glovebox","Where secrets get left"],["💼 Laptop bag in the trunk","Sensitive data"],["🔒 Locked trunk","Protected database"],["🥷 The car thief","Threat actor"]]);
+rows('storyRows',[
+["1️⃣","🔍 Watches the owner's routine and the car's alarm brand","Researches employees on LinkedIn","🔍 Reconnaissance"],
+["2️⃣","🛠️ Builds a relay kit to copy the key fob signal","Builds a malicious Excel file carrying ransomware","🛠️ Weaponization"],
+["3️⃣","📶 Stands near the house and grabs the fob signal","Sends it in a phishing email","📧 Delivery"],
+["4️⃣","🚪 The cloned signal opens the door","An employee opens the file and the malware runs","💥 Exploitation"],
+["5️⃣","🔑 Programs a spare fob into the car","Installs a Remote Access Trojan (RAT)","💾 Installation"],
+["6️⃣","📱 Calls the buyer waiting across town","The RAT contacts the attacker's command-and-control server","📡 Command & Control"],
+["7️⃣","🚗 Kills the tracker, uses the garage opener, loads the trunk, drives to the chop shop","Escalates privileges, moves laterally, steals data, deploys ransomware","🎯 Actions on Objectives"]]);
+rows('vsRows',[["🔎 Reconnaissance","Watches the house and the family's routine","Watches where the car parks and when the owner leaves"],["🚪 Initial Access","Unlocked window or a trick at the door","Cloned key fob signal or an unlocked door"],["🔁 Persistence","Copies the house key","Programs a spare fob"],["⬆️ Privilege Escalation","Finds the master key","Goes from valet key to master fob"],["🛑 Defense Impairment","Cuts the alarm wire","Rips out the GPS tracker"],["🔐 Credential Access","Steals the safe combination","Finds the house key in the glovebox"],["🚶 Lateral Movement","Room to room","Garage opener into the house"],["📤 Exfiltration","Carries the bag out the door","Drives the car out of town"],["💥 Impact","Wrecks the house or locks the owners out","Strips it for parts or holds it for ransom"]]);
+const tabs=document.getElementById('tabs');
+const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);try{localStorage.setItem('carTab',p)}catch(e){}};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)openTab(t.dataset.p)});
+let saved=null;try{saved=localStorage.getItem('carTab')}catch(e){}
+openTab(saved||'map');
+}
+</script>
+<footer>🛡️ Tactic names and IDs come from the public <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> framework. The car is my own way of explaining them.</footer></div>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+</body></html>
