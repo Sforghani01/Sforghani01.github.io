@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏢 ERP Security Cheat Sheet | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="ERP security quick reference: modules, roles and separation of duties, payment-fraud checks, data exports, integration keys and audit logs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.chip{background:#11161f;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+.cat{white-space:nowrap}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to Cheat Sheets</a><a href="../../">🚀 Home</a></nav>
+<h1>🏢 ERP Security Cheat Sheet</h1>
+<p class="sub">🏢 What to check when an ERP (Enterprise Resource Planning) system is involved: access, payments, data exports and integrations. 🪟 = Windows · 🐧 = Linux. Study the 🗝️ <b>When to use</b> column.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../../study/troubleshooting/topic.html?t=erp" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏢 ERP ➡️</a><a href="../../study/troubleshooting/topic.html?t=sso" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔑 SSO ➡️</a><a href="../../study/troubleshooting/topic.html?t=api" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🌐 API ➡️</a></div>
+<div class="flow">👤 Who signed in → 🔑 what roles they have → 💸 did money details change → 📊 did data leave → 🔌 which keys touch it → 📜 one timeline</div>
+<div class="flow">💬 Say it: "In an ERP I follow the money and the identity: who signed in, what roles they have, whether bank details changed, and whether data left."</div>
+<p class="sub">🔗 Related: 🌐 <a href="../api/">API Cheat Sheet</a> (status codes, auth) · ☁️ <a href="../cloud/">Cloud Cheat Sheet</a> (identities, audit logs) · 🛠️ <a href="../../study/troubleshooting/topic.html?t=erp">ERP troubleshooting</a></p>
+
+<div class="tools" style="margin-top:6px"><input id="q" type="search" placeholder="🔍 Search Basics and Commands (e.g. SoD, bank details, 403, export)" aria-label="Search Basics and Commands"></div>
+<p class="count" id="bcount"></p>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="basics" aria-selected="true">🧩 Basics</button>
+<button class="tab" role="tab" data-p="cmd" aria-selected="false">⌨️ Commands</button>
+</div>
+
+<div class="pane" id="p-basics">
+<p class="sub">🎯 Scope → 🔐 Identity → 🔑 Roles → 💸 Money → 📊 Data → 🔌 Keys → 📜 Logs → 🛠️ Contain → ✅ Verify</p>
+<div class="scroll"><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th class="hide-sm">🗝️ Why it matters</th><th class="hide-sm">🎯 Where you'd use it</th></tr></thead><tbody id="brows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-cmd" hidden>
+<div class="tools" id="chips"></div>
+<p class="count" id="count"></p>
+<div class="scroll"><table><thead><tr><th>#</th><th>🧩 Category</th><th>⌨️ Command / syntax</th><th>🎯 What it does</th><th>🗝️ When to use</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+
+<script>
+{
+const C=[["🔐 Identity", "Sign-in logs: user, time, IP, device, MFA result", "Did the sign-in pass SSO and MFA? New device or location?", "Suspected account takeover"], ["🔐 Identity", "Impossible travel: two sign-ins far apart, minutes apart", "A classic sign of a stolen session or password", "ERP access from a new country"], ["🔑 Access", "Role review: user → roles → what each role can do", "Least privilege: only the roles the job needs", "Quarterly access review · after a job change"], ["🔑 Access", "SoD check: create vendor ≠ approve payment ≠ pay vendor", "Separation of duties: no one person can do the whole money flow", "Audit finding · new finance role"], ["🔑 Access", "Leaver check: HR terminated ↔ ERP account still active", "Joiner-mover-leaver: access ends when the job ends", "Offboarding · access review"], ["💸 Money", "Vendor bank-detail change history: who, when, from where", "Bank-detail changes are the #1 payment-fraud signal", "Vendor says they were never paid"], ["💸 Money", "Call-back verification on a known phone number", "Confirms a bank change came from the real vendor", "Any bank-detail change request by email"], ["💸 Money", "Payroll direct-deposit change + new device or location", "Payroll diversion often starts with a stolen login", "Employee says the paycheck never arrived"], ["📊 Data", "Report and export logs: who exported what, how much", "Large exports right before someone leaves are a red flag", "Data-loss investigation"], ["🔌 Integrations", "nc -zv erp-host 443 (🐧) / Test-NetConnection erp-host -Port 443 (🪟)", "Can I reach the ERP or its API?", "Integration or export fails to connect"], ["🔌 Integrations", "curl -i -H \"Authorization: Bearer <token>\" https://erp-host/api/<endpoint> (🪟🐧)", "Call the ERP API as the integration account and read the status code", "401 = who you are · 403 = what you can do"], ["🔌 Integrations", "Service account / API key list: owner, scopes, last used, last rotated", "Integration keys get vaulted and rotated like passwords", "Over-privileged or forgotten integrations"], ["📜 Logs", "ERP audit log + identity provider + SIEM, lined up by timestamp", "One timeline: who signed in, what they changed, what left", "Any ERP incident"], ["🛠️ Troubleshooting", "User can't see a menu or report", "Missing role or the role lost a permission", "Compare roles with a working user"], ["🛠️ Troubleshooting", "Integration suddenly 401", "Token or key expired, or was rotated without updating the integration", "Check the key's expiry and rotation date"], ["🛠️ Troubleshooting", "Integration suddenly 403", "The integration account lost a role or scope", "Check what changed on the account's roles"], ["🛠️ Troubleshooting", "Payment went to the wrong account", "Bank details changed without a verified call-back", "Hold payments, check the change history, call the vendor"]];
+const B=[["🏢 ERP", "Enterprise Resource Planning: one system for HR, finance, payroll, purchasing and supply chain", "ERP is the room with the safe: money and people data live there.", "Fraud and data theft both target it", "🧠 Foundation"], ["👥 HR / HCM", "Human Capital Management: employee records, salaries, joiners and leavers", "HR data is a target for identity theft and social engineering.", "Joiner-mover-leaver drives access", "👥 HR"], ["💰 Finance", "General ledger, invoices, vendors, bank details, payment runs", "Change a vendor's bank account and the next payment goes to the attacker.", "Payment fraud", "💰 Money"], ["💵 Payroll", "Salaries and employee bank accounts", "Payroll diversion starts with an account takeover.", "Payroll fraud", "💰 Money"], ["🛒 Purchasing", "Suppliers, purchase orders, approvals", "The person who creates a vendor shouldn't be able to pay it.", "Separation of duties", "🔑 Access"], ["⚖️ SoD", "Separation of Duties: split risky tasks between people", "Two keys are needed to open the safe.", "Audit and fraud prevention", "🔑 Access"], ["✂️ Least privilege", "Only the roles the job needs, reviewed regularly", "Extra roles are extra doors.", "Access reviews", "🔑 Access"], ["💸 BEC", "Business Email Compromise: tricking finance into paying the attacker", "BEC is the most common way money leaves through the ERP.", "Bank-detail change requests", "💰 Money"], ["🔐 ATO", "Account Takeover: using a real account with stolen credentials", "ATO is the front door into the ERP.", "SSO + MFA + sign-in monitoring", "🔐 Identity"], ["🔌 Integrations", "APIs and service accounts that connect other apps", "Integration keys get vaulted and rotated like passwords.", "401 / 403 errors · over-privileged keys", "🔌 Integrations"], ["☁️ SSPM", "SaaS Security Posture Management: checks cloud-app settings", "SSPM is the inspector checking every window is locked.", "Misconfigured SaaS ERP", "🔐 Identity"], ["🧠 ITDR", "Identity Threat Detection and Response: spots stolen or abused identities", "ITDR notices someone using a stolen key.", "Account takeover", "🔐 Identity"]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cats=['🔎 All',...new Set(C.map(r=>r[0]))];
+let cat='🔎 All';
+const chips=document.getElementById('chips');
+chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}">${c}</button>`).join('');
+const q=document.getElementById('q'),tb=document.getElementById('rows'),cnt=document.getElementById('count'),bt=document.getElementById('brows'),bc=document.getElementById('bcount');
+const draw=()=>{const t=q.value.trim().toLowerCase();const hit=x=>!t||x.join(' ').toLowerCase().includes(t);
+const r=C.map((x,i)=>[i+1,...x]).filter(x=>(cat==='🔎 All'||x[1]===cat)&&hit(x));
+tb.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td class="cat">${x[1]}</td><td><code>${esc(x[2])}</code></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches</td></tr>';
+cnt.textContent=`📋 Showing ${r.length} of ${C.length} lines`;
+const rb=B.filter(hit);
+bt.innerHTML=rb.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="hide-sm">${esc(x[3])}</td><td class="hide-sm">${esc(x[4])}</td></tr>`).join('')||'<tr><td colspan="5">🤷 No matches in Basics</td></tr>';
+bc.textContent=t?`🔎 "${q.value.trim()}": 🧩 ${rb.length} in Basics · ⌨️ ${r.length} in Commands`:''};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;q.value='';chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+q.addEventListener('input',draw);draw();
+const tabs=document.getElementById('tabs');
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
+}
+</script>
+</div><script src="../../study/troubleshooting/playbook-data.js?v=3"></script><script src="../../study/troubleshooting/topics-meta.js?v=4"></script><script src="../ts-links.js?v=2" data-prefer="erp,sso,api" data-sheet="erp"></script>
+<script src="../../assets/study-check.js"></script>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/copy-code.js?v=2"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+</body></html>
