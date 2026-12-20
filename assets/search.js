@@ -73,7 +73,7 @@
     const a=Math.max(0,i-60),b=Math.min(k.length,i+110);
     return (a?'… ':'')+k.slice(a,b).trim()+(b<k.length?' …':'');
   }
-  const ORDER=['🏠 Homepage','🛠️ Troubleshooting','📚 Cheat sheets','⌨️ Commands','🧩 Basics and terms','🏠 Analogies','🗺️ Diagrams','☁️ Projects','💼 Experience','🎓 Certifications'];
+  const ORDER=['🏠 Homepage','💼 Experience','🎓 Certifications','☁️ Projects','🏠 Analogies','📚 Cheat sheets','🧩 Basics and terms','⌨️ Commands','🛠️ Troubleshooting','🗺️ Diagrams'];
   let sel=-1,shown=[];
   function search(q){
     const words=terms(q);
