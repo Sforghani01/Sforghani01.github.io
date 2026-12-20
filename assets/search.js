@@ -27,8 +27,8 @@
   mark.ss-hit{background:#f0c46a;color:#11161f;border-radius:4px;padding:1px 3px;box-shadow:0 0 0 3px rgba(240,196,106,.45)}
   .ss-row{outline:3px solid #f0c46a!important;outline-offset:2px;border-radius:6px;animation:ssflash 1.2s ease-in-out 3}
   mark.ss-hit.ss-cur{background:#f08a7a;box-shadow:0 0 0 3px rgba(240,138,122,.55)}
-  .ss-bar{position:fixed;right:16px;bottom:16px;z-index:998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#161c27;color:#e6edf3;border:2px solid #f0c46a;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:15px;max-width:94vw}
-  .ss-bar button{padding:8px 14px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.14);color:#e6edf3;font:inherit;font-weight:700;cursor:pointer}
+  .ss-bar{position:fixed;right:16px;bottom:16px;z-index:998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#161c27;color:#e6edf3;border:2px solid #f0c46a;border-radius:18px;padding:14px 18px;gap:10px;box-shadow:0 12px 34px rgba(0,0,0,.55);font-size:19px;max-width:94vw}
+  .ss-bar button{padding:11px 20px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.14);color:#e6edf3;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   .ss-bar button:hover{background:rgba(127,178,229,.3)}
   @keyframes ssflash{50%{outline-color:rgba(240,196,106,.15)}}
   .ss-homenote{margin:10px 0 0;font-size:14px;color:#f0c46a}
