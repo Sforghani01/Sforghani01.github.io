@@ -76,7 +76,7 @@ const relRow=t=>t.related.length?`🔗 Related: ${t.related.map(([h,x])=>`<a cla
 const T=window.DIAGRAMS,slug=new URLSearchParams(location.search).get('t');let i=T.findIndex(t=>t.slug===slug);if(i<0)i=0;const t=T[i];
 document.title=t.t+' | Sol Forghani';
 document.getElementById('h').textContent=t.t;
-document.getElementById('d').textContent='📖 '+t.desc+(t.queue.length?` · ✅ ${t.total-t.queue.length} of ${t.total} redrawn`:` · ✅ All ${t.total} redrawn, merged into ${t.diagrams.length}`);
+document.getElementById('d').textContent='📖 '+t.desc+(t.queue.length?` · ✅ ${t.total-t.queue.length} of ${t.total} redrawn`:` · 🖼️ ${t.diagrams.length} diagram${t.diagrams.length==1?'':'s'}`);
 document.getElementById('rel').innerHTML=relRow(t);
 document.getElementById('hook').textContent='🧠 '+t.hook;
 document.getElementById('out').innerHTML=t.diagrams.map(d=>`<div class="dg"><h2>${esc(d.t)}</h2>${draw(d)}${stepsOf(d)}</div>`).join('')+(t.queue.length?`<div class="queue"><b>🚧 Still to redraw (${t.queue.length})</b><ul class="q">${t.queue.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');
@@ -87,5 +87,5 @@ document.getElementById('pn').innerHTML=`<span>${i>0?nav(i-1,'⬅️ Previous: '
 </div>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=12"></script>
+<script src="../../assets/search.js?v=13"></script>
 </body></html>

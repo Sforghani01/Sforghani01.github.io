@@ -120,7 +120,7 @@
       const cards=[...s.querySelectorAll('.card')];if(!cards.length){const ok=!words.length||words.every(w=>has(txt(s),w));s.classList.toggle('ss-hidden',!ok);if(ok)total++;continue}
       let n=0;
       for(const c of cards){const ok=!words.length||words.every(w=>has(txt(c),w));c.classList.toggle('ss-hidden',!ok);if(ok)n++}
-      s.classList.toggle('ss-hidden',words.length&&!n);total+=n;
+      s.classList.toggle('ss-hidden',words.length&&!n);total+=n;s.querySelectorAll('details.dgroup').forEach(d=>{if(words.length)d.open=[...d.querySelectorAll('.card')].some(c=>!c.classList.contains('ss-hidden'))});
     }
     if(!note){note=document.createElement('p');note.className='ss-homenote';note.style.cssText='max-width:1100px;margin:14px auto 0;padding:0 20px';const ex=document.getElementById('experience');ex.parentNode.insertBefore(note,ex)}
     note.textContent=words.length?`🔍 Showing ${total} card${total==1?'':'s'} that mention “${q.trim()}” · clear the search box to see everything again`:'';
