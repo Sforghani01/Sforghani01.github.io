@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>🗺️ Diagrams | Sol Forghani</title>
 <link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<meta name="description" content="Security and networking diagrams, redrawn in my own style, grouped into topics, each with an emoji step-by-step explanation.">
+<meta name="description" content="Security diagrams, redrawn in my own style, grouped into topics, each with an emoji step-by-step explanation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
@@ -52,6 +52,7 @@ table{border-collapse:collapse;width:100%;font-size:18px}th{background:#2a5f8f;c
 .scroll{overflow-x:auto}.queue{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:16px}
 @media(max-width:700px){.tw{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:40px minmax(0,1fr)}.ch span{grid-column:2}.ly{grid-template-columns:40px minmax(0,1fr)}.ly .ic{display:none}.ly span{grid-column:2}}
+h2.grp{margin:26px 0 10px;font-size:22px}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../../#diagrams">⬅️ 🗺️ Back to Diagrams</a><a href="../../">🚀 Home</a></nav>
 <h1>👑 🗺️ Diagrams</h1>
@@ -60,7 +61,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <p class="say">💬 Say it: "I learn best from pictures, so I redraw the ones that matter and explain them in my own words."</p>
 <p id="count" style="color:var(--mut);margin:16px 0 8px"></p>
 <div id="list"></div>
-<script src="diagrams-data.js?v=7"></script>
+<script src="diagrams-data.js?v=8"></script>
 <script>{
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const draw=d=>{let b='';
@@ -77,6 +78,7 @@ const T=window.DIAGRAMS,list=document.getElementById('list');
 let done=0,tot=0;T.forEach(t=>{done+=t.total-t.queue.length;tot+=t.total});
 document.getElementById('count').textContent=done>=tot?`📋 ${T.length} topics · ✅ all ${tot} originals redrawn and merged into ${T.reduce((n,t)=>n+t.diagrams.length,0)} diagrams`:`📋 ${T.length} topics · 🖼️ ${tot} diagrams · ✅ ${done} redrawn so far · 🚧 the rest are on the way`;
 list.innerHTML=T.map((t,i)=>`<details><summary><span class="n">${i+1}</span>${esc(t.t)}<span class="cnt">${t.queue.length?'✅ '+(t.total-t.queue.length)+' of '+t.total+' redrawn':'✅ All '+t.total+' redrawn'}</span></summary><div class="body"><p class="rel"><a class="pill" href="topic.html?t=${t.slug}">🔗 Open this topic on its own page ➡️</a> ${relRow(t)?' · '+relRow(t):''}</p><p style="margin:0 0 6px">📖 ${esc(t.desc)}</p><span class="hook">🧠 ${esc(t.hook)}</span>${t.diagrams.map(d=>`<div class="dg"><h2>${esc(d.t)}</h2>${draw(d)}${stepsOf(d)}</div>`).join('')}${t.queue.length?`<div class="queue"><b>🚧 Still to redraw (${t.queue.length})</b><ul class="q">${t.queue.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div></details>`).join('');
+{const ds=[...list.querySelectorAll(':scope>details')],G={sec:'🛡️ Security',gen:'🗺️ General'};let last='';T.forEach((t,k)=>{const g=t.g||'sec';if(g!==last){const e=document.createElement('h2');e.className='grp';e.textContent=G[g];ds[k].before(e);last=g}})}
 }</script>
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 </div>
