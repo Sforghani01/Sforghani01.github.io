@@ -208,7 +208,7 @@ details.dgroup>.grid{padding-bottom:16px}
   <div class="grid">
     <div class="card tcard" data-href="study/diagrams/" style="cursor:pointer"><h3>👑 🗺️ All Diagrams</h3><p>The hub: every topic in one place, as dropdowns, like the 👑 Master Troubleshooting Flow. Each diagram is redrawn in my own style with a 🗺️ step-by-step explanation.</p><p class="inside">📂 Inside: 15 topics · 🖼️ 92 diagrams</p><a class="tag live" href="study/diagrams/">🟢 Live: open it ➡️</a></div>
   </div>
-  <details class="dgroup" open>
+  <details class="dgroup">
     <summary>🛡️ Security Diagrams <span class="dsub">12 topics</span></summary>
     <div class="grid">
     <div class="card tcard" data-href="study/diagrams/topic.html?t=net" style="cursor:pointer"><h3>🌐 Network fundamentals</h3><p>OSI layers, cables, data centers and how a network fits together</p><p class="inside">🖼️ 7 diagrams</p><a class="tag live" href="study/diagrams/topic.html?t=net">🟢 Live: open it ➡️</a><p class="inside" style="margin-top:10px">🔗 Related: <a href="cheatsheets/osi/">🌐 OSI + ports cheat sheet ➡️</a> · <a href="study/osi-house/">🏢 OSI Building analogy ➡️</a></p></div>
@@ -267,6 +267,9 @@ window.addEventListener('hashchange',show);window.addEventListener('load',()=>se
 </script>
 <script>fetch('Sol_Resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok)document.getElementById('resumeBtn').hidden=false}).catch(()=>{});</script>
 <script>{const f=new URLSearchParams(location.search).get('from');if(f){const go=()=>{const c=document.querySelector('#diagrams .card[data-href$="t='+f+'"]');if(!c)return;const g=c.closest('details');if(g)g.open=true;c.style.outline='3px solid #f0c46a';c.style.outlineOffset='3px';c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{c.style.outline=''},6000)};setTimeout(go,450)}}</script>
+<script>{const shut=()=>document.querySelectorAll('#diagrams details.dgroup').forEach(d=>d.open=false);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#diagrams"]');if(a)shut()},true);
+addEventListener('hashchange',()=>{if(location.hash==='#diagrams'&&!new URLSearchParams(location.search).get('from'))shut()});}</script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/col-resize.js?v=1"></script>
 <script>document.addEventListener("click",e=>{const c=e.target.closest(".tcard");if(c&&!e.target.closest("a"))location.href=c.dataset.href});</script>
