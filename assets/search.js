@@ -26,6 +26,10 @@
   .ss-more:hover{background:rgba(127,178,229,.25)}
   mark.ss-hit{background:#f0c46a;color:#11161f;border-radius:4px;padding:1px 3px;box-shadow:0 0 0 3px rgba(240,196,106,.45)}
   .ss-row{outline:3px solid #f0c46a!important;outline-offset:2px;border-radius:6px;animation:ssflash 1.2s ease-in-out 3}
+  mark.ss-hit.ss-cur{background:#f08a7a;box-shadow:0 0 0 3px rgba(240,138,122,.55)}
+  .ss-bar{position:fixed;right:16px;bottom:16px;z-index:998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#161c27;color:#e6edf3;border:2px solid #f0c46a;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:15px;max-width:94vw}
+  .ss-bar button{padding:8px 14px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.14);color:#e6edf3;font:inherit;font-weight:700;cursor:pointer}
+  .ss-bar button:hover{background:rgba(127,178,229,.3)}
   @keyframes ssflash{50%{outline-color:rgba(240,196,106,.15)}}
   .ss-homenote{margin:10px 0 0;font-size:14px;color:#f0c46a}
   @media(max-width:600px){.ss-box input{font-size:16px;padding:11px 14px 11px 40px}}`;
@@ -162,15 +166,32 @@
   function jump(){
     const m=location.hash.match(/(?:^#|&)ss=([^&]*)/);if(!m)return;
     const q=decodeURIComponent(m[1]);let tries=0;
+    document.querySelectorAll('.ss-bar').forEach(x=>x.remove());document.querySelectorAll('mark.ss-hit').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));document.body.normalize();
     (function go(){
       const hit=findHit(q);
       if(!hit){if(++tries<8)return setTimeout(go,250);return}
-      for(let i=0;i<8;i++){const a=hiddenUp(hit.n.parentElement);if(!a)break;openUp(a)}
-      const v=hit.n.nodeValue,i=at(norm(v),hit.t);
-      if(i>=0){const r=document.createRange();r.setStart(hit.n,i);r.setEnd(hit.n,Math.min(v.length,i+hit.t.w.length));const mk=document.createElement('mark');mk.className='ss-hit';try{r.surroundContents(mk)}catch(e){}}
-      const row=hit.n.parentElement&&(hit.n.parentElement.closest('tr,li')||hit.row);
-      if(row){row.classList.add('ss-row');setTimeout(()=>row.classList.remove('ss-row'),6000)}
-      (row||hit.n.parentElement).scrollIntoView({block:'center',behavior:'smooth'});
+      // mark EVERY match on the page, like Ctrl F
+      const ws=terms(q),re=new RegExp(ws.map(t=>t.x?'(?<![a-z0-9])'+RX(t.w)+'(?![a-z0-9])':RX(t.w)).join('|'),'gi');
+      const firstRow=hit.n.parentElement&&(hit.n.parentElement.closest('tr,li')||hit.row);
+      const nodes=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+      while((n=tw.nextNode())){const p=n.parentElement;if(!p||p.closest(SKIP+',textarea,mark.ss-hit,.ss-bar'))continue;re.lastIndex=0;if(re.test(n.nodeValue))nodes.push(n)}
+      for(const nd of nodes){const v=nd.nodeValue,f=document.createDocumentFragment();let last=0,mm;re.lastIndex=0;
+        while((mm=re.exec(v))){if(!mm[0].length){re.lastIndex++;continue}f.append(v.slice(last,mm.index));const mk=document.createElement('mark');mk.className='ss-hit';mk.textContent=mm[0];f.append(mk);last=mm.index+mm[0].length}
+        f.append(v.slice(last));nd.replaceWith(f)}
+      const marks=[...document.querySelectorAll('mark.ss-hit')];if(!marks.length)return;
+      let cur=Math.max(0,marks.findIndex(x=>firstRow&&firstRow.contains(x)));
+      const bar=document.createElement('div');bar.className='ss-bar';document.body.appendChild(bar);
+      const show=i=>{cur=(i+marks.length)%marks.length;const mk=marks[cur];
+        for(let k=0;k<8;k++){const h=hiddenUp(mk);if(!h)break;openUp(h)}
+        marks.forEach(x=>x.classList.toggle('ss-cur',x===mk));
+        document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));
+        const row=mk.closest('tr,li')||mk.parentElement;row.classList.add('ss-row');
+        mk.scrollIntoView({block:'center',behavior:'smooth'});
+        bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-x="1">✖ Clear</button>`};
+      bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+        if(b.dataset.x){marks.forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.remove();history.replaceState(null,'',location.pathname+location.search);return}
+        show(cur+ +b.dataset.d)});
+      show(cur);
       inp.value=q;
     })();
   }
