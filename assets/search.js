@@ -30,6 +30,8 @@
   .ss-bar{position:fixed;right:16px;bottom:16px;z-index:998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#161c27;color:#e6edf3;border:2px solid #f0c46a;border-radius:18px;padding:14px 18px;gap:10px;box-shadow:0 12px 34px rgba(0,0,0,.55);font-size:19px;max-width:94vw}
   .ss-bar button{padding:11px 20px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.14);color:#e6edf3;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   .ss-bar button:hover{background:rgba(127,178,229,.3)}
+  body.ss-off mark.ss-hit{background:none;box-shadow:none;color:inherit;padding:0}
+  body.ss-off .ss-row{outline:none!important;animation:none}
   @keyframes ssflash{50%{outline-color:rgba(240,196,106,.15)}}
   .ss-homenote{margin:10px 0 0;font-size:14px;color:#f0c46a}
   @media(max-width:600px){.ss-box input{font-size:16px;padding:11px 14px 11px 40px}}`;
@@ -166,7 +168,7 @@
   function jump(){
     const m=location.hash.match(/(?:^#|&)ss=([^&]*)/);if(!m)return;
     const q=decodeURIComponent(m[1]);let tries=0;
-    document.querySelectorAll('.ss-bar').forEach(x=>x.remove());document.querySelectorAll('mark.ss-hit').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));document.body.normalize();
+    document.body.classList.remove('ss-off');document.querySelectorAll('.ss-bar').forEach(x=>x.remove());document.querySelectorAll('mark.ss-hit').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));document.body.normalize();
     (function go(){
       const hit=findHit(q);
       if(!hit){if(++tries<8)return setTimeout(go,250);return}
@@ -181,16 +183,18 @@
       const marks=[...document.querySelectorAll('mark.ss-hit')];if(!marks.length)return;
       let cur=Math.max(0,marks.findIndex(x=>firstRow&&firstRow.contains(x)));
       const bar=document.createElement('div');bar.className='ss-bar';document.body.appendChild(bar);
-      const show=i=>{cur=(i+marks.length)%marks.length;const mk=marks[cur];
+      const show=i=>{document.body.classList.remove('ss-off');cur=(i+marks.length)%marks.length;const mk=marks[cur];
         for(let k=0;k<8;k++){const h=hiddenUp(mk);if(!h)break;openUp(h)}
         marks.forEach(x=>x.classList.toggle('ss-cur',x===mk));
         document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));
         const row=mk.closest('tr,li')||mk.parentElement;row.classList.add('ss-row');
         mk.scrollIntoView({block:'center',behavior:'smooth'});
-        bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-x="1">✖ Clear</button>`};
+        bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>`};
+      const off=()=>{document.body.classList.add('ss-off');cur=-1;marks.forEach(x=>x.classList.remove('ss-cur'));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.innerHTML=`<span>🔍 <b>0</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-x="1" title="Close">✖</button>`};
       bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-        if(b.dataset.x){marks.forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.remove();history.replaceState(null,'',location.pathname+location.search);return}
-        show(cur+ +b.dataset.d)});
+        if(b.dataset.c){off();return}
+        if(b.dataset.x){document.body.classList.remove('ss-off');marks.forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.remove();history.replaceState(null,'',location.pathname+location.search);return}
+        document.body.classList.remove('ss-off');const d=+b.dataset.d;show(cur<0?(d>0?0:marks.length-1):cur+d)});
       show(cur);
       inp.value=q;
     })();
