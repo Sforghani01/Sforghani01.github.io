@@ -205,3 +205,31 @@
   if(document.readyState==='complete')setTimeout(jump,300);else addEventListener('load',()=>setTimeout(jump,300));
   addEventListener('hashchange',jump);
 })();
+
+/* ↩️ Back to the homepage: open the section, scroll to the card you came from, outline it, then fade */
+(function(){
+  const me=document.querySelector('script[src*="assets/search.js"]');if(!me)return;
+  const root=new URL(me.src.replace(/assets\/search\.js.*$/,''));
+  const rel=u=>{const x=new URL(u,location.href);let p=x.pathname.replace(/index\.html$/,'');if(!p.startsWith(root.pathname))return null;return decodeURI(p.slice(root.pathname.length))+x.search};
+  const here=rel(location.href);
+  if(here!==''&&here!==null&&!here.startsWith('?')){
+    // on a sub page: tag links back to homepage sections with where we came from
+    const tag=()=>document.querySelectorAll('a[href*="#"]').forEach(a=>{
+      const u=new URL(a.getAttribute('href'),location.href);
+      if(u.origin!==root.origin||u.pathname.replace(/index\.html$/,'')!==root.pathname||!u.hash||u.searchParams.has('from')||/ss=/.test(u.hash))return;
+      u.searchParams.set('back',here.replace(/[?#].*$/,'')+(location.search||''));a.setAttribute('href',u.href)});
+    if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(tag,50));else setTimeout(tag,50);
+    return}
+  const back=new URLSearchParams(location.search).get('back');if(!back)return;
+  const go=()=>{
+    const sec=location.hash&&document.getElementById(location.hash.slice(1));
+    const pool=[...(sec||document).querySelectorAll('[data-href],a[href]')].filter(e=>!e.closest('nav,header'));
+    const el=pool.find(e=>rel(e.getAttribute('data-href')||e.getAttribute('href'))===back)
+          ||pool.find(e=>{const r=rel(e.getAttribute('data-href')||e.getAttribute('href'));return r&&r.replace(/\?.*$/,'')===back.replace(/\?.*$/,'')});
+    if(!el)return;const c=el.closest('.card')||el;
+    for(let d=c.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
+    c.style.transition='outline-color 1s';c.style.outline='3px solid #f0c46a';c.style.outlineOffset='3px';
+    c.scrollIntoView({block:'center',behavior:'smooth'});
+    setTimeout(()=>{c.style.outlineColor='transparent'},6000);setTimeout(()=>{c.style.outline='';c.style.transition=''},7100)};
+  setTimeout(go,450);
+})();
