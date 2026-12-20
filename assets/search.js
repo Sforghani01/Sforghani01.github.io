@@ -165,6 +165,7 @@
       if(!ws.every(x=>has(txt(row),x)))continue;
       best={n,row,t:ws[0]};if(p.offsetParent!==null||hiddenUp(p))break}
     return best}
+  if('scrollRestoration' in history&&/(^#|&)ss=/.test(location.hash))history.scrollRestoration='manual';
   function jump(){
     const m=location.hash.match(/(?:^#|&)ss=([^&]*)/);if(!m)return;
     const q=decodeURIComponent(m[1]);let tries=0;
@@ -196,6 +197,8 @@
         if(b.dataset.x){document.body.classList.remove('ss-off');marks.forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.remove();history.replaceState(null,'',location.pathname+location.search);return}
         document.body.classList.remove('ss-off');const d=+b.dataset.d;show(cur<0?(d>0?0:marks.length-1):cur+d)});
       show(cur);
+      // land on the first match even if the browser restores an old scroll spot or the layout shifts
+      const first=cur;[700,1500].forEach(t=>setTimeout(()=>{if(cur===first&&marks[cur])marks[cur].scrollIntoView({block:'center'})},t));
       inp.value=q;
     })();
   }
