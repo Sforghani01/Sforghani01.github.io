@@ -233,3 +233,11 @@
     setTimeout(()=>{c.style.outlineColor='transparent'},6000);setTimeout(()=>{c.style.outline='';c.style.transition=''},7100)};
   setTimeout(go,450);
 })();
+
+/* 🔗 Links to other sites (LinkedIn, MITRE, docs…) open in a new tab, so the site stays open */
+(function(){
+  const fix=()=>document.querySelectorAll('a[href^="http"]').forEach(a=>{
+    try{if(new URL(a.href).origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}}catch(e){}});
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',fix);else fix();
+  addEventListener('load',fix);
+})();
