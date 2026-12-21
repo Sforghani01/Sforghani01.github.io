@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏎️ CI/CD Car Factory Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Building an app is building a car in a factory: repos, registries, packages, npm and pip, CI/CD pipelines, the supply-chain inspector, and supply-chain attacks mapped to the Kill Chain.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE calm study tool, everyday register · IDEA a construction site plan: one build line from blueprint to move-in, inspector stamped on it · PICTURE the clickable 6-stop build line with the 🛡️ inspector stop highlighted, detail card under it · COLOUR deep navy ground, steel-blue stops, safety-orange inspector, green move-in · TYPE Calibri,Carlito, four sizes · LAYOUT title, anchor line, build line full width, card, tabs; stops stack on phones */
+:root{color-scheme:dark;--bg:#151a22;--panel:#1d2532;--pan2:#222c3b;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--blue:#3d7ab8;--blue2:#7fb2e5;--org:#f39a4a;--ok:#6fd49a;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:75ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
+<h1>🏎️ CI/CD Car Factory Analogy</h1>
+<div class="ana-switch" style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 18px"><span style="font-weight:700;font-size:18px;align-self:center">🔀 Pick a version:</span><a href="../cicd-house/" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;color:inherit">🏠 House version ➡️</a><span aria-current="page" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;background:#7fb2e5;color:#0b1220">🏎️ Car version ✅ You're here</span></div>
+<div class="ana-switch" style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 18px"><span style="font-weight:700;font-size:18px;align-self:center">🔀 Pick a version:</span><span aria-current="page" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;background:#7fb2e5;color:#0b1220">🏠 House version ✅ You're here</span><a href="../cicd-car/" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;color:inherit">🏎️ Car version ➡️</a></div>
+<p class="sub">🏭 Building an application is like building a car in a factory: design specs, parts, suppliers, delivery, an assembly line, a quality inspector and a finished car.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../../study/troubleshooting/topic.html?t=containers" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🐳 Containers + K8s ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">📚 Cheat sheet:</span><a href="../../cheatsheets/containers/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🐳 Containers + Kubernetes ➡️</a></div>
+
+<style>
+.site{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.anchor{font-size:16px;font-weight:600;margin:0 0 14px;line-height:1.7}
+.line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.stop{background:var(--pan2);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:8px;color:var(--ink);font:inherit;padding:10px 8px;text-align:left;cursor:pointer;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.stop .n{font-size:16px;color:var(--mut)}.stop .h{font-size:26px;line-height:1}.stop .w{font-weight:700;font-size:18px;line-height:1.25}
+.stop.insp{border-top-color:var(--org);box-shadow:inset 0 0 0 1px var(--org)}
+.stop.done{border-top-color:var(--ok)}
+.stop:hover{background:#28344a}
+.stop:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.stop[aria-pressed=true]{background:var(--blue);border-color:var(--blue2)}
+.stop.insp[aria-pressed=true]{background:#7a4518}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#121820;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 4px;font-size:22px}
+.card .both{font-size:17px;color:var(--blue2);margin:0 0 10px}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:0;font-style:italic}
+.note{color:var(--mut);font-size:17px;margin:12px 0 0}
+@media(max-width:900px){.line{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="hzslot"></div><script src="car-pic.js?v=1"></script>
+<section class="site" aria-label="Where the inspector fits">
+<p class="anchor">🧠 📐 Repo = Design specs · 🏬 Registry = Parts warehouse · ⚙️ Library = Reusable parts · 📦 Package = Crate · 🚛 npm/pip = Parts truck · 🤖 CI/CD = Assembly line · 🛡️ Security scanner = Quality inspector · 🚗 App = Finished car</p>
+<div class="line" id="line"></div>
+<div class="card" id="card"></div>
+<p class="note">⚠️ The exact order depends on how the pipeline is set up. 🛡️ A supply-chain scanner can check dependencies before install, on the pull request, or as a step in CI/CD.</p>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.big{font-size:17px;line-height:1.7;max-width:80ch}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="say" aria-selected="true">🎤 Say it</button>
+<button class="tab" role="tab" data-p="kc" aria-selected="false">⛓️ Attacks + Kill Chain</button>
+<button class="tab" role="tab" data-p="cmp" aria-selected="false">🏗️ Full comparison</button>
+<button class="tab" role="tab" data-p="rlp" aria-selected="false">🔍 Repo vs. library vs. package</button>
+<button class="tab" role="tab" data-p="ci" aria-selected="false">⚙️ CI/CD</button>
+</div>
+
+<div class="pane" id="p-how" hidden>
+<h2>📖 How to Use</h2>
+<ul class="plain">
+<li>🚉 <b>Click a stop</b> on the build line to see the car side, the software side and a line to say.</li>
+<li>🧠 Say the anchor line out loud until it sticks; it's the whole analogy in one breath.</li>
+<li>🎤 <b>Say it</b> has the interview-ready explanation; the other tabs have the full tables.</li>
+</ul>
+</div>
+
+<div class="pane" id="p-say">
+<h2>🎤 Interview-ready explanation</h2>
+<p class="say big">"Think of building an application like building a car in a factory. The repository holds the design specs and source code. Developers use reusable libraries that come as packages, the way carmakers buy prebuilt brakes, airbags and engine computers. Package managers like npm and pip fetch those parts from package registries. CI/CD platforms like GitLab, GitHub Actions and Jenkins are the assembly line that builds, tests and ships. A supply-chain security scanner is the quality inspector at the loading dock: it catches malicious or risky parts before they go into the car."</p>
+<p class="note">💡 A supply-chain scanner doesn't only catch malware at install time. With the customer's policies configured, it also flags risky dependencies on the pull request, before the code is merged.</p>
+</div>
+
+<div class="pane" id="p-kc" hidden>
+<h2>⛓️ Supply-chain attacks, step by step (Cyber Kill Chain)</h2>
+<p style="margin-top:0">🧠 A poisoned package is a way to <b>deliver</b> malware: in the Kill Chain it's the 📧 Delivery step, and MITRE ATT&amp;CK files it under 🚪 Initial Access as <b>Supply Chain Compromise (T1195)</b>, sub-technique <b>Compromise Software Dependencies and Development Tools (T1195.001)</b>. In the factory: the thief doesn't break into the car, they hide inside a crate of parts the factory orders.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>⛓️ Kill Chain step</th><th>🏭 In the car factory</th><th>💻 In the supply chain</th><th>🛡️ Where it gets caught</th></tr></thead><tbody id="kcRows"></tbody></table></div>
+<h3 style="font-size:18px;margin:18px 0 8px">💣 Common supply-chain attacks</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>💣 Attack</th><th>🏭 In the car factory</th><th>💡 What happens</th><th>🛡️ Typical defense</th></tr></thead><tbody id="scaRows"></tbody></table></div>
+<p class="say" style="margin-top:14px">"A supply-chain attack doesn't break into your car; it ships inside the parts you ordered. That's why the inspector opens every crate before it hits the line, on the pull request, not after the car is sold."</p>
+<p class="note">🔗 Related: <a href="../../cheatsheets/mitre/">🛡️ MITRE ATT&amp;CK Cheat Sheet</a> (⛓️ Cyber Kill Chain tab) · <a href="../mitre-car/">🏎️ MITRE ATT&amp;CK Car Analogy</a> · <a href="../k8s-building/">🏢 Containers + Kubernetes Building Analogy</a> · <a href="https://attack.mitre.org/techniques/T1195/">🔗 T1195 on attack.mitre.org</a></p>
+</div>
+
+<div class="pane" id="p-cmp" hidden>
+<h2>🏗️ Complete comparison</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏭 Car factory</th><th>💻 Software</th><th>📖 Explanation</th></tr></thead><tbody id="cmpRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-rlp" hidden>
+<h2>🔍 Repository vs. library vs. package</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Term</th><th>🏭 Car analogy</th><th>💡 Key difference</th></tr></thead><tbody id="rlpRows"></tbody></table></div>
+<p class="note">⚠️ GitHub and GitLab mainly host source-code repositories. npm usually downloads from a registry like npmjs.com and pip from PyPI, though both can install straight from a Git repo when set up to. A library may ship as a package, and a package may hold one or more libraries: related, not identical.</p>
+</div>
+
+<div class="pane" id="p-ci" hidden>
+<h2>⚙️ CI/CD: the assembly line</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>⚙️ Technology</th><th>🏭 Car comparison</th><th>📖 Meaning</th></tr></thead><tbody id="ciRows"></tbody></table></div>
+</div>
+
+<script>
+{
+const S=[["1", "👨‍💻", "Developer writes code", "📐 Drawing the car's design specs", "Creates the application in a GitHub or GitLab repository.", "\"The repo is the design spec: source code, config and the parts list.\"", ""], ["2", "🏬", "Developer picks packages", "🏬 Ordering parts from a supplier", "Chooses the reusable libraries and packages the app needs from a registry (npmjs.com, PyPI).", "\"No carmaker builds its own airbags; developers pull prebuilt parts from a registry.\"", ""], ["3", "🚛", "Package manager installs them", "🚛 The parts delivery truck", "npm or pip fetches the dependencies, and their dependencies, from the registry.", "\"npm is the parts truck: it brings whatever is on the order, good or bad.\"", ""], ["4", "🛡️", "A scanner inspects dependencies", "🔍 The quality inspector at the loading dock", "Flags malware, suspicious package behavior and other supply-chain risks, on the pull request or before install.", "\"The scanner is the inspector who opens the crate before the part goes on the line.\"", "insp"], ["5", "🤖", "CI/CD builds and tests", "🤖 The assembly line", "GitLab CI/CD, GitHub Actions or Jenkins builds, tests and runs security checks automatically.", "\"CI/CD is the assembly line that puts together and tests every change.\"", ""], ["6", "🚀", "App gets deployed", "🔑 Handing over the keys at the dealership", "The software is released after the required tests and approvals, then maintained and updated.", "\"Deployment is delivery day; maintenance is the regular service visits.\"", "done"]];
+const line=document.getElementById('line');
+line.innerHTML=S.map((s,i)=>`<button class="stop ${s[6]}" data-i="${i}" aria-pressed="false"><span class="n">Step ${s[0]}</span><span class="h">${s[1]}</span><span class="w">${s[2]}</span></button>`).join('');
+const card=document.getElementById('card');
+const show=i=>{const s=S[i];card.innerHTML=`<div><h3>${s[1]} ${s[2]}</h3><p class="both">🏎️ ${s[3]}</p><p style="margin:0">💻 ${s[4]}</p></div><p class="say">💬 ${s[5]}</p>`;line.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+line.addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)show(+b.dataset.i)});
+show(3);
+const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
+rows('kcRows',[["🔍 1. Reconnaissance", "Finds out which supplier the factory always orders brakes from", "Looks for popular packages, abandoned projects and the dependencies a target company uses", "Know your dependencies (SBOM), watch for unmaintained packages"], ["🛠️ 2. Weaponization", "Builds a brake part with a hidden tracker and kill switch", "Writes a package with a malicious install script, or a look-alike name (typosquat)", "Package behavior analysis (supply-chain scanner)"], ["📧 3. Delivery", "Gets the rigged part into the supplier's warehouse", "Publishes it to npm or PyPI, or takes over a real maintainer's account and pushes a bad update", "Registry scanning, maintainer MFA, alerts on new or changed packages"], ["💥 4. Exploitation", "The assembly line bolts the part in", "A developer or CI/CD runs npm install / pip install and the install script runs", "🛡️ Block risky packages on the pull request, before install"], ["💾 5. Installation", "The rigged part ships inside every new car", "Malware drops a backdoor in the build or the shipped app", "Lockfiles, pinned versions, EDR on build servers"], ["📡 6. Command & Control", "The hidden tracker phones home to the thief", "The package calls out to the attacker's server from the build or the app", "Network egress rules on CI/CD, NDR"], ["🎯 7. Actions on Objectives", "Unlocks every car that rolled off the line", "Steals secrets and tokens from the pipeline, spreads to every customer of the app", "Secrets in a vault, short-lived tokens, rotate after an incident"]]);
+rows('scaRows',[["🔤 Typosquatting", "A knock-off brand in the crate (\"Bosch\" vs \"Bosh\" brakes)", "A package named one letter off a popular one gets installed by mistake", "Name checks, allow-lists, supply-chain scanner alerts"], ["🔀 Dependency confusion", "An outside crate with the same label as your custom-made part", "The package manager pulls a public package instead of the company's internal one", "Scoped / private registries, pinned sources"], ["🔐 Maintainer account takeover", "The thief steals the real supplier's delivery uniform", "A trusted package gets a malicious update from a hijacked account", "Maintainer MFA, alerts on unusual new versions"], ["📦 Malicious install script", "A part that unlocks the car the moment it's bolted in", "Code runs automatically during npm install / pip install", "Block install scripts, behavior analysis"], ["🏝️ Abandoned package hijack", "A closed supplier's brand bought by a crook", "An unmaintained package is taken over and turned malicious", "Watch for unmaintained deps, replace them"], ["🤖 Compromised CI/CD pipeline", "The thief reprograms the assembly-line robots", "Attacker changes the build so every release ships with malware", "Least privilege on pipelines, signed builds, protected branches"], ["🔑 Leaked secrets in a repo", "The master key taped inside the design specs", "API keys or tokens committed to Git get found and used", "Secret scanning, vault, rotate on leak"]]);
+rows('cmpRows',[["🚗 Finished car", "📱 Application", "The working software people use"], ["📐 Design specs and CAD drawings", "🗂️ Code repository (repo)", "Holds the source code, configuration, dependency list and instructions"], ["🏬 Parts supplier's warehouse", "🏬 Package registry", "Central place where developers find and download prebuilt packages"], ["⚙️ Brakes, airbags, the engine computer", "🧩 Software libraries", "Reusable code that does a specific job"], ["📦 Crate with a part inside", "📦 Software package", "A distributable bundle of reusable code, metadata and its dependencies"], ["🚛 Parts delivery truck", "🚚 Package manager (npm / pip)", "Downloads, installs and manages the packages the app needs"], ["🤖 Assembly line", "👷 CI/CD pipeline", "Automates building, testing and deploying"], ["🏭 Factory control system", "⚙️ GitHub Actions, GitLab CI/CD, Jenkins", "Tools that run and coordinate the automated workflows"], ["🔍 Quality inspector at the loading dock", "🛡️ Supply-chain security scanner", "Inspects dependencies for malicious behavior and supply-chain risk"], ["📋 Inspection report", "📋 Security scan results", "Points out risky or malicious packages to investigate"], ["🔧 Recall: swapping a bad part", "🔧 Replacing or updating a dependency", "Fixes a vulnerable or malicious component"], ["🔑 Handing over the keys", "🚀 Deployment", "Releases the app where people can use it"], ["🛠️ Regular service visits", "🛠️ Maintenance", "Updates, bug fixes and security fixes over time"]]);
+rows('rlpRows',[["🗂️ Repository (repo)", "📐 The folder of design specs and plans", "Stores source code and development files; public or private"], ["🧩 Library", "⚙️ Reusable brakes or airbag systems", "A collection of reusable functionality"], ["📦 Package", "📦 Crate with a part and its install instructions", "A distributable unit that developers install"], ["🏬 Package registry", "🏬 Parts supplier's warehouse", "Hosts packages for developers to download"], ["🚚 Package manager", "🚛 Parts delivery truck", "Fetches and installs the packages"]]);
+rows('ciRows',[["🔄 CI", "🔍 Test each change on the line before the next station", "Continuous Integration: merges code changes and tests them automatically"], ["🚀 CD", "🔑 Ship the finished car to the dealership", "Continuous Delivery or Deployment: prepares or automatically releases the software"], ["🦊 GitLab CI/CD", "🏭 Automated factory control", "Runs build, test, security and deploy pipelines"], ["🐙 GitHub Actions", "🏭 Another automated factory system", "Automates workflows from GitHub repositories"], ["🔧 Jenkins", "🔧 Customizable factory automation", "Automates builds, tests and deployments"], ["📦 npm", "🚛 JavaScript parts delivery", "Installs JavaScript and Node.js packages"], ["🐍 pip", "🚛 Python parts delivery", "Installs Python packages"]]);
+const tabs=document.getElementById('tabs');
+const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);try{localStorage.setItem('carTab',p)}catch(e){}};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)openTab(t.dataset.p)});
+let saved=null;try{saved=localStorage.getItem('carTab')}catch(e){}
+openTab(saved||'say');
+}
+</script>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+</div>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+<script src="../../assets/search.js?v=17"></script>
+</body></html>
