@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧭 Study Path | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Type a topic and get a study plan from this site, in order: basics, pictures, diagrams, troubleshooting and commands, plus related topics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.chip{background:#11161f;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+.cat{white-space:nowrap}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+td code{white-space:pre-wrap}
+</style><style>
+.pbox{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.pbox input{flex:1 1 320px;font-size:19px;padding:12px 16px;border-radius:12px;border:2px solid #7fb2e5;background:#0f1a2b;color:inherit}
+.pbox button,.tgl{font-size:18px;font-weight:800;padding:12px 22px;border-radius:12px;border:2px solid #7fb2e5;background:#7fb2e5;color:#0b1220;cursor:pointer}
+.tgl{font-size:15px;padding:6px 14px;background:none;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.chip{font-weight:700;font-size:15px;padding:6px 13px;border:2px solid #7fb2e5;border-radius:99px;background:none;color:inherit;cursor:pointer}.chip.on{background:#7fb2e5;color:#0b1220}
+details.stage{border:1px solid #2c3746;border-radius:14px;padding:0;margin:0 0 12px;background:rgba(127,178,229,.05)}
+details.stage>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:19px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+details.stage>summary::-webkit-details-marker{display:none}details.stage>summary::after{content:"▼";font-size:14px;opacity:.7;transition:transform .2s}details.stage:not([open])>summary::after{transform:rotate(-90deg)}
+details.stage>summary .cnt{font-size:14px;font-weight:700;color:var(--mut);margin-left:auto}
+.items{padding:0 16px 10px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-top:1px solid #222c3a}.item input{width:20px;height:20px;margin-top:3px;flex:none}
+.item a{font-weight:700;font-size:17px}.item .why{color:var(--mut);font-size:15px}.item.done a{text-decoration:line-through;opacity:.6}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}.prog{font-weight:700;margin-right:auto}.rel{margin:18px 0 0}.note{color:var(--mut)}
+</style>
+
+</head><body><div class="wrap">
+<nav class="crumbs"><a href="../../">⬅️ 🚀 Home</a></nav>
+<h1>🧭 Study Path</h1>
+<p class="sub">Type a topic, like <b>networking</b> or <b>SSO</b>, and get a study plan from this site, in order: 🧩 basics → 🏠 picture it → 🗺️ diagrams → 🛠️ troubleshoot → ⌨️ commands. Each step opens and closes; ✅ tick items off as you go, and your progress stays in this browser.</p>
+<div class="pbox"><input id="q" type="search" placeholder="🔍 Type a topic (e.g. networking, OT, SSO, cloud, OWASP)" aria-label="Topic"><button id="go">🧭 Build my path</button></div>
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="tracks.js?v=1"></script>
+<script>
+{
+const T=window.TRACKS,R='../../',ch=document.getElementById('chips'),out=document.getElementById('out'),q=document.getElementById('q');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store=k=>{try{return JSON.parse(localStorage.getItem('sp:'+k)||'{}')}catch(e){return{}}};
+const save=(k,v)=>{try{localStorage.setItem('sp:'+k,JSON.stringify(v))}catch(e){}};
+ch.innerHTML=T.map(t=>`<button class="chip" data-id="${t.id}">${t.t}</button>`).join('');
+const score=(t,w)=>{const s=(t.t+' '+t.k).toLowerCase();return w.reduce((n,x)=>n+(s.includes(x)?(t.k.split(' ').includes(x)?3:1):0),0)};
+const bar=(n,d)=>`<div class="bar"><span class="prog" id="prog">${n?'✅ '+d+' of '+n+' done':''}</span><button class="tgl" data-all="1">➕ Open all</button><button class="tgl" data-all="0">➖ Close all</button></div>`;
+const stage=(st,inner,cnt,open)=>`<details class="stage"${open?' open':''}><summary><span>${st}</span><span class="cnt">${cnt}</span></summary><div class="items">${inner}</div></details>`;
+function track(t){
+  const done=store(t.id);let n=0,d=0;
+  const html=t.steps.map(([st,items],si)=>{let sd=0;const inner=items.map(([l,u,why])=>{n++;const ok=!!done[u];if(ok){d++;sd++}
+    return `<div class="item${ok?' done':''}"><input type="checkbox" data-u="${esc(u)}"${ok?' checked':''} aria-label="Done"><div><a href="${R+esc(u)}">${esc(l)} ➡️</a><div class="why">${esc(why)}</div></div></div>`}).join('');
+    return stage(st,inner,sd+' / '+items.length,si===0||sd<items.length&&si===t.steps.findIndex(([,it])=>it.some(([,u])=>!done[u])))}).join('');
+  const rel=(t.rel||[]).map(id=>T.find(x=>x.id===id)).filter(Boolean);
+  out.innerHTML=`<h2>${t.t}</h2>`+bar(n,d)+html+(rel.length?`<p class="rel"><b>🔗 Related paths:</b> `+rel.map(r=>`<button class="chip" data-id="${r.id}">${r.t}</button>`).join(' ')+'</p>':'');
+  out.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',()=>{const s=store(t.id);if(c.checked)s[c.dataset.u]=1;else delete s[c.dataset.u];save(t.id,s);
+    c.closest('.item').classList.toggle('done',c.checked);const det=c.closest('details'),all=det.querySelectorAll('input[type=checkbox]');det.querySelector('.cnt').textContent=[...all].filter(x=>x.checked).length+' / '+all.length;
+    document.getElementById('prog').textContent=`✅ ${out.querySelectorAll('input:checked').length} of ${n} done`}));
+  ch.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.id===t.id));
+}
+function fallback(w,raw){
+  const I=window.SEARCH_INDEX||[],order=['📚 Cheat sheets','🧩 Basics and terms','🏠 Analogies','🗺️ Diagrams','🛠️ Troubleshooting','⌨️ Commands'];
+  const hits=I.filter(x=>w.every(v=>(x.t+' '+(x.k||'')+' '+(x.d||'')).toLowerCase().includes(v)));
+  if(!hits.length){out.innerHTML=`<p class="note">🤔 Nothing on the site matches “${esc(raw)}” yet. Try one of the topics above.</p>`;return}
+  const seen=new Set();const groups=order.map(s=>[s,hits.filter(x=>x.s===s&&!seen.has(x.u+x.t)&&seen.add(x.u+x.t)).slice(0,8)]).filter(g=>g[1].length);
+  out.innerHTML=`<h2>🔍 “${esc(raw)}” across the site</h2><p class="note">No ready-made path for this one, so here is everything that mentions it, in study order.</p>`+bar(0,0)+
+   groups.map(([s,xs],i)=>stage(`${i+1}. ${s}`,xs.map(x=>`<div class="item"><div><a href="${R+esc(x.u)}">${esc(x.t)} ➡️</a><div class="why">${esc((x.d||'').slice(0,140))}</div></div></div>`).join(''),xs.length,i===0)).join('');
+  ch.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
+}
+function run(raw,push){
+  raw=(raw||'').trim();if(!raw){out.innerHTML='';return}
+  const w=raw.toLowerCase().split(/\s+/).filter(Boolean);
+  const best=T.map(t=>[score(t,w),t]).sort((a,b)=>b[0]-a[0])[0];
+  if(best&&best[0]>0)track(best[1]);else fallback(w,raw);
+  if(push){const u=new URL(location.href);u.searchParams.set('q',raw);history.replaceState(null,'',u)}
+}
+document.getElementById('go').addEventListener('click',()=>run(q.value,true));
+q.addEventListener('keydown',e=>{if(e.key==='Enter')run(q.value,true)});
+document.addEventListener('click',e=>{const g=e.target.closest('.tgl');if(g){out.querySelectorAll('details.stage').forEach(x=>x.open=g.dataset.all==='1');return}
+  const b=e.target.closest('.chip');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);q.value=t.t.replace(/^\S+\s/,'');run(q.value,true);window.scrollTo({top:q.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
+const p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run(p,false)}
+}
+</script>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/search.js?v=22"></script>
+</body></html>
