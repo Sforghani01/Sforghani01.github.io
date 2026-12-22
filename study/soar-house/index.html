@@ -261,6 +261,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 
+<script src="../../assets/row-sync.js?v=1"></script>
 <script>
 {
 const S=[
@@ -281,7 +282,7 @@ const st=s=>`<button class="st ${s[3]==='in'?'':s[3]}" data-i="${s[0]}" aria-pre
 const tr=document.getElementById('track');
 tr.innerHTML=S.slice(0,5).map(st).join('')+`<div class="zone">${S.filter(s=>s[3]==='in'||s[3]==='set').map(st).join('')}</div>`+S.slice(11).map(st).join('');
 const card=document.getElementById('card');
-const show=i=>{const s=S[+i];card.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${s[0]}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${s[0]} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+const show=i=>{if(window.rowSync)rowSync(String(i));const s=S[+i];card.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${s[0]}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${s[0]} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.dataset.i)});
 show(9);
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
@@ -414,5 +415,6 @@ for(const id of Object.keys(NM)){const z=document.getElementById(id);if(!z)conti
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
 <script>{const b=document.getElementById('loopex');if(b)b.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;b.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.lx').forEach(p=>p.hidden=p.id!=='lx-'+t.dataset.x)});}</script>
-<script src="../../assets/search.js?v=21"></script>
+<script src="../../assets/search.js?v=22"></script>
+<script>window.addEventListener("load",function(){rowKeys({"#logicRows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]})})</script>
 </body></html>

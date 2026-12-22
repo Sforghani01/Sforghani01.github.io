@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏎️ OSI Car Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="The OSI model explained as a Formula One car, layer by layer: what each layer does, the attack that hits it and the defense, plus how the 7 layers fold into the 4-layer TCP/IP model.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a;--ok:#6fd49a;--red:#f08a7a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:78ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:18px;text-decoration:none}
+.back:hover{text-decoration:underline}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* labeled pictures */
+.hz{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px}
+.hz .pic{align-self:start;background:#0f1a2b;border:1px solid #2c3746;border-radius:10px;overflow:hidden}
+.hz svg{display:block;width:100%;height:auto}
+.hz .pin{cursor:pointer}.hz .pin circle{fill:#f0c46a;stroke:#141821;stroke-width:3}.hz .pin text{font:700 14px Calibri,Carlito,"Segoe UI",system-ui,sans-serif;fill:#141821;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hz .pin.on circle{fill:#4fc3b5;stroke:#fff}
+.hz ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:800px){.hz ol{grid-template-columns:minmax(0,1fr)}}
+.hz li button{width:100%;text-align:left;background:#1d2532;border:1px solid #2c3746;border-radius:8px;color:#e8edf4;font:inherit;font-size:19px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
+.hz li button .no{background:#f0c46a;color:#141821;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.hz li button b{display:block}.hz li button span.m{color:#9fb0c4}
+.hz li button.on{border-color:#4fc3b5;background:#1f3b44}.hz li button.on .no{background:#4fc3b5}
+.hz li button:focus-visible{outline:2px solid #7fb2e5;outline-offset:2px}
+.hz h2{grid-column:1/-1;margin:0;font-size:20px}
+@media(max-width:760px){.hz{grid-template-columns:minmax(0,1fr)}.hz ol{max-height:none}}
+
+/* route */
+.route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.hook{font-size:17px;font-weight:600;margin:0 0 12px}
+.hook b{color:var(--teal)}
+.track{display:flex;flex-wrap:wrap;gap:8px}
+.zone{display:flex;flex-wrap:wrap;gap:8px;border:2px dashed var(--amb);border-radius:10px;padding:22px 8px 8px;position:relative;flex:1 1 420px}
+.zone::before{content:"🔁 for each car that's beeping";position:absolute;top:2px;left:10px;font-size:16px;color:var(--amb);font-weight:600}
+.st{flex:1 1 92px;min-height:76px;background:var(--pan2);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;color:var(--ink);font:inherit;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.st .n{font-size:16px;color:var(--mut)}.st .w{font-weight:700}
+.st.set{border-top-color:var(--amb);border-style:dashed}.st.set .w::after{content:" ⬆️ sits at top";font-size:12px;color:var(--amb);display:block}
+.st.catch{border-top-color:var(--red)}.st.close{border-top-color:var(--ok)}.st.story{border-top-color:var(--mut)}
+.st:hover{background:#28344a}
+.st:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.st[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#11161f;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card .home{font-size:18px;color:var(--teal);margin:0 0 10px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:0;font-style:italic}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.st{flex-basis:30%}}
+
+/* tabs + tables */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--mut);font-size:18px;margin:10px 0 0}
+.tree{background:#121820;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.7}
+.tree .l2{padding-left:22px;border-left:2px dashed var(--amb);margin-left:6px}.tree .l3{padding-left:22px;border-left:2px dashed var(--blue2);margin-left:6px}
+.tree .tag{color:var(--mut);font-size:17px}
+.zone.box::before{content:"📦 Box loop (outer): for each box"}
+.zone.fruit{border-color:var(--blue2);flex:1 1 100%}
+.zone.fruit::before{content:"🍎 Fruit loop (inner): for each fruit in this box";color:var(--blue2)}
+.nesthouse{margin:0 0 22px}
+.part{font-size:26px;margin:8px 0 14px}.part span{color:var(--mut);font-weight:400;font-size:20px}.part.p2{margin-top:34px;padding-top:22px;border-top:3px solid var(--line)}
+.tabgrp{width:100%;font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:700}.tabgrp.l2{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.tabgrp span{color:var(--mut);font-weight:400;font-size:18px}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:18px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+#p-why tbody{counter-reset:q}#p-why tbody tr{counter-increment:q}#p-why tbody td:nth-child(2)::before{content:counter(q) ". ";font-weight:700}
+.tabs.parts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px;padding:0 0 14px;border-bottom:4px solid var(--amb)}.tabs.parts .tab{flex:1 1 260px;font-size:24px;font-weight:700;padding:18px 22px;border:3px solid var(--amb);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.35)}.tabs.parts .tab:hover{background:#2a3445}.tabs.parts .tab[aria-selected=true]{background:var(--amb);color:#141821;box-shadow:0 0 0 3px rgba(240,196,106,.35)}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
+<h1>🏎️ OSI Car Analogy</h1>
+<div class="ana-switch" style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 18px"><span style="font-weight:700;font-size:18px;align-self:center">🔀 Pick a version:</span><a href="../osi-house/" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;color:inherit">🏢 Building version ➡️</a><span aria-current="page" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;background:#7fb2e5;color:#0b1220">🏎️ Car version ✅ You're here</span></div>
+<p class="sub">🏎️ The OSI (Open Systems Interconnection) model as an F1 car: 🔌 tyres and wiring at the bottom, 📦 the pit crew in the middle, 🧑‍💼 the driver at the top. Each layer has its own attack, so each needs its own defense.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../../study/troubleshooting/topic.html?t=dns" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🧭 DNS ➡️</a><a href="../../study/troubleshooting/topic.html?t=tls" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">📜 TLS ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">📚 Cheat sheet:</span><a href="../../cheatsheets/osi/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🌐 OSI + ports ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🗺️ Diagrams:</span><a href="../diagrams/topic.html?t=net" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🌐 Network fundamentals ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🔐 App attacks:</span><a href="../../cheatsheets/owasp/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔐 OWASP Top 10 ➡️</a></div>
+<p style="color:var(--mut);margin:0 0 18px">🖼️ Tap a number on the car or a layer on the route: both light up together. ⚔️ The Attacks tab shows what hits each layer; 🔁 TCP/IP shows the 4-layer version.</p>
+<div id="hzslot"></div><script src="car-pic.js?v=1"></script>
+<section class="route" aria-label="The 7 OSI layers, top to bottom">
+<p class="hook">🧠 Top to bottom: <b>All People Seem To Need Data Processing</b> = Application · Presentation · Session · Transport · Network · Data Link · Physical</p>
+<div class="track" id="track"></div>
+<div class="card" id="card"></div>
+</section>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="map" aria-selected="true">🗺️ Car map</button>
+<button class="tab" role="tab" data-p="ts" aria-selected="false">⚔️ Attacks by layer</button>
+<button class="tab" role="tab" data-p="tcp" aria-selected="false">🔁 TCP/IP (4 layers)</button>
+<button class="tab" role="tab" data-p="say" aria-selected="false">🎤 Say it</button>
+</div>
+<div class="pane" id="p-map">
+<h2>🗺️ Car map: one layer per part</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧱 Layer</th><th>🏎️ In the car</th><th>💻 In networking</th></tr></thead><tbody><tr><td>7 🧑‍💼 Application</td><td>The driver and the steering-wheel buttons: what the team actually uses</td><td>The apps people use: web, email, DNS, APIs</td></tr><tr><td>6 🔐 Presentation</td><td>The team's radio codes: messages translated and scrambled so rivals can't read them</td><td>Encryption and formatting: TLS, encoding, compression</td></tr><tr><td>5 🤝 Session</td><td>The open radio channel between the driver and the pit wall for this race</td><td>Opening, keeping and closing a conversation: sessions, tokens</td></tr><tr><td>4 📦 Transport</td><td>The pit crew: parts delivered in numbered order, each to the right station (port)</td><td>TCP / UDP and ports</td></tr><tr><td>3 🗺️ Network</td><td>The race route and the car's number: how the team finds the car on the track</td><td>IP addresses and routing</td></tr><tr><td>2 🔗 Data Link</td><td>The car's wiring (CAN bus): each part has a label so messages reach the right part</td><td>MAC addresses, switches, VLANs, ARP</td></tr><tr><td>1 🔌 Physical</td><td>The cables, sensors and tyres on the tarmac: the raw physical stuff</td><td>Cables, fiber, Wi-Fi radio</td></tr></tbody></table></div>
+</div>
+<div class="pane" id="p-ts" hidden>
+<h2>⚔️ Attacks by layer</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🧱 Layer</th><th>🏎️ In the car</th><th>⚔️ Real attack</th><th>🛡️ Defense</th></tr></thead><tbody><tr><td>7 🧑‍💼 Application</td><td>A fake team message tells the driver to pit now</td><td>Phishing, SQL injection, XSS (the OWASP Top 10 lives here)</td><td>WAF, input checks, MFA, training</td></tr><tr><td>6 🔐 Presentation</td><td>A rival forces the radio to drop its code and talk in the clear</td><td>SSL stripping, weak ciphers</td><td>TLS 1.2 / 1.3, HSTS, strong ciphers</td></tr><tr><td>5 🤝 Session</td><td>A rival takes over the open radio channel mid-race</td><td>Session hijacking, cookie theft</td><td>Short timeouts, secure cookies, re-authentication</td></tr><tr><td>4 📦 Transport</td><td>The pit lane gets flooded with fake pit-stop calls</td><td>SYN flood, port scans</td><td>Firewall, rate limits, IDS / IPS</td></tr><tr><td>3 🗺️ Network</td><td>A rival car copies your car number, or jams the track with traffic</td><td>IP spoofing, DDoS</td><td>ACLs, segmentation, anti-spoofing, DDoS protection</td></tr><tr><td>2 🔗 Data Link</td><td>A fake part on the CAN bus pretends to be the brake unit</td><td>ARP poisoning, MAC spoofing</td><td>Port security, 802.1X, dynamic ARP inspection</td></tr><tr><td>1 🔌 Physical</td><td>Someone cuts a sensor cable or tampers with the car in the garage</td><td>Wiretapping, tampering, cable cuts</td><td>Locked garages, CCTV, tamper seals</td></tr></tbody></table></div>
+</div>
+<div class="pane" id="p-tcp" hidden>
+<h2>🔁 TCP/IP: the same thing in 4 layers</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🌐 TCP/IP layer</th><th>🧱 OSI layers</th><th>📡 What lives here</th><th>🏎️ In the car</th></tr></thead><tbody><tr><td>🌐 Application</td><td>7 Application · 6 Presentation · 5 Session</td><td>HTTP, DNS, TLS, SSH, email</td><td>The driver, the radio code and the radio channel</td></tr><tr><td>📦 Transport</td><td>4 Transport</td><td>TCP, UDP, ports</td><td>The pit crew</td></tr><tr><td>🗺️ Internet</td><td>3 Network</td><td>IP, ICMP, routing</td><td>The race route and car number</td></tr><tr><td>🔌 Network access (Link)</td><td>2 Data Link · 1 Physical</td><td>Ethernet, Wi-Fi, MAC, cables</td><td>The car's wiring, cables and tyres</td></tr></tbody></table></div>
+</div>
+<div class="pane" id="p-say" hidden>
+<h2>🎤 Say it</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>❓ If they ask</th><th>💬 What to say</th></tr></thead><tbody><tr><td>🧱 What is the OSI model?</td><td>"Seven layers that describe how data moves, from the cable up to the app. In the car, it's the tyres and wiring at the bottom, the pit crew in the middle and the driver at the top."</td></tr><tr><td>🔁 OSI vs TCP/IP?</td><td>"TCP/IP is what the internet really runs on: four layers. The top three OSI layers fold into Application, and the bottom two into Network access."</td></tr><tr><td>⚔️ Why attacks by layer?</td><td>"Each layer has its own attacks, so each needs its own defense: from locked garages at the bottom to MFA and a WAF at the top."</td></tr></tbody></table></div>
+</div>
+<script src="../../assets/row-sync.js?v=1"></script>
+<script>{
+const S=[["0", "🧑‍💼", "Layer 7: Application", "", "", "The driver and the steering-wheel buttons: what the team actually uses", "The apps people use: web, email, DNS, APIs", "\"Layer 7 is the app people use.\""], ["1", "🔐", "Layer 6: Presentation", "", "", "The team's radio codes: messages translated and scrambled so rivals can't read them", "Encryption and formatting: TLS, encoding, compression", "\"Layer 6 is the code book: TLS keeps it private.\""], ["2", "🤝", "Layer 5: Session", "", "", "The open radio channel between the driver and the pit wall for this race", "Opening, keeping and closing a conversation: sessions, tokens", "\"Layer 5 keeps the conversation open.\""], ["3", "📦", "Layer 4: Transport", "", "", "The pit crew: parts delivered in numbered order, each to the right station (port)", "TCP / UDP and ports", "\"Layer 4 is the port: is the right station open?\""], ["4", "🗺️", "Layer 3: Network", "", "", "The race route and the car's number: how the team finds the car on the track", "IP addresses and routing", "\"Layer 3 is the address and the route.\""], ["5", "🔗", "Layer 2: Data Link", "", "", "The car's wiring (CAN bus): each part has a label so messages reach the right part", "MAC addresses, switches, VLANs, ARP", "\"Layer 2 delivers inside the local network.\""], ["6", "🔌", "Layer 1: Physical", "", "", "The cables, sensors and tyres on the tarmac: the raw physical stuff", "Cables, fiber, Wi-Fi radio", "\"Layer 1 is the physical stuff: is it plugged in?\""]];
+const st=s=>`<button class="st ${s[3]}" data-i="${s[0]}" aria-pressed="false"><span class="n">${7-s[0]} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
+const tr=document.getElementById('track');tr.innerHTML=S.map(st).join('');
+const card=document.getElementById('card');
+const show=i=>{const s=S[+i];card.innerHTML=`<div><h3>${s[1]} ${s[2]}</h3><p class="home">🏎️ ${s[5]}</p><p class="say">💬 ${s[7]}</p></div><dl><dt>💻 In networking</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)));if(window.rowSync)rowSync(String(i));if(window.osiOn)osiOn(String(i))};
+tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.dataset.i)});
+show(0);
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+rowKeys({"#p-map tbody": ["0", "1", "2", "3", "4", "5", "6"], "#p-ts tbody": ["0", "1", "2", "3", "4", "5", "6"], "#p-tcp tbody": ["0 1 2", "3", "4", "5 6"]});
+const tb=document.getElementById('tabs');tb.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tb.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
+}</script>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+<script src="../../assets/study-check.js"></script>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+<script src="../../assets/search.js?v=22"></script>
+</body></html>

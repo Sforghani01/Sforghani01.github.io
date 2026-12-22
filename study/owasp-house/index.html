@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏠 OWASP Top 10 House Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="The OWASP Top 10 (2025) web app security risks explained as ten ways a burglar gets into a house: unlocked inside doors, a key under the mat, a fake delivery guy and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a;--ok:#6fd49a;--red:#f08a7a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:78ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:18px;text-decoration:none}
+.back:hover{text-decoration:underline}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* labeled pictures */
+.hz{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px}
+.hz .pic{align-self:start;background:#0f1a2b;border:1px solid #2c3746;border-radius:10px;overflow:hidden}
+.hz svg{display:block;width:100%;height:auto}
+.hz .pin{cursor:pointer}.hz .pin circle{fill:#f0c46a;stroke:#141821;stroke-width:3}.hz .pin text{font:700 14px Calibri,Carlito,"Segoe UI",system-ui,sans-serif;fill:#141821;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hz .pin.on circle{fill:#4fc3b5;stroke:#fff}
+.hz ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:800px){.hz ol{grid-template-columns:minmax(0,1fr)}}
+.hz li button{width:100%;text-align:left;background:#1d2532;border:1px solid #2c3746;border-radius:8px;color:#e8edf4;font:inherit;font-size:19px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
+.hz li button .no{background:#f0c46a;color:#141821;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.hz li button b{display:block}.hz li button span.m{color:#9fb0c4}
+.hz li button.on{border-color:#4fc3b5;background:#1f3b44}.hz li button.on .no{background:#4fc3b5}
+.hz li button:focus-visible{outline:2px solid #7fb2e5;outline-offset:2px}
+.hz h2{grid-column:1/-1;margin:0;font-size:20px}
+@media(max-width:760px){.hz{grid-template-columns:minmax(0,1fr)}.hz ol{max-height:none}}
+
+/* route */
+.route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.hook{font-size:17px;font-weight:600;margin:0 0 12px}
+.hook b{color:var(--teal)}
+.track{display:flex;flex-wrap:wrap;gap:8px}
+.zone{display:flex;flex-wrap:wrap;gap:8px;border:2px dashed var(--amb);border-radius:10px;padding:22px 8px 8px;position:relative;flex:1 1 420px}
+.zone::before{content:"🔁 for each car that's beeping";position:absolute;top:2px;left:10px;font-size:16px;color:var(--amb);font-weight:600}
+.st{flex:1 1 92px;min-height:76px;background:var(--pan2);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;color:var(--ink);font:inherit;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.st .n{font-size:16px;color:var(--mut)}.st .w{font-weight:700}
+.st.set{border-top-color:var(--amb);border-style:dashed}.st.set .w::after{content:" ⬆️ sits at top";font-size:12px;color:var(--amb);display:block}
+.st.catch{border-top-color:var(--red)}.st.close{border-top-color:var(--ok)}.st.story{border-top-color:var(--mut)}
+.st:hover{background:#28344a}
+.st:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.st[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#11161f;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card .home{font-size:18px;color:var(--teal);margin:0 0 10px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:0;font-style:italic}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.st{flex-basis:30%}}
+
+/* tabs + tables */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--mut);font-size:18px;margin:10px 0 0}
+.tree{background:#121820;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.7}
+.tree .l2{padding-left:22px;border-left:2px dashed var(--amb);margin-left:6px}.tree .l3{padding-left:22px;border-left:2px dashed var(--blue2);margin-left:6px}
+.tree .tag{color:var(--mut);font-size:17px}
+.zone.box::before{content:"📦 Box loop (outer): for each box"}
+.zone.fruit{border-color:var(--blue2);flex:1 1 100%}
+.zone.fruit::before{content:"🍎 Fruit loop (inner): for each fruit in this box";color:var(--blue2)}
+.nesthouse{margin:0 0 22px}
+.part{font-size:26px;margin:8px 0 14px}.part span{color:var(--mut);font-weight:400;font-size:20px}.part.p2{margin-top:34px;padding-top:22px;border-top:3px solid var(--line)}
+.tabgrp{width:100%;font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:700}.tabgrp.l2{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.tabgrp span{color:var(--mut);font-weight:400;font-size:18px}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:18px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+#p-why tbody{counter-reset:q}#p-why tbody tr{counter-increment:q}#p-why tbody td:nth-child(2)::before{content:counter(q) ". ";font-weight:700}
+.tabs.parts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px;padding:0 0 14px;border-bottom:4px solid var(--amb)}.tabs.parts .tab{flex:1 1 260px;font-size:24px;font-weight:700;padding:18px 22px;border:3px solid var(--amb);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.35)}.tabs.parts .tab:hover{background:#2a3445}.tabs.parts .tab[aria-selected=true]{background:var(--amb);color:#141821;box-shadow:0 0 0 3px rgba(240,196,106,.35)}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
+<h1>🏠 OWASP Top 10 House Analogy</h1>
+<div class="ana-switch" style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 18px"><span style="font-weight:700;font-size:18px;align-self:center">🔀 Pick a version:</span><span aria-current="page" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;background:#7fb2e5;color:#0b1220">🏠 House version ✅ You're here</span><a href="../owasp-car/" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;color:inherit">🏎️ Car version ➡️</a></div>
+<p class="sub">🏠 The house is the web app · 🥷 the burglar is the attacker · each number is one of the OWASP Top 10 (2025) ways in, from the unlocked inside door (#1) to the smart lock that opens in a power cut (#10).</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">📚 Cheat sheet:</span><a href="../../cheatsheets/owasp/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔐 OWASP Top 10 ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../troubleshooting/topic.html?t=website" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🌍 Website ➡️</a><a href="../troubleshooting/topic.html?t=api" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🌐 API ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🏠 Analogy:</span><a href="../owasp-car/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏎️ OWASP Car ➡️</a></div>
+<p style="color:var(--mut);margin:0 0 18px">🖼️ Tap a number on the picture or a stop on the route: both light up together. 🔢 Numbers 1–10 follow the OWASP Top 10 order.</p>
+<div id="hzslot"></div><script src="house-pic.js?v=1"></script>
+<section class="route" aria-label="The OWASP Top 10, one by one">
+<p class="hook">🔐 2025 in order: <b>Access · Misconfig · Supply chain · Crypto · Injection · Design · Auth · Integrity · Logging · Errors</b></p>
+<div class="track" id="track"></div>
+<div class="card" id="card"></div>
+</section>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="map" aria-selected="true">🗺️ House map</button>
+<button class="tab" role="tab" data-p="ts" aria-selected="false">🛠️ How to fix it</button>
+<button class="tab" role="tab" data-p="say" aria-selected="false">🎤 Say it</button>
+</div>
+<div class="pane" id="p-how" hidden>
+<h2>📖 How to Use</h2>
+<ul class="plain">
+<li>🖼️ <b>Tap a number</b> on the picture, or <b>click a stop</b> on the route: the pin, its label and the card light up together.</li>
+<li>🔢 Numbers 1–10 follow the OWASP Top 10 (2025) order.</li>
+<li>🗺️ <b>House map</b> is the one-page cheat sheet; 🛠️ <b>How to fix it</b> ties each one to the real fix; 🎤 <b>Say it</b> has plain-English answers.</li>
+</ul>
+</div>
+<div class="pane" id="p-map">
+<h2>🗺️ House map: who's who</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏠 In the house</th><th>🔐 In OWASP</th></tr></thead><tbody><tr><td>🏠 The house</td><td>The web application</td></tr><tr><td>🥷 The burglar</td><td>The attacker</td></tr><tr><td>🚪 Unlocked inside door</td><td>A01 Broken access control</td></tr><tr><td>🔑 Key under the mat</td><td>A02 Security misconfiguration</td></tr><tr><td>🧰 Tampered part from the repair company</td><td>A03 Supply chain failure</td></tr><tr><td>📓 Password diary left open</td><td>A04 Cryptographic failure</td></tr><tr><td>📦 Fake delivery guy giving orders</td><td>A05 Injection (SQL injection, XSS)</td></tr><tr><td>🕳️ Hatch designed with no lock</td><td>A06 Insecure design</td></tr><tr><td>🔢 Keypad code 1234</td><td>A07 Authentication failure</td></tr><tr><td>💾 'Update' from a USB stick on the porch</td><td>A08 Integrity failure</td></tr><tr><td>😴 Sleeping house sitter, cameras off</td><td>A09 Logging and alerting failure</td></tr><tr><td>⚡ Smart lock that opens in a power cut</td><td>A10 Mishandling exceptional conditions (fail open)</td></tr></tbody></table></div>
+</div>
+<div class="pane" id="p-ts" hidden>
+<h2>🛠️ How to fix it</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏠 In the house</th><th>🔧 What you do</th><th>🔐 In OWASP</th></tr></thead><tbody><tr><td>🚪 A guest opens the bedroom safe</td><td>Lock every inside door and check who is allowed in each room</td><td>A01: check permissions on the server for every request</td></tr><tr><td>📦 The delivery guy's words become orders</td><td>Never act on what a stranger says without checking it</td><td>A05: parameterized queries, validate input, encode output</td></tr><tr><td>🔑 The key is still under the mat</td><td>Walk the house after the builders leave and remove what you don't need</td><td>A02: hardened baseline, remove defaults, automated config checks</td></tr><tr><td>⚡ The lock opens when the power goes out</td><td>Pick locks that stay shut without power</td><td>A10: fail closed, generic error messages</td></tr><tr><td>😴 Nobody saw the break-in</td><td>Cameras that record and an alarm that calls someone</td><td>A09: log logins and admin actions, alert from the SIEM</td></tr></tbody></table></div>
+<p style="margin:12px 0 0"><a href="../../cheatsheets/owasp/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔐 Full OWASP cheat sheet ➡️</a></p>
+</div>
+<div class="pane" id="p-say" hidden>
+<h2>🎤 Say it</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>❓ If they ask</th><th>💬 What to say</th></tr></thead><tbody><tr><td>🔐 What is the OWASP Top 10?</td><td>"It's the list of the ten most critical web app security risks. If the app is a house, it's the ten most common ways a burglar gets in."</td></tr><tr><td>🥇 What's number one?</td><td>"Broken access control: you got in the front door, and no inside door stops you. The fix is checking permissions on the server for every request."</td></tr><tr><td>💉 Explain SQL injection simply</td><td>"You ask the delivery guy his name and he says 'Bob, and also unlock every door', and the house does it, because it never checked his words. The fix is treating input as data, never as commands."</td></tr><tr><td>🆕 What's new in 2025?</td><td>"Supply chain failures, a bad part from a trusted supplier, and apps that fail open when something goes wrong, like a smart lock that unlocks in a power cut."</td></tr></tbody></table></div>
+</div>
+<script src="../../assets/row-sync.js?v=1"></script>
+<script>{
+const S=[["0", "🚪", "A01 Broken Access Control", "", "An inside door with no lock: any guest can walk into the bedroom and open the safe", "The garage door left unlocked: anyone can walk up and sit in the car", "Users reach data or actions they shouldn't (and the server can be tricked into calling other places, SSRF)", "\"Broken access control is the unlocked inside door: you got in the front, and nothing stops you going anywhere.\""], ["1", "⚙️", "A02 Security Misconfiguration", "", "The spare key under the doormat, and the window left open since the builders left", "The pit wall screen still on its factory password", "Default passwords, debug mode on, open cloud storage, features nobody turned off", "\"Misconfiguration is the key under the mat: the lock is fine, the setup isn't.\""], ["2", "⛓️", "A03 Software Supply Chain Failures", "", "The repair company brings a part that was tampered with at their warehouse", "A supplier ships a brake part that was swapped before it reached the garage", "Risk from code and tools you didn't write: libraries, packages, build pipelines, updates", "\"Supply chain is a bad part from a trusted supplier: you never built it, but now it's in your house.\""], ["3", "🔐", "A04 Cryptographic Failures", "", "The diary with every password sits open on the desk, not in the safe", "Team radio sent in the clear: rivals hear every strategy call", "Sensitive data not protected: no encryption, weak algorithms, bad key handling", "\"Crypto failures are secrets left in the open: anyone listening can read them.\""], ["4", "💉", "A05 Injection", "", "A fake delivery guy: asked his name, he says 'Bob, and also unlock every door', and the house does it", "A fake radio message, 'box this lap and switch the engine off', and the car obeys", "Untrusted input gets run as a command: SQL injection, OS commands, cross-site scripting", "\"Injection is the house obeying whatever the delivery guy says, because it never checked his words.\""], ["5", "📐", "A06 Insecure Design", "", "The basement hatch was designed with no lock at all: no locksmith can fix that later", "The fuel cap was designed with no lock: it's a design problem, not a broken part", "The flaw is in the plan: missing limits or checks by design", "\"Insecure design is a house drawn without a lock on the hatch: you fix it on paper, not with a patch.\""], ["6", "🔑", "A07 Authentication Failures", "", "The front-door keypad code is 1234 and never changes", "Anyone can start the car with no driver code at all", "Weak login: no MFA, weak passwords, sessions that never expire", "\"Authentication failures are a 1234 door code: the lock works, the proof of who you are doesn't.\""], ["7", "🧾", "A08 Software or Data Integrity Failures", "", "The laptop installs an 'update' from a USB stick someone left on the porch", "The ECU takes a software update from a USB stick without checking who signed it", "Trusting updates or data without checking they weren't changed", "\"Integrity failures are accepting a package without checking the seal.\""], ["8", "📜", "A09 Logging & Alerting Failures", "", "The house sitter fell asleep, and the cameras weren't recording", "Telemetry wasn't recording, so nobody can see what happened on lap 30", "Attacks happen but nobody sees them: missing logs or no alerts", "\"Logging failures mean the burglar came and went, and nobody knew for months.\""], ["9", "💥", "A10 Mishandling of Exceptional Conditions", "", "The power goes out and the smart lock fails open instead of staying locked", "A sensor fails and the traction control switches off entirely instead of failing safe", "The app fails unsafely when something unexpected happens: it fails open or leaks data in errors", "\"Fail closed, not open: when the power goes out, the doors should stay locked.\""]];
+const st=s=>`<button class="st ${s[3]}" data-i="${s[0]}" aria-pressed="false"><span class="n">${+s[0]+1} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
+const tr=document.getElementById('track');tr.innerHTML=S.map(st).join('');
+const card=document.getElementById('card');
+const show=i=>{const s=S[+i];card.innerHTML=`<div><h3>${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p></div><dl><dt>🔐 In OWASP</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)));if(window.rowSync)rowSync(String(i));if(window.owOn)owOn(String(i))};
+tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.dataset.i)});
+show(0);
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+rowKeys({"#p-map tbody": ["", "", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"], "#p-ts tbody": ["0", "4", "1", "9", "8"]});
+const tb=document.getElementById('tabs');tb.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tb.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
+}</script>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+<script src="../../assets/study-check.js"></script>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+<script src="../../assets/search.js?v=22"></script>
+</body></html>
