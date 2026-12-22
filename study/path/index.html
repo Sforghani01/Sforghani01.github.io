@@ -106,7 +106,7 @@ function mark(w,raw){
 }
 function run(raw,push){
   raw=(raw||'').trim();if(!raw){clear();return}
-  const w=raw.toLowerCase().split(/\s+/).filter(Boolean);
+  const w=raw.toLowerCase().replace(/["“”']/g,' ').split(/\s+/).filter(Boolean);
   const best=T.map(t=>[score(t,w),t]).sort((a,b)=>b[0]-a[0])[0];
   if(best&&best[0]>0){track(best[1]);if(!best[1].t.toLowerCase().includes(raw.toLowerCase()))mark(w,raw)}else fallback(w,raw);
   if(push){const u=new URL(location.href);u.searchParams.set('q',raw);history.replaceState(null,'',u)}
@@ -115,7 +115,7 @@ const show=()=>{if(!out.firstElementChild)return;const m=out.querySelector('.ite
 document.getElementById('go').addEventListener('click',()=>{run(q.value,true);show()});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){run(q.value,true);show()}});
 document.addEventListener('click',e=>{const g=e.target.closest('.tgl');if(g){out.querySelectorAll('details.stage').forEach(x=>x.open=g.dataset.all==='1');return}
-  const b=e.target.closest('.chip');if(!b)return;if(b.classList.contains('on')&&b.closest('#chips')){clear();return}const t=T.find(x=>x.id===b.dataset.id);q.value=t.t.replace(/^\S+\s/,'');run(q.value,true);window.scrollTo({top:q.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
+  const b=e.target.closest('.chip');if(!b)return;if(ch.querySelector('.chip.on[data-id="'+b.dataset.id+'"]')){clear();return}const t=T.find(x=>x.id===b.dataset.id);q.value=t.t.replace(/^\S+\s/,'');run(q.value,true);window.scrollTo({top:q.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
 const p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run(p,false)}
 }
 </script>
@@ -128,5 +128,5 @@ it.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{it.style.o
 addEventListener('pageshow',()=>setTimeout(hl,350));}</script>
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../../assets/search.js?v=24"></script>
+<script src="../../assets/search.js?v=25"></script>
 </body></html>

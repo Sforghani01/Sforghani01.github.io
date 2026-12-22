@@ -34,9 +34,9 @@
   body.ss-off .ss-row{outline:none!important;animation:none}
   @keyframes ssflash{50%{outline-color:rgba(240,196,106,.15)}}
   .ss-path{flex-basis:100%;order:100;display:flex;justify-content:center;margin:0 0 4px}
-  .ss-path a{width:min(720px,100%);box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:999px;border:2px solid rgba(240,196,106,.7);background:rgba(240,196,106,.12);color:inherit!important;font-size:17px;font-weight:700;text-decoration:none!important;transition:background .15s,box-shadow .15s}
+  .ss-path a{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:2px solid rgba(240,196,106,.7);background:rgba(240,196,106,.12);color:inherit!important;font-size:15px;font-weight:700;text-decoration:none!important;transition:background .15s,box-shadow .15s}
   .ss-path a:hover{background:rgba(240,196,106,.22);box-shadow:0 0 0 4px rgba(240,196,106,.15)}
-  @media(max-width:600px){.ss-path a{font-size:15px;padding:10px 14px}}
+  @media(max-width:600px){.ss-path a{font-size:14px;padding:5px 12px}}
   .ss-homenote{margin:10px 0 0;font-size:14px;color:#f0c46a}
   @media(max-width:600px){.ss-box input{font-size:16px;padding:11px 14px 11px 40px}}`;
   document.head.appendChild(css);
