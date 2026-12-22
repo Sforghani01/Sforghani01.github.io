@@ -47,13 +47,15 @@ details.stage>summary .cnt{font-size:14px;font-weight:700;color:var(--mut);margi
 .items{padding:0 16px 10px}
 .item{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-top:1px solid #222c3a}.item input{width:20px;height:20px;margin-top:3px;flex:none}
 .item a{font-weight:700;font-size:17px}.item .why{color:var(--mut);font-size:15px}.item.done a{text-decoration:line-through;opacity:.6}
+.item.match{outline:2px solid #f0c46a;outline-offset:-2px;border-radius:10px;background:rgba(240,196,106,.10)}
+.mnote{margin:8px 0 4px;color:#f0c46a;font-weight:700}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}.prog{font-weight:700;margin-right:auto}.rel{margin:18px 0 0}.note{color:var(--mut)}
 </style>
 
 </head><body><div class="wrap">
 <nav class="crumbs"><a href="../../">⬅️ 🚀 Home</a></nav>
 <h1>🧭 Study Path</h1>
-<p class="sub">Type a topic, like <b>networking</b> or <b>SSO</b>, and get a study plan from this site, in order: 🧩 basics → 🏠 picture it → 🗺️ diagrams → 🛠️ troubleshoot → ⌨️ commands. Each step opens and closes; ✅ tick items off as you go, and your progress stays in this browser.</p>
+<p class="sub">Type a topic, like <b>networking</b> or <b>SSO</b>, and get a study plan from this site, in order: 🧩 basics → 🏠 picture it → 🗺️ diagrams → 🛠️ troubleshoot → ⌨️ commands. Click a topic again to clear it. Each step opens and closes; ✅ tick items off as you go, and your progress stays in this browser.</p>
 <div class="pbox"><input id="q" type="search" placeholder="🔍 Type a topic (e.g. networking, OT, SSO, cloud, OWASP)" aria-label="Topic"><button id="go">🧭 Build my path</button></div>
 <div class="chips" id="chips"></div>
 <div id="out"></div>
@@ -67,7 +69,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const store=k=>{try{return JSON.parse(localStorage.getItem('sp:'+k)||'{}')}catch(e){return{}}};
 const save=(k,v)=>{try{localStorage.setItem('sp:'+k,JSON.stringify(v))}catch(e){}};
 ch.innerHTML=T.map(t=>`<button class="chip" data-id="${t.id}">${t.t}</button>`).join('');
-const score=(t,w)=>{const s=(t.t+' '+t.k).toLowerCase();return w.reduce((n,x)=>n+(s.includes(x)?(t.k.split(' ').includes(x)?3:1):0),0)};
+const stem=x=>x.length>4?x.replace(/(es|s)$/,''):x;
+const score=(t,w)=>{const s=(t.t+' '+t.k).toLowerCase(),ks=t.k.toLowerCase().split(' ');return w.reduce((n,x)=>{const y=stem(x);return n+(s.includes(x)||s.includes(y)?(ks.includes(x)||ks.includes(y)?3:1):0)},0)};
 const bar=(n,d)=>`<div class="bar"><span class="prog" id="prog">${n?'✅ '+d+' of '+n+' done':''}</span><button class="tgl" data-all="1">➕ Open all</button><button class="tgl" data-all="0">➖ Close all</button></div>`;
 const stage=(st,inner,cnt,open)=>`<details class="stage"${open?' open':''}><summary><span>${st}</span><span class="cnt">${cnt}</span></summary><div class="items">${inner}</div></details>`;
 function track(t){
@@ -91,21 +94,39 @@ function fallback(w,raw){
    groups.map(([s,xs],i)=>stage(`${i+1}. ${s}`,xs.map(x=>`<div class="item"><div><a href="${R+esc(x.u)}">${esc(x.t)} ➡️</a><div class="why">${esc((x.d||'').slice(0,140))}</div></div></div>`).join(''),xs.length,i===0)).join('');
   ch.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));
 }
+function clear(){q.value='';out.innerHTML='';ch.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));const u=new URL(location.href);u.searchParams.delete('q');history.replaceState(null,'',u)}
+function mark(w,raw){
+  const ws=w.filter(x=>x.length>1).map(x=>[x,stem(x)]);
+  const its=[...out.querySelectorAll('.item')].filter(it=>{const s=it.textContent.toLowerCase();return ws.some(([x,y])=>s.includes(x)||s.includes(y))});
+  if(its.length)out.querySelectorAll('details.stage').forEach(g=>g.open=false);
+  its.forEach(it=>{it.classList.add('match');const g=it.closest('details');if(g)g.open=true});
+  const h=out.querySelector('h2');const n=document.createElement('p');n.className='mnote';
+  n.textContent=its.length?`🔍 ${its.length} ${its.length>1?'items match':'item matches'} “${raw}”, highlighted below`:`🔍 Nothing in this path names “${raw}” directly, but it's the closest path`;
+  h.after(n);
+}
 function run(raw,push){
-  raw=(raw||'').trim();if(!raw){out.innerHTML='';return}
+  raw=(raw||'').trim();if(!raw){clear();return}
   const w=raw.toLowerCase().split(/\s+/).filter(Boolean);
   const best=T.map(t=>[score(t,w),t]).sort((a,b)=>b[0]-a[0])[0];
-  if(best&&best[0]>0)track(best[1]);else fallback(w,raw);
+  if(best&&best[0]>0){track(best[1]);if(!best[1].t.toLowerCase().includes(raw.toLowerCase()))mark(w,raw)}else fallback(w,raw);
   if(push){const u=new URL(location.href);u.searchParams.set('q',raw);history.replaceState(null,'',u)}
 }
-document.getElementById('go').addEventListener('click',()=>run(q.value,true));
-q.addEventListener('keydown',e=>{if(e.key==='Enter')run(q.value,true)});
+const show=()=>{if(!out.firstElementChild)return;const m=out.querySelector('.item.match');setTimeout(()=>m?m.scrollIntoView({block:'center',behavior:'smooth'}):out.scrollIntoView({block:'start',behavior:'smooth'}),60)};
+document.getElementById('go').addEventListener('click',()=>{run(q.value,true);show()});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){run(q.value,true);show()}});
 document.addEventListener('click',e=>{const g=e.target.closest('.tgl');if(g){out.querySelectorAll('details.stage').forEach(x=>x.open=g.dataset.all==='1');return}
-  const b=e.target.closest('.chip');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);q.value=t.t.replace(/^\S+\s/,'');run(q.value,true);window.scrollTo({top:q.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
+  const b=e.target.closest('.chip');if(!b)return;if(b.classList.contains('on')&&b.closest('#chips')){clear();return}const t=T.find(x=>x.id===b.dataset.id);q.value=t.t.replace(/^\S+\s/,'');run(q.value,true);window.scrollTo({top:q.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
 const p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run(p,false)}
 }
 </script>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('.item a');if(!a)return;try{const u=new URL(a.href);sessionStorage.setItem('spBack',JSON.stringify({to:u.pathname.replace(/index\.html$/,'')+u.search,from:location.href}));sessionStorage.setItem('spLast',JSON.stringify({href:a.href,page:location.href}))}catch(x){}},true);</script>
+<script>{const hl=()=>{let l;try{l=JSON.parse(sessionStorage.getItem('spLast')||'null')}catch(e){}if(!l)return;
+const a=[...document.querySelectorAll('.item a')].find(x=>x.href===l.href);if(!a)return;
+const it=a.closest('.item');for(let g=it.closest('details');g;g=g.parentElement&&g.parentElement.closest('details'))g.open=true;
+it.style.transition='outline-color 1s';it.style.outline='3px solid #f0c46a';it.style.outlineOffset='3px';it.style.borderRadius='10px';
+it.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{it.style.outlineColor='transparent'},6000);setTimeout(()=>{it.style.outline=''},7100);sessionStorage.removeItem('spLast')};
+addEventListener('pageshow',()=>setTimeout(hl,350));}</script>
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../../assets/search.js?v=22"></script>
+<script src="../../assets/search.js?v=24"></script>
 </body></html>

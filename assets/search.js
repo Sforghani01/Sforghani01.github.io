@@ -33,6 +33,10 @@
   body.ss-off mark.ss-hit{background:none;box-shadow:none;color:inherit;padding:0}
   body.ss-off .ss-row{outline:none!important;animation:none}
   @keyframes ssflash{50%{outline-color:rgba(240,196,106,.15)}}
+  .ss-path{flex-basis:100%;order:100;display:flex;justify-content:center;margin:0 0 4px}
+  .ss-path a{width:min(720px,100%);box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:999px;border:2px solid rgba(240,196,106,.7);background:rgba(240,196,106,.12);color:inherit!important;font-size:17px;font-weight:700;text-decoration:none!important;transition:background .15s,box-shadow .15s}
+  .ss-path a:hover{background:rgba(240,196,106,.22);box-shadow:0 0 0 4px rgba(240,196,106,.15)}
+  @media(max-width:600px){.ss-path a{font-size:15px;padding:10px 14px}}
   .ss-homenote{margin:10px 0 0;font-size:14px;color:#f0c46a}
   @media(max-width:600px){.ss-box input{font-size:16px;padding:11px 14px 11px 40px}}`;
   document.head.appendChild(css);
@@ -40,6 +44,7 @@
   const box=document.createElement('div');box.className='ss-box';
   box.innerHTML='<div class="ss-in"><span class="ss-i">🔍</span><input type="search" placeholder="Search the whole site… use &quot;quotes&quot; for exact words  ( / )" aria-label="Search the whole site" autocomplete="off"></div>';
   nav.appendChild(box);
+  if(!/\/study\/path\/?(index\.html)?$/.test(location.pathname)){const sp=document.createElement('div');sp.className='ss-path';sp.innerHTML='<a href="'+root+'study/path/">🧭 Study Path: pick a topic, get your pages in study order ➡️</a>';nav.appendChild(sp)}
   const inp=box.querySelector('input');
   const panel=document.createElement('div');panel.className='ss-panel';document.body.appendChild(panel);
 
@@ -204,6 +209,21 @@
   }
   if(document.readyState==='complete')setTimeout(jump,300);else addEventListener('load',()=>setTimeout(jump,300));
   addEventListener('hashchange',jump);
+})();
+
+/* 🧭 Came here from the Study Path: the back link goes back to the Study Path */
+(function(){
+  let b;try{b=JSON.parse(sessionStorage.getItem('spBack')||'null')}catch(e){}
+  if(!b||!b.to||!b.from)return;
+  const here=location.pathname.replace(/index\.html$/,'')+location.search;
+  if(here!==b.to){if(!/\/study\/path\/$/.test(location.pathname))sessionStorage.removeItem('spBack');return}
+  const run=()=>{
+    const mk=()=>{const a=document.createElement('a');a.href=b.from;a.textContent='⬅️ 🧭 Back to Study Path';a.className='sp-back';return a};
+    const backs=[...document.querySelectorAll('a')].filter(a=>/Back to/i.test(a.textContent)&&!a.closest('#track,.ss-panel'));
+    if(backs.length)backs.forEach(a=>{const n=mk();n.className=a.className||'';a.replaceWith(n)});
+    else{const c=document.querySelector('nav.crumbs');if(c)c.prepend(mk())}
+  };
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else run();
 })();
 
 /* ↩️ Back to the homepage: open the section, scroll to the card you came from, outline it, then fade */
