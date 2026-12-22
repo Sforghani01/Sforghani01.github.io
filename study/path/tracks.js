@@ -12,7 +12,7 @@ window.TRACKS=[
  ["🧩 1. Learn the basics",[["🏭 OT / IoT cheat sheet: OT Basics","cheatsheets/ot-iot/#tab=🏭 OT Basics","PLC, HMI, SCADA, historian, Purdue"],["🏢 OT / IoT cheat sheet: Purdue Model","cheatsheets/ot-iot/#tab=🏢 Purdue Model","Levels 0–5 and the DMZ"],["📡 OT / IoT cheat sheet: Protocols","cheatsheets/ot-iot/#tab=📡 OT + IoT Protocols","Modbus, DNP3, S7, MQTT and their ports"]]],
  ["🏠 2. Picture it",[["🏠 OT / IoT House analogy","study/ot-house/","The Purdue levels as floors of a house"],["🏎️ OT / IoT Car analogy","study/ot-car/","The same levels as an F1 car"]]],
  ["🗺️ 3. See the diagrams",[["🏭 OT and IoT networks","study/diagrams/topic.html?t=ot","Purdue, IT vs OT, passive monitoring, securing OT"]]],
- ["🛠️ 4. Troubleshoot it",[["🏭 Network + OT / IoT","study/troubleshooting/topic.html?t=ot-network","Device unreachable, slow or dropping"]]],
+ ["🛠️ 4. Troubleshoot it",[["🛠️ OT / IoT cheat sheet: Troubleshooting","cheatsheets/ot-iot/#tab=🛠️ Troubleshooting","Symptom → check first → likely fix, on one page"],["🏭 Network + OT / IoT","study/troubleshooting/topic.html?t=ot-network","Device unreachable, slow or dropping"]]],
  ["🛡️ 5. Secure it",[["📶 IoT Devices + Risks","cheatsheets/ot-iot/#tab=📶 IoT Devices + Risks","Cameras, badge readers, BMS"],["🛡️ OT Security","cheatsheets/ot-iot/#tab=🛡️ OT Security","Inventory, segment, monitor, remote access"]]]],
  rel:["networking","security"]},
 {id:"security",t:"🛡️ Security fundamentals",k:"security cyber fundamentals cia attack threat vulnerability risk mitre att&ck owasp phishing malware ransomware",
@@ -20,7 +20,8 @@ window.TRACKS=[
  ["🧩 1. Learn the basics",[["🛡️ Security fundamentals diagrams","study/diagrams/topic.html?t=fund","Terms, attacks and testing, under the hood"],["🧱 Controls, frameworks and governance","study/diagrams/topic.html?t=gov","NIST, ISO, controls"]]],
  ["🏠 2. Picture it",[["🏠 MITRE ATT&CK House","study/mitre-house/","The 14 tactics as a burglary"],["🏎️ MITRE ATT&CK Car","study/mitre-car/","The same tactics as an F1 car"],["🏠 OWASP Top 10 House","study/owasp-house/","Ten ways a burglar gets in"],["🏢 OSI Building: Attacks by floor","study/osi-house/","Which attack hits which layer"]]],
  ["📚 3. Cheat sheets",[["🛡️ MITRE ATT&CK cheat sheet","cheatsheets/mitre/","Tactics and techniques"],["🔐 OWASP Top 10 cheat sheet","cheatsheets/owasp/","The 2025 web app risks"]]],
- ["🗺️ 4. See the diagrams",[["🧰 Security tools","study/diagrams/topic.html?t=tools","Which tool does what"],["🚨 SOC, SIEM and SOAR","study/diagrams/topic.html?t=soc","How alerts become action"],["🤖 AI in security","study/diagrams/topic.html?t=ai","Where AI helps and where it hurts"]]]],
+ ["🗺️ 4. See the diagrams",[["🧰 Security tools","study/diagrams/topic.html?t=tools","Which tool does what"],["🚨 SOC, SIEM and SOAR","study/diagrams/topic.html?t=soc","How alerts become action"],["🤖 AI in security","study/diagrams/topic.html?t=ai","Where AI helps and where it hurts"]]],
+ ["🛠️ 5. Troubleshoot it",[["👑 Master troubleshooting flow","study/troubleshooting/","The one flow for any security tool issue"],["🌍 Website (down, slow or blocked)","study/troubleshooting/topic.html?t=website","Where OWASP issues show up for real"]]]],
  rel:["identity","soc","ir","networking"]},
 {id:"identity",t:"🔑 Identity and access",k:"identity iam access sso saml oidc oauth kerberos ldap active directory ad pam password mfa entra",
  steps:[
