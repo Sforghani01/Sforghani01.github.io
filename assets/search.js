@@ -211,6 +211,19 @@
   addEventListener('hashchange',jump);
 })();
 
+/* 🗂️ #tab=<tab name> in a link opens that tab (used by the Study Path) */
+(function(){
+  const go=()=>{const h=decodeURIComponent(location.hash||'');if(!h.startsWith('#tab='))return;const want=h.slice(5).trim().toLowerCase();
+    const tabs=[...document.querySelectorAll('[role=tab],button.tab,.tab,.tabs button')];
+    const t=tabs.find(b=>b.textContent.trim().toLowerCase()===want)||tabs.find(b=>b.textContent.trim().toLowerCase().includes(want));
+    if(!t)return;
+    const vis=()=>t.offsetParent!==null;
+    if(!vis()){for(const o of tabs){if(o===t||o.contains(t))continue;if(!o.offsetParent)continue;o.click();if(vis())break}}
+    t.click();setTimeout(()=>t.scrollIntoView({block:'start',behavior:'smooth'}),80)};
+  if(document.readyState==='complete')setTimeout(go,200);else addEventListener('load',()=>setTimeout(go,200));
+  addEventListener('hashchange',go);
+})();
+
 /* 🧭 Came here from the Study Path: the back link goes back to the Study Path */
 (function(){
   let b;try{b=JSON.parse(sessionStorage.getItem('spBack')||'null')}catch(e){}
