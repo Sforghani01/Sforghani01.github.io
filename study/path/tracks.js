@@ -26,7 +26,7 @@ window.TRACKS=[
 {id:"identity",t:"🔑 Identity and access",k:"identity iam access sso saml oidc oauth kerberos ldap active directory ad pam password mfa entra",
  steps:[
  ["🗺️ 1. See the big picture",[["🔑 Identity and access diagrams","study/diagrams/topic.html?t=iam","Authentication vs authorization, SSO, PAM"]]],
- ["📚 2. Cheat sheets",[["🪟 Windows cheat sheet: Basics","cheatsheets/windows/#tab=🧩 Basics","AD, domain controllers, accounts"],["🐧 Linux cheat sheet: Basics","cheatsheets/linux/#tab=🧩 Basics","Users, SSH, sudo"]]],
+ ["📚 2. Cheat sheets",[["🔑 Identity + Access cheat sheet","cheatsheets/identity/","IAM, SSO, Kerberos, LDAP and PAM on one page"],["🛠️ Identity cheat sheet: Troubleshooting","cheatsheets/identity/#tab=🛠️ Troubleshooting","Symptom → check first → likely fix"],["🪟 Windows cheat sheet: Basics","cheatsheets/windows/#tab=🧩 Basics","AD, domain controllers, accounts"],["🐧 Linux cheat sheet: Basics","cheatsheets/linux/#tab=🧩 Basics","Users, SSH, sudo"]]],
  ["🛠️ 3. Troubleshoot it",[["🔑 SSO (SAML + OIDC)","study/troubleshooting/topic.html?t=sso","Everyone = config, one user = claim"],["🎟️ Kerberos","study/troubleshooting/topic.html?t=kerberos","Time, DNS, SPN, Account"],["📇 LDAP / User Lookup","study/troubleshooting/topic.html?t=ldap","Bind account and certificate"],["🔐 PAM Password Rotation","study/troubleshooting/topic.html?t=pam-rotation","Same flow for every vendor"],["🌉 AD Bridging","study/troubleshooting/topic.html?t=ad-bridging","AD user can't log in to Linux"]]]],
  rel:["security","cloud"]},
 {id:"soc",t:"🚨 SOC, SIEM and SOAR",k:"soc siem soar playbook workflow alert detection analyst",
