@@ -112,6 +112,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="tabs" role="tablist" id="tabs">
 <button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
 <button class="tab" role="tab" data-p="map" aria-selected="true">🗺️ House map</button>
+<button class="tab" role="tab" data-p="steps" aria-selected="false">🧠 13 steps</button>
 <button class="tab" role="tab" data-p="act" aria-selected="false">⚖️ Act or ask</button>
 <button class="tab" role="tab" data-p="say" aria-selected="false">🎤 Say it</button>
 </div>
@@ -121,6 +122,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <ul class="plain">
 <li>🖼️ <b>Tap a letter</b> on the first picture to see who's who, or <b>tap a number</b> on the second to see that step. Numbers always mean the 13 steps.</li>
 <li>🚉 <b>Click a step</b> on the route to see what the smart home does and what that means in SOAR.</li>
+<li>🔢 <b>Click a number, a step card or a table row</b>: the matching tab, row, number and card light up together.</li>
 <li>🔁 The amber box is the loop: the brain checks each ringing room one at a time.</li>
 <li>🗺️ <b>House map</b> is the one-page cheat sheet; 🎤 <b>Say it</b> has plain-English answers for interviews and executive conversations.</li>
 <li>🧠 The <b>Logic</b> tabs are the method behind any workflow: the 13 questions, 🔁 nested loops (the 🍎 fruit-box picture), ⚠️ exceptions, 🧮 scoring, 📏 rules of thumb and 🤝 building one with a customer.</li>
@@ -131,6 +133,11 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="pane" id="p-map">
 <h2>🗺️ House map: who's who</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>🏠 In the house</th><th>💻 In security</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-steps" hidden>
+<h2>🧠 The 13 steps, one row each</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🔢 Step</th><th>🏠 In the house</th><th>💻 In SOAR</th></tr></thead><tbody id="stepRows"></tbody></table></div>
 </div>
 
 <div class="pane" id="p-act" hidden>
@@ -146,7 +153,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 
 <div class="partpane" id="part-2" hidden>
 <h2 class="part">🏘️ Part 3: SOAR Logic House Analogy (Nested Loops)</h2>
-<p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). First what a nested loop is, then the house, then the 📏 nested-loop rules. The 13 steps on their own are in 🧠 Part 1: My Logic.</p>
+<p style="color:var(--mut);margin:0 0 18px">🍎 Same house, new job: a grocery delivery of fruit boxes. The smart home checks <b>every box</b> (outer loop), and inside each box <b>every fruit</b> (inner loop). First what a nested loop is, then the house, then the 🧠 13 steps and the 📏 nested-loop rules. The 13 steps on their own are in 🧠 Part 1: My Logic.</p>
 <div class="pane" id="p-nest-intro" style="margin:0 0 22px;border-radius:8px">
 <h2>🔁 Nested loops: a loop inside a loop</h2>
 <div class="two">
@@ -186,7 +193,16 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="card" id="ncard"></div>
 </section>
 
-<div class="pane" id="p-nest">
+<div class="tabs" role="tablist" id="tabs2">
+<button class="tab" role="tab" data-p="nsteps" aria-selected="true">🧠 13 steps</button>
+<button class="tab" role="tab" data-p="nest" aria-selected="false">📏 Nested-loop rules</button>
+</div>
+<div class="pane" id="p-nsteps">
+<h2>🧠 The 13 steps of the grocery delivery, one row each</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🔢 Step</th><th>🏠 In the house</th><th>💻 In SOAR</th></tr></thead><tbody id="nstepRows"></tbody></table></div>
+</div>
+
+<div class="pane" id="p-nest" hidden>
 <h2>📏 Nested-loop rules</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>🧩 Rule</th><th>📖 Plain English</th></tr></thead><tbody id="nestRows"></tbody></table></div>
 </div>
@@ -261,7 +277,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 
-<script src="../../assets/row-sync.js?v=4"></script>
+<script src="../../assets/row-sync.js?v=5"></script>
 <script>
 {
 const S=[
@@ -288,6 +304,7 @@ show(10);
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
 rows('mapRows',[
 ["🏠 The house","The company"],["🥷 The burglar","The threat actor"],["🚶 Motion sensor in every room","EDR (Endpoint Detection and Response)"],["📹 Cameras on the hallways and driveway","NDR (Network Detection and Response)"],["📼 The recorder that saves every camera and door log","SIEM (Security Information and Event Management)"],["🖥️ The security room","SOC (Security Operations Center)"],["👮 The guard in the security room","SOC analyst"],["🤖 The smart-home brain","SOAR platform"],["🧠 A smart assistant that investigates on its own","AI agents (agentic SOC)"],["📜 The house rules","Playbook / runbook / workflow"],["🔌 Wiring from the brain to each lock and camera","Integrations (API connections)"],["📱 The brain texting the owner before calling the police","Human-in-the-loop approval"],["📋 The night's log","Case + run log"]]);
+rows('stepRows',S.map(s=>[s[0]+' '+s[1]+' '+s[2],s[4],s[5]]));
 rows('actRows',[
 ["🔑 A spare key is left under the mat","Removes it right away and leaves a note that it can be put back","Low-impact, reversible: act automatically, give the SOC an undo button"],
 ["🚪 Someone is copying keys fast","Changes the locks immediately, owner can restore access","Clear high-risk signal: act now, undo afterward"],
@@ -352,6 +369,7 @@ const N=[
 ["11", "📣", "Tell", "box", "After the box is done: text the owner what was tossed from it", "One alert per user, after the file loop", "Chat (after the inner loop, still inside the outer)", "\"One text per box, not one per fruit.\""],
 ["12", "🛡️", "Catch", "catch", "A box is torn or a fruit can't be checked: call a human", "Retries, failure alerts on every outside step", "Retry + failure If", "\"No silent failures.\""],
 ["13", "🏁", "Close + Test", "close", "Write one note for the whole delivery, then check it against the boxes", "One summary after both loops. Then read the run log and test every route", "Exit + run log", "\"One summary at the very end.\""]];
+rows('nstepRows',N.map(s=>[s[0]+' '+s[1]+' '+s[2],s[4],s[5]]));
 const nst=s=>`<button class="st ${s[3]==='catch'||s[3]==='close'||s[3]==='set'?s[3]:''}" data-i="${s[0]}" aria-pressed="false"><span class="n">${s[0]} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
 const nt=document.getElementById('ntrack');
 nt.innerHTML=N.slice(0,4).map(nst).join('')+`<div class="zone box">${N.filter(s=>s[3]==='box'&&+s[0]<7).map(nst).join('')}<div class="zone fruit">${N.filter(s=>s[3]==='fruit'||s[3]==='set').map(nst).join('')}</div>${N.filter(s=>s[3]==='box'&&+s[0]>10).map(nst).join('')}</div>`+N.slice(11).map(nst).join('');
@@ -359,7 +377,7 @@ const nc=document.getElementById('ncard');
 const nshow=i=>{const s=N[+i-1];const ls=s[0];if(window.rowSync)rowSync(String(ls));nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${ls}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${ls} in the 13-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<6?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 nt.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)nshow(b.dataset.i)});
 nshow(8);show(10);
-for(const [id,def] of [['tabs','map'],['tabs3','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
+for(const [id,def] of [['tabs','map'],['tabs2','nsteps'],['tabs3','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
 const open=p=>{tl.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));ps.forEach(x=>{const el=document.getElementById('p-'+x);if(el)el.hidden=x!==p})};
 tl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)open(t.dataset.p)});open(def)}
 }
@@ -416,13 +434,20 @@ for(const id of NM){const z=document.getElementById(id);if(!z)continue;
 <script>{const b=document.getElementById('loopex');if(b)b.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;b.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.lx').forEach(p=>p.hidden=p.id!=='lx-'+t.dataset.x)});}</script>
 <script src="../../assets/search.js?v=31"></script>
 <script>window.addEventListener("load",function(){
-/* w1 to w12 = the "who's who" picture; 1 to 13 = the steps */
-const who=document.getElementById('hz-soar'),wf=document.getElementById('hz-wf');
+/* w1 to w12 = the "who's who" picture (letters A to L); 1 to 13 = the steps. W says which steps each letter takes part in. */
+const W={1:[2,3],2:[6],3:[2],4:[11,12],5:[5],6:[6,10],7:[10],8:[2],9:[10,11],10:[1],11:[10],12:[7,8]};
+const $=id=>document.getElementById(id),who=$('hz-soar'),tracks=[$('track'),$('ntrack')];
 const lit=(z,a)=>z.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',a.includes(e.dataset.n)));
-who.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t)rowSync('w'+t.dataset.n)});
-who.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' '))rowSync('w'+t.dataset.n)});
-const step=n=>{const b=document.querySelector('#track .st[data-i="'+n+'"]');if(b)b.click();const m=document.querySelector('#ntrack .st[data-i="'+n+'"]');if(m)m.click();rowSync(n)};
-window.rowPick=k=>{if(k[0]==='w'){lit(who,[k.slice(1)]);rowSync(k)}else step(k)};
-window.rowPickMany=a=>{const w=a.filter(x=>x[0]==='w').map(x=>x.slice(1)),n=a.filter(x=>x[0]!=='w');if(w.length)lit(who,w);if(n.length){step(n[0]);lit(wf,n);document.querySelectorAll('#track .st').forEach(b=>b.setAttribute('aria-pressed',n.includes(b.dataset.i)))}rowSync(a.join(' '))};
-rowKeys({"#logicRows": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"], "#mapRows": ["", "w12", "w1", "w2", "w3", "w4", "w4", "w5", "", "w10", "w6", "w9", "13"], "#actRows": ["w11 10", "w7 w8 10", "w9 11"], "#sayRows": ["w5", "w4", "", "w9"], "#excRows": ["10", "", "6", "6", "11 13", "2", "5", "8", "10", "7 9", "9"], "#scoreRows": ["9", "6 7", "8", "6", "6 12", "9"], "#ruleRows": ["1", "9", "8", "4 5", "4 5", "5", "6", "6 7", "10", "", "13"], "#p-why tbody": ["7 13", "6", "5", "12", "2", "", "6", "4 5", "12", "10", "9"], "#nestRows": ["5", "5", "5", "11", "6", "5", "", "5"]})})</script>
+const letters=a=>Object.keys(W).filter(w=>W[w].some(n=>a.includes(String(n))));
+/* open the first step's card and light every step in the list, on both house pictures and both routes */
+let busy=false;
+const steps=a=>{busy=true;for(const t of tracks){t.querySelector('.st[data-i="'+a[0]+'"]').click();t.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',a.includes(b.dataset.i)))}busy=false;lit($('hz-wf'),a);lit($('hz-nest'),a);lit(who,letters(a));rowSync(a.join(' '))};
+const letter=n=>{const a=W[n].map(String);steps(a);lit(who,[n]);rowSync(['w'+n].concat(a).join(' '))};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#track .st,#ntrack .st');if(b&&!busy)steps([b.dataset.i])});
+who.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t)letter(t.dataset.n)});
+who.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' '))letter(t.dataset.n)});
+window.rowPick=k=>k[0]==='w'?letter(k.slice(1)):steps([k]);
+window.rowPickMany=a=>{const w=a.filter(x=>x[0]==='w').map(x=>x.slice(1)),n=a.filter(x=>x[0]!=='w');steps(n);if(w.length)lit(who,w);rowSync(a.join(' '))};
+steps(['10']);
+rowKeys({"#logicRows": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"], "#stepRows": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"], "#nstepRows": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"], "#mapRows": ["", "w12 7 8", "w1 2 3", "w2 6", "w3 2", "w4 11", "w4 12", "w5 5", "8", "w10 1", "w6 6 10", "w9 10 11", "13"], "#actRows": ["w11 10", "w7 w8 10", "w9 10 11"], "#sayRows": ["w5 3 10 11", "w4 3", "8", "w9 10 11"], "#excRows": ["10", "", "6", "6", "11 13", "2", "5", "8", "10", "7 9", "9"], "#scoreRows": ["9", "6 7", "8", "6", "6 12", "9"], "#ruleRows": ["1", "9", "8", "4 5", "4 5", "5", "6", "6 7", "10", "", "13"], "#p-why tbody": ["7 13", "6", "5", "12", "2", "", "6", "4 5", "12", "10", "9"], "#nestRows": ["5", "5", "5", "11", "6", "5", "13", "5"]})})</script>
 </body></html>

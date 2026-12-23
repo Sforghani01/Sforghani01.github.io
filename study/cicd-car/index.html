@@ -143,8 +143,10 @@ openTab(saved||'say');
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../../assets/row-sync.js?v=4"></script>
-<script>rowKeys({"#cmpRows": ["10", "1", "2", "8", "7", "3", "5", "5", "4", "4", "8", "6", "6"], "#rlpRows": ["1", "8", "7", "2", "3"], "#ciRows": ["5", "6", "5", "5", "5", "3", "3"], "#kcRows": ["2", "7", "2", "3", "8", "10", "9"], "#scaRows": ["7", "3", "2", "7", "2", "5", "9"]});rowPick("4")</script>
+<script src="../../assets/row-sync.js?v=5"></script>
+<script>{/* 7 to 10 are not stops on the build line: the card shows the picture item instead */
+const sync=window.rowSync;window.rowSync=n=>{sync(n);if(!(+n>6))return;const b=document.querySelector('#hz-cicd button[data-n="'+n+'"]');if(b)document.getElementById('card').innerHTML=`<div><h3>${b.querySelector('b').textContent}</h3><p style="margin:0">${b.querySelector('.m').textContent}</p></div>`}}
+rowKeys({"#p-say>p": ["1 2 3 4 5 7 8 10", "4"], "#cmpRows": ["10", "1", "2", "8", "7", "3", "5", "5", "4", "4", "8", "6", "6"], "#rlpRows": ["1", "8", "7", "2", "3"], "#ciRows": ["5", "6", "5", "5", "5", "3", "3"], "#kcRows": ["2", "7", "2", "3", "8", "10", "9"], "#scaRows": ["7", "3", "2", "7", "2", "5", "9"]});rowPick("4")</script>
 <script src="../../assets/col-resize.js?v=1"></script>
 <script src="../../assets/search.js?v=31"></script>
 </body></html>

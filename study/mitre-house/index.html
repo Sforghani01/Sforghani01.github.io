@@ -145,7 +145,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <p class="say">"The SOC is the security control room. SOAR (Security Orchestration, Automation and Response) is the extra pair of hands that checks every alarm the second it rings, so the people in the room only chase real burglars."</p>
 </div>
 
-<script src="../../assets/row-sync.js?v=4"></script>
+<script src="../../assets/row-sync.js?v=5"></script>
 <script>
 {
 const Z=[
@@ -180,12 +180,12 @@ const PIN={"1":[0],"2":[1,13],"3":[2],"4":[2],"5":[8,4],"6":[6],"7":[7],"8":[2],
 const hz=document.getElementById('hz-mitre');
 /* tactic -> every matching number on the picture, and back */
 const lit=a=>{if(hz)hz.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',a.includes(e.dataset.n)))};
-const full=i=>{show(i);const a=Object.keys(PIN).filter(n=>PIN[n].includes(i));lit(a);if(window.rowSync)rowSync([i].concat(a.map(n=>'p'+n)).join(' '))};
+const full=i=>{zs.querySelectorAll('.s.hl').forEach(b=>b.classList.remove('hl'));show(i);const a=Object.keys(PIN).filter(n=>PIN[n].includes(i));lit(a);if(window.rowSync)rowSync([i].concat(a.map(n=>'p'+n)).join(' '))};
 const press=n=>{const b=hz&&hz.querySelector('.pin[data-n="'+n+'"]');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}))};
 window.rowPick=k=>k[0]==='p'?press(k.slice(1)):full(+k);
 window.rowPickMany=a=>{if(a[0][0]==='p'){press(a[0].slice(1));const ns=a.map(x=>x.slice(1)),m=[...new Set(ns.flatMap(n=>PIN[n]||[]))];lit(ns);zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));rowSync(a.concat(m).join(' '))}else{full(+a[0]);const ps=Object.keys(PIN).filter(n=>PIN[n].some(i=>a.includes(String(i))));lit(ps);zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',a.includes(b.dataset.i)));rowSync(a.concat(ps.map(n=>'p'+n)).join(' '))}};
 full(10);
-if(hz)hz.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t)return;const m=PIN[t.dataset.n]||[];zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));if(m.length)show(m[0]);lit([t.dataset.n]);if(window.rowSync)rowSync(m.concat('p'+t.dataset.n).join(' '));if(m.length){zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));const first=zs.querySelector('.s[data-i="'+m[0]+'"]');if(first)first.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+if(hz)hz.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t)return;const m=PIN[t.dataset.n]||[];zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));if(m.length)show(m[0]);else{/* no tactic of its own: the card shows the picture item */const b=hz.querySelector('button[data-n="'+t.dataset.n+'"]');card.innerHTML=`<div><h3>${b.querySelector('b').textContent}</h3></div><dl><dd>${b.querySelector('.m').textContent}</dd></dl>`;zs.querySelectorAll('.s').forEach(x=>x.setAttribute('aria-pressed','false'))}lit([t.dataset.n]);if(window.rowSync)rowSync(m.concat('p'+t.dataset.n).join(' '));if(m.length){zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));const first=zs.querySelector('.s[data-i="'+m[0]+'"]');if(first)first.scrollIntoView({block:'nearest',behavior:'smooth'})}});
 zs.addEventListener('click',()=>zs.querySelectorAll('.s.hl').forEach(b=>b.classList.remove('hl')));
 const tb2=document.getElementById('tacRows');tb2.innerHTML=S.map((x,i)=>`<tr><td>${i+1}</td><td>${x[0]}</td><td><a href="https://attack.mitre.org/tactics/${x[1]}/">${x[1]}</a></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join('');{const h=[...tb2.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb2.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))}
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
@@ -209,5 +209,5 @@ openTab(saved||'map');
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
 <script src="../../assets/search.js?v=31"></script>
-<script>window.addEventListener("load",function(){rowKeys({"#tacRows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"], "#mapRows": ["p15", "p3 p4", "p8", "p5 p10", "p6 p7", "p11", "p9", "p12", "p13", "p13", "p1"], "#storyRows": ["0", "1", "2", "3", "4", "12", "5 10 11 13 14"], "#p-risk tbody": ["11 13", "9 10"]})})</script>
+<script>window.addEventListener("load",function(){rowKeys({"#tacRows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"], "#mapRows": ["p15", "p3 p4", "p8", "p5 p10", "p6 p7", "p11", "p9", "p12", "p13", "p13", "p1"], "#storyRows": ["0", "1", "2", "3", "4", "12", "5 10 11 13 14"], "#p-apt>p": ["4 6", "4 6"], "#p-soc>p": ["p11", "p11"], "#p-risk tbody": ["11 13", "9 10"]})})</script>
 </body></html>
