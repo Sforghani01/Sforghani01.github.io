@@ -33,7 +33,7 @@ window.TRACKS=[
 {id:"soc",t:"🚨 SOC, SIEM and SOAR",k:"soc siem soar playbook workflow alert detection analyst",
  steps:[
  ["🗺️ 1. See the big picture",[["🚨 SOC, SIEM and SOAR diagrams","study/diagrams/topic.html?t=soc","How alerts flow"]]],
- ["🏠 2. Picture it",[["🏠 SOAR House","study/soar-house/","12 steps of a playbook"],["🏎️ SOAR Car","study/soar-car/","The same steps in an F1 garage"]]],
+ ["🏠 2. Picture it",[["🏠 SOAR House","study/soar-house/","13 steps of a playbook"],["🏎️ SOAR Car","study/soar-car/","The same steps in an F1 garage"]]],
  ["📚 3. Cheat sheet",[["⚙️ SOAR cheat sheet","cheatsheets/soar/","Triggers, loops, branches"]]],
  ["🛠️ 4. Troubleshoot it",[["⚙️ SOAR","study/troubleshooting/topic.html?t=soar","Failed run, wrong branch, or no run"]]]],
  rel:["ir","security","code"]},
@@ -93,7 +93,7 @@ window.TRACKS=[
 {id:"code",t:"🐍 Scripting + automation",k:"python script scripting code coding automation automate loop loops logic api json jq curl bash powershell",
  steps:[
  ["🧩 1. Learn the basics",[["🐍 Python cheat sheet","cheatsheets/python/","Variables, lists, loops, functions"],["🌐 API cheat sheet","cheatsheets/api/","REST, methods, status codes, auth"]]],
- ["🧠 2. Think like a workflow",[["🧠 SOAR: 12-step logic","study/soar-house/#tab=🧠 12-step logic","Break any task into steps"],["🔁 SOAR: Loops, List vs Value","study/soar-house/#tab=🔁 Loops: List vs Value","When to loop and when not to"],["⚠️ SOAR: Exceptions","study/soar-house/#tab=⚠️ Exceptions","Handle the cases that break things"]]],
+ ["🧠 2. Think like a workflow",[["🧠 SOAR: 13-step logic","study/soar-house/#tab=🧠 13-step logic","Break any task into steps"],["🔁 SOAR: Loops, List vs Value","study/soar-house/#tab=🔁 Loops: List vs Value","When to loop and when not to"],["⚠️ SOAR: Exceptions","study/soar-house/#tab=⚠️ Exceptions","Handle the cases that break things"]]],
  ["🧾 3. Work with data",[["🧾 API cheat sheet: JSON / jq","cheatsheets/api/#tab=🧾 JSON / 🧮 jq","Read and filter JSON"]]],
  ["🛠️ 4. Troubleshoot it",[["🌐 API (REST · integrations · scripts)","study/troubleshooting/topic.html?t=api","401s, 429s, timeouts"],["🧾 JSON: bad payload or parsing error","study/troubleshooting/topic.html?t=json","Find the broken bracket"]]],
  ["⌨️ 5. Practice",[["🐍 Python: Commands","cheatsheets/python/#tab=⌨️ Commands","Run it yourself"],["🧠 API: Practice quiz","cheatsheets/api/#tab=🧠 Practice quiz","Test yourself"]]]],

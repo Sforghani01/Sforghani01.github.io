@@ -69,7 +69,7 @@ const LOGO={'🔶 AWS':'aws.svg','🔷 Azure':'azure.svg','🟡 Google Cloud':'g
 const secLogo=t=>{for(const k in LOGO)if(t.startsWith(k))return `<img src="../../assets/logos/${LOGO[k]}" alt="" style="height:1.3em;vertical-align:-.3em;background:#fff;border-radius:5px;padding:2px 5px;margin-right:8px">`+k.split(' ').slice(1).join(' ')+t.slice(k.length);return t};
 const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${secLogo(esc(r[1]))}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
 const STEPN=['🗣️ Story','⚡ Trigger','✅ Check','🗂️ Group','🔁 Loop','🔍 Look','🧮 Pick','❓ Ask','🎛️ Settings','🚨 Act','📣 Tell','🛡️ Catch','🏁 Close + Test'];
-const fitTable=rows=>`<p style="margin:0 0 8px;font-size:15px;color:var(--mut)">📍 <b>Where it fits</b> links to that step in the <a href="../soar-house/#logic">🏠 SOAR House › 🧠 12-step logic</a>.</p><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th>📍 Where it fits</th><th>❓ Ask yourself</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].length?r[3].map(n=>`<a href="../soar-house/#step-${n}" style="white-space:nowrap">${n?n+' ':''}${STEPN[n]}</a>`).join('<br>'):(r[4]?'🌐 Used everywhere':'—')}</td><td>${esc(r[4]).replace(/ (?=[②③④⑤⑥⑦])/g,'\n')}</td></tr>`).join('')}</tbody></table>`;
+const fitTable=rows=>`<p style="margin:0 0 8px;font-size:15px;color:var(--mut)">📍 <b>Where it fits</b> links to that step in the <a href="../soar-house/#logic">🏠 SOAR House › 🧠 13-step logic</a>.</p><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th>📍 Where it fits</th><th>❓ Ask yourself</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].length?r[3].map(n=>`<a href="../soar-house/#step-${n+1}" style="white-space:nowrap">${n+1} ${STEPN[n]}</a>`).join('<br>'):(r[4]?'🌐 Used everywhere':'—')}</td><td>${esc(r[4]).replace(/ (?=[②③④⑤⑥⑦])/g,'\n')}</td></tr>`).join('')}</tbody></table>`;
 let uid=0;
 const block=f=>{const id='t'+(uid++);const tabs=[];
  if(f.basics.length)tabs.push(['🧩 Basics',f.basicsFit?fitTable(f.basics):table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics)]);
@@ -99,5 +99,5 @@ document.getElementById('closeAll').onclick=()=>list.querySelectorAll('details')
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/copy-code.js?v=2"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=30"></script>
+<script src="../../assets/search.js?v=31"></script>
 </body></html>
