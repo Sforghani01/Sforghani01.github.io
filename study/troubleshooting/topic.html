@@ -49,8 +49,6 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 <style>
 .topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
 .topic h1{margin:0 0 12px}
-.related{background:#1a2230;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 0}
-.related h2{font-size:19px;margin:0 0 10px}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pills a{display:inline-block;font-weight:700;font-size:16px;padding:6px 14px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
 .pills .none{color:var(--mut);font-size:15px}
@@ -65,10 +63,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 <a href="../../">🚀 Home</a>
 </nav>
 <section class="topic" id="topic"></section>
-<section class="related" id="related"></section>
 <div class="pn" id="pn"></div>
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
-<script src="playbook-data.js?v=4"></script><script src="topics-meta.js?v=9"></script>
+<script src="../../assets/related.js?v=1"></script><script src="playbook-data.js?v=4"></script><script src="topics-meta.js?v=10"></script>
 <script>
 {
 const F=window.PLAYBOOK,M=window.TOPIC_META;
@@ -91,10 +88,7 @@ const slug=new URLSearchParams(location.search).get('t');
 let i=M.findIndex(m=>m&&m.slug===slug);if(i<1)i=1;
 const f=F[i],m=M[i];
 document.title=f.t+' | Troubleshooting | Sol Forghani';
-document.getElementById('topic').innerHTML=`<h1>${f.t}</h1>${block(f)}`;
-const pill=x=>`<a href="${x.href}">${x.label} ➡️</a>`;
-const cs=m.cheat.length?m.cheat.map(pill).join(''):'<span class="none">No cheat sheet for this topic yet</span>';
-const an=m.analogy.length?m.analogy.map(pill).join(''):'<span class="none">No analogy for this topic yet</span>';
+document.getElementById('topic').innerHTML=`<h1>${f.t}</h1>${relatedBox(m.related)}${block(f)}`;
 const SEC={basics:'Basics',steps:'Troubleshooting steps',commands:'Troubleshooting commands'};
 const tabFor=k=>[...document.querySelectorAll('#topic .ttab')].find(b=>b.textContent.includes(SEC[k]));
 const paneFor=b=>document.querySelector(`#topic .tpane[data-g="${b.dataset.g}"][data-i="${b.dataset.i}"]`);
@@ -102,7 +96,6 @@ const paneFor=b=>document.querySelector(`#topic .tpane[data-g="${b.dataset.g}"][
 ['basics','commands'].forEach(k=>{const b=tabFor(k),pr=(m.pairs||{})[k]||[];if(!b||!pr.length)return;
  paneFor(b).insertAdjacentHTML('afterbegin',`<p class="pair">↔️ Same section in the cheat sheet: ${pr.map(x=>`<a href="../../cheatsheets/${x.c}/#tab=${encodeURIComponent(x.tab)}">${x.label} › ${x.tab} ➡️</a>`).join(' · ')}</p>`)});
 setTimeout(()=>{const hk=location.hash.slice(1);if(SEC[hk]){const b=tabFor(hk);if(b)b.click();}},0);
-document.getElementById('related').innerHTML=`<h2>🔗 Related</h2><div class="pills">${cs}${an}</div>`;
 const nav=(j,a='',b='')=>`<a href="?t=${M[j].slug}">${a}${F[j].t}${b}</a>`;
 document.getElementById('pn').innerHTML=`<span>${i>1?nav(i-1,'⬅️ Previous: ',''):''}</span><span>${i<F.length-1?nav(i+1,'Next: ',' ➡️'):''}</span>`;
 document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)return;const g=b.dataset.g;
@@ -113,5 +106,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)re
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/copy-code.js?v=2"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=31"></script>
+<script src="../../assets/search.js?v=32"></script>
 </body></html>

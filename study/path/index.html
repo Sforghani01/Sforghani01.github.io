@@ -79,7 +79,7 @@ function track(t){
     return `<div class="item${ok?' done':''}"><input type="checkbox" data-u="${esc(u)}"${ok?' checked':''} aria-label="Done"><div><a href="${R+esc(u)}">${esc(l)} ➡️</a><div class="why">${esc(why)}</div></div></div>`}).join('');
     return stage(st,inner,sd+' / '+items.length,si===0||sd<items.length&&si===t.steps.findIndex(([,it])=>it.some(([,u])=>!done[u])))}).join('');
   const rel=(t.rel||[]).map(id=>T.find(x=>x.id===id)).filter(Boolean);
-  out.innerHTML=`<h2>${t.t}</h2>`+bar(n,d)+html+(rel.length?`<p class="rel"><b>🔗 Related paths:</b> `+rel.map(r=>`<button class="chip" data-id="${r.id}">${r.t}</button>`).join(' ')+'</p>':'');
+  out.innerHTML=`<h2>${t.t}</h2>`+(rel.length?`<p class="rel"><b>🔗 Related paths:</b> `+rel.map(r=>`<button class="chip" data-id="${r.id}">${r.t}</button>`).join(' ')+'</p>':'')+bar(n,d)+html;
   out.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',()=>{const s=store(t.id);if(c.checked)s[c.dataset.u]=1;else delete s[c.dataset.u];save(t.id,s);
     c.closest('.item').classList.toggle('done',c.checked);const det=c.closest('details'),all=det.querySelectorAll('input[type=checkbox]');det.querySelector('.cnt').textContent=[...all].filter(x=>x.checked).length+' / '+all.length;
     document.getElementById('prog').textContent=`✅ ${out.querySelectorAll('input:checked').length} of ${n} done`}));
@@ -128,5 +128,5 @@ it.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{it.style.o
 addEventListener('pageshow',()=>setTimeout(hl,350));}</script>
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../../assets/search.js?v=31"></script>
+<script src="../../assets/search.js?v=32"></script>
 </body></html>

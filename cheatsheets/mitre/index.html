@@ -22,7 +22,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <nav class="crumbs"><a href="../../#cheatsheets">⬅️ 📚 Back to Cheat Sheets</a><a href="../../">🚀 Home</a></nav>
 <h1>🛡️ MITRE ATT&amp;CK Cheat Sheet</h1>
 <p class="sub">🎯 <b>Tactic</b> = WHY (the attacker's goal) · 🛠️ <b>Technique</b> = HOW (the method) · 🔍 <b>Sub-technique</b> = a more specific how. Credential Access is a tactic; Brute Force is a technique. The Enterprise matrix now has <b>15 tactics</b>: Defense Evasion was split into 🥷 Stealth and 🛑 Defense Impairment. Attackers don't follow them in order; they skip and repeat.</p>
-<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🏠 Analogy:</span><a href="../../study/mitre-house/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏠 MITRE ATT&amp;CK House ➡️</a><a href="../../study/mitre-car/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏎️ MITRE ATT&amp;CK Car ➡️</a></div>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🏠 Analogies:</span><a href="../../study/cicd-house/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏠 CI/CD House ➡️</a><a href="../../study/cicd-car/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏎️ CI/CD Car ➡️</a><a href="../../study/mitre-house/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏠 MITRE House ➡️</a><a href="../../study/mitre-car/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏎️ MITRE Car ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🗺️ Diagrams:</span><a href="../../study/diagrams/topic.html?t=fund" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🛡️ Security fundamentals ➡️</a><a href="../../study/diagrams/topic.html?t=gov" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🧱 Controls + governance ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🔗 More:</span><a href="https://attack.mitre.org/matrices/enterprise/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔗 MITRE Enterprise Matrix ➡️</a></div>
 
 <style>
 .route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
@@ -95,7 +95,6 @@ h3.sec{font-size:18px;margin:18px 0 8px}
 <ul class="plain">
 <li>🚉 <b>Click a tactic</b> on the route to see its goal, an example technique with its ID, the control that tests or stops it, and a line to say.</li>
 <li>💬 Say the stages out loud until they stick: <b>Prepare → Get in → Stay in → Move around → Take stuff → Cause damage</b>, and always add "🔄 roughly in this order": attackers skip, repeat and loop back (the amber boxes under the anchor line).</li>
-<li>🔗 Related: <a href="https://attack.mitre.org/matrices/enterprise/">MITRE ATT&amp;CK Enterprise Matrix</a> · <a href="../../study/mitre-house/">🏠 MITRE ATT&amp;CK House Analogy</a> (the executive version).</li>
 <li>🎤 <b>With a customer</b> has answers for three angles: training gaps, control validation, and SOAR automation.</li>
 <li>🧰 Tabs below: attack types, offensive and defensive disciplines, tools by discipline, and the security team colors.</li>
 </ul>
@@ -120,7 +119,7 @@ h3.sec{font-size:18px;margin:18px 0 8px}
 
 <div class="pane" id="p-thief" hidden>
 <h2>🥷 The house and the thief</h2>
-<p style="margin-top:0">🏠 The company is the house, 🥷 the attacker is a thief, and 💎 the sensitive data is the jewelry in the safe. 🔗 Full clickable version: <a href="../../study/mitre-house/">🏠 MITRE ATT&amp;CK House Analogy</a>.</p>
+<p style="margin-top:0">🏠 The company is the house, 🥷 the attacker is a thief, and 💎 the sensitive data is the jewelry in the safe. 🏠 The full clickable version is in the 🔗 Related box on top.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>🎯 Tactic</th><th>🥷 What the thief does</th><th>💻 What it means in security</th></tr></thead><tbody id="thiefRows"></tbody></table></div>
 <h3 class="sec">🧠 Executive-level map</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>🏠 House</th><th>💻 Company</th></tr></thead><tbody id="mapRows"></tbody></table></div>
@@ -288,9 +287,9 @@ openTab(saved||'cust');
 }
 </script>
 <footer>🚀 <a href="../../">Sol Forghani</a> · Tactic names and IDs come from the public <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> framework.</footer></div>
-<script src="../../study/troubleshooting/playbook-data.js?v=4"></script><script src="../../study/troubleshooting/topics-meta.js?v=9"></script><script src="../ts-links.js?v=2" data-prefer=""></script>
+<script src="../../study/troubleshooting/playbook-data.js?v=4"></script><script src="../../study/troubleshooting/topics-meta.js?v=10"></script><script src="../ts-links.js?v=2" data-prefer=""></script>
 <script src="../../assets/study-check.js"></script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=31"></script>
+<script src="../../assets/search.js?v=32"></script>
 </body></html>

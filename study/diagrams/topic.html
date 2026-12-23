@@ -56,11 +56,12 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <nav class="crumbs"><a href="./">⬅️ 👑 All diagram topics</a><a href="../../#diagrams">🗺️ Diagrams section</a><a href="../../">🚀 Home</a></nav>
 <h1 id="h"></h1>
 <p class="sub" id="d"></p>
-<p class="rel" id="rel"></p>
+<div id="rel"></div>
 <span class="hook" id="hook"></span>
 <div id="out" style="margin-top:12px"></div>
 <div class="pn" id="pn"></div>
-<script src="diagrams-data.js?v=14"></script>
+<script src="../../assets/related.js?v=1"></script>
+<script src="diagrams-data.js?v=15"></script>
 <script>{
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const draw=d=>{let b='';
@@ -71,13 +72,12 @@ const draw=d=>{let b='';
  if(d.kind==='table')b=`<div class="tw"><div class="scroll"><table><thead><tr>${d.data.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${d.data.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div>${d.data.side.map(([a,x])=>`<div class="box"><b>${esc(a)}</b>${esc(x)}</div>`).join('')}</div></div>`;
  return b};
 const stepsOf=d=>`<p style="margin:16px 0 4px;font-weight:700">🗺️ Step by step</p><ol class="steps">${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="say">💬 Say it: "${esc(d.say)}"</p><p class="src">✏️ Redrawn in my own words. 💡 ${esc(d.src)}.</p>`;
-const relRow=t=>t.related.length?`🔗 Related: ${t.related.map(([h,x])=>`<a class="pill" href="${h}">${esc(x)} ➡️</a>`).join(' · ')}`:'';
 
 const T=window.DIAGRAMS,slug=new URLSearchParams(location.search).get('t');let i=T.findIndex(t=>t.slug===slug);if(i<0)i=0;const t=T[i];
 document.title=t.t+' | Sol Forghani';
 document.getElementById('h').textContent=t.t;
 document.getElementById('d').textContent='📖 '+t.desc+(t.queue.length?` · ✅ ${t.total-t.queue.length} of ${t.total} redrawn`:` · 🖼️ ${t.diagrams.length} diagram${t.diagrams.length==1?'':'s'}`);
-document.getElementById('rel').innerHTML=relRow(t);
+document.getElementById('rel').innerHTML=relatedBox(t.related);
 document.getElementById('hook').textContent='🧠 '+t.hook;
 const card=d=>`<div class="dg"><h2>${esc(d.t)}</h2>${draw(d)}${stepsOf(d)}</div>`;
 const TB="display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:18px;padding:11px 20px;border-radius:14px;border:3px solid #7fb2e5;cursor:pointer;background:transparent;color:inherit";
@@ -91,5 +91,5 @@ document.getElementById('pn').innerHTML=`<span>${i>0?nav(i-1,'⬅️ Previous: '
 <script>{const sl=new URLSearchParams(location.search).get('t');if(sl){document.querySelectorAll('nav.crumbs a').forEach(a=>{const h=a.getAttribute('href');if(h==='./')a.href='./?open='+encodeURIComponent(sl);if(h==='../../#diagrams')a.href='../../?from='+encodeURIComponent(sl)+'#diagrams'})}}</script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=31"></script>
+<script src="../../assets/search.js?v=32"></script>
 </body></html>

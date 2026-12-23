@@ -59,7 +59,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 
-<script src="topics-meta.js?v=9"></script>
+<script src="../../assets/related.js?v=1"></script>
+<script src="topics-meta.js?v=10"></script>
 <script src="playbook-data.js?v=4"></script>
 <script>
 {
@@ -82,10 +83,9 @@ const m=F[0];
 document.getElementById('master').innerHTML=`<h2>${m.t}</h2>${block(m)}`;
 const list=document.getElementById('list'),q=document.getElementById('q'),cnt=document.getElementById('count');
 const rest=F.slice(1);
-const rel=t=>{const l=[...(t.cheat||[]).map(x=>[x.href,x.label]),...(t.analogy||[]).map(x=>[x.href,x.label])];return l.length?` · 🔗 Related: ${l.map(([h,x])=>`<a href="${h}" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">${x} ➡️</a>`).join(" · ")}`:""};
 const txt=f=>JSON.stringify(f).toLowerCase();
 const draw=()=>{const t=q.value.trim().toLowerCase();const r=rest.map((f,i)=>[i+1,f]).filter(([,f])=>!t||txt(f).includes(t));
- list.innerHTML=r.map(([n,f])=>`<details${t?' open':''}><summary><span class="n">${n}</span>${esc(f.t)}</summary><div class="body"><p style="margin:0 0 10px"><a href="topic.html?t=${window.TOPIC_META[n].slug}" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">🔗 Open this topic on its own page ➡️</a>${rel(window.TOPIC_META[n])}</p>${block(f)}</div></details>`).join('')||'<p>🤷 No matches</p>';
+ list.innerHTML=r.map(([n,f])=>`<details${t?' open':''}><summary><span class="n">${n}</span>${esc(f.t)}</summary><div class="body"><p style="margin:0 0 10px"><a href="topic.html?t=${window.TOPIC_META[n].slug}" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">🔗 Open this topic on its own page ➡️</a></p>${relatedBox(window.TOPIC_META[n].related)}${block(f)}</div></details>`).join('')||'<p>🤷 No matches</p>';
  cnt.textContent=`📋 Showing ${r.length} of ${rest.length} topic flows`};
 q.addEventListener('input',draw);draw();
 document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)return;const g=b.dataset.g;
@@ -99,5 +99,5 @@ document.getElementById('closeAll').onclick=()=>list.querySelectorAll('details')
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/copy-code.js?v=2"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=31"></script>
+<script src="../../assets/search.js?v=32"></script>
 </body></html>
