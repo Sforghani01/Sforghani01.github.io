@@ -80,10 +80,10 @@ document.getElementById('count').textContent=done>=tot?`📋 ${T.length} topics 
 list.innerHTML=T.map((t,i)=>`<details data-slug="${t.slug}"><summary><span class="n">${i+1}</span>${esc(t.t)}<span class="cnt">🖼️ ${t.diagrams.length} diagram${t.diagrams.length==1?'':'s'}</span></summary><div class="body"><p class="rel"><a class="pill" href="topic.html?t=${t.slug}">🔗 Open this topic on its own page ➡️</a> ${relRow(t)?' · '+relRow(t):''}</p><p style="margin:0 0 6px">📖 ${esc(t.desc)}</p><span class="hook">🧠 ${esc(t.hook)}</span>${t.diagrams.map(d=>`<div class="dg"><h2>${esc(d.t)}</h2>${draw(d)}${stepsOf(d)}</div>`).join('')}${t.queue.length?`<div class="queue"><b>🚧 Still to redraw (${t.queue.length})</b><ul class="q">${t.queue.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div></details>`).join('');
 {const ds=[...list.querySelectorAll(':scope>details')],G={sec:'🛡️ Security Diagrams',gen:'🗺️ General Diagrams'};let last='';T.forEach((t,k)=>{const g=t.g||'sec';if(g!==last){const e=document.createElement('h2');e.className='grp';e.textContent=G[g];ds[k].before(e);last=g}})}
 }</script>
-<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
 <script>{const o=new URLSearchParams(location.search).get('open');if(o){const d=document.querySelector('#list details[data-slug="'+o+'"]');if(d){d.open=true;const sm=d.querySelector('summary');sm.style.outline='3px solid #f0c46a';sm.style.borderRadius='10px';setTimeout(()=>sm.scrollIntoView({block:'start',behavior:'smooth'}),150);setTimeout(()=>sm.style.outline='',5000)}}}</script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=29"></script>
+<script src="../../assets/search.js?v=30"></script>
 </body></html>

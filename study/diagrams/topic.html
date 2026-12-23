@@ -86,10 +86,10 @@ document.getElementById('out').innerHTML=(t.tabs?`<div class="dgtabs" role="tabl
 const nav=(j,a,b)=>`<a href="?t=${T[j].slug}">${a}${esc(T[j].t)}${b}</a>`;
 document.getElementById('pn').innerHTML=`<span>${i>0?nav(i-1,'⬅️ Previous: ',''):''}</span><span>${i<T.length-1?nav(i+1,'Next: ',' ➡️'):''}</span>`;
 }</script>
-<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
 <script>{const sl=new URLSearchParams(location.search).get('t');if(sl){document.querySelectorAll('nav.crumbs a').forEach(a=>{const h=a.getAttribute('href');if(h==='./')a.href='./?open='+encodeURIComponent(sl);if(h==='../../#diagrams')a.href='../../?from='+encodeURIComponent(sl)+'#diagrams'})}}</script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=29"></script>
+<script src="../../assets/search.js?v=30"></script>
 </body></html>

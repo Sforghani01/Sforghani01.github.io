@@ -1,6 +1,6 @@
 # 🚀 Sol Forghani: Cybersecurity TAM Portfolio
 
-🛡️ Technical Account Manager · Customer Success Engineer · 📍 Los Angeles, CA
+🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer · 📍 Los Angeles, CA
 
 🌐 **Live site:** [sforghani01.github.io](https://sforghani01.github.io) · 🔗 [LinkedIn](https://www.linkedin.com/in/sol-forghani-8b628339/) · 📄 [Resume (PDF)](https://sforghani01.github.io/Sol_Resume.pdf)
 
