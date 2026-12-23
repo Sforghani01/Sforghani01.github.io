@@ -100,8 +100,8 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="partpane" id="part-1" hidden>
 <h2 class="part">🏠 Part 2: SOAR House Analogy <span>(simple, one loop)</span></h2>
 <p style="color:var(--mut);margin:0 0 18px">1️⃣ First <b>the parts</b>: who's in the house (sensors, cameras, the recorder, the SOC, the smart-home hub). 2️⃣ Then <b>the process</b>: what they do when the alarm rings (the 12 steps).</p>
-<div id="hzslot"></div><script src="house-pic.js?v=2"></script>
-<div id="hzslot2"></div><script src="house-pic-wf.js?v=3"></script>
+<div id="hzslot"></div><script src="house-pic.js?v=3"></script>
+<div id="hzslot2"></div><script src="house-pic-wf.js?v=4"></script>
 
 <section class="route" aria-label="The smart home handling one alarm">
 <p class="hook">🚨 One alarm, handled end to end: <b>(Story first.)</b> Trigger, Check, Group, Loop · Look, Pick, Ask, Settings · Act, Tell, Catch, Close. <span style="font-weight:400">🎛️ Settings are found last, but on the canvas they sit at the top.</span></p>
@@ -179,7 +179,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 </div>
 </div>
 </div>
-<div id="hzslot3"></div><script src="house-pic-nest.js?v=3"></script>
+<div id="hzslot3"></div><script src="house-pic-nest.js?v=4"></script>
 <section class="route" style="margin:0 0 22px" aria-label="The grocery delivery: a nested loop in the house">
 <p class="hook">🏠 <b>In the house: the grocery delivery.</b> 🚉 The same 0 to 12 steps, with a 📦 box loop holding a 🍎 fruit loop. 👆 Click a step.</p>
 <div class="track" id="ntrack"></div>
@@ -261,7 +261,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 
-<script src="../../assets/row-sync.js?v=3"></script>
+<script src="../../assets/row-sync.js?v=4"></script>
 <script>
 {
 const S=[
@@ -282,7 +282,7 @@ const st=s=>`<button class="st ${s[3]==='in'?'':s[3]}" data-i="${s[0]}" aria-pre
 const tr=document.getElementById('track');
 tr.innerHTML=S.slice(0,5).map(st).join('')+`<div class="zone">${S.filter(s=>s[3]==='in'||s[3]==='set').map(st).join('')}</div>`+S.slice(11).map(st).join('');
 const card=document.getElementById('card');
-const show=i=>{if(window.rowSync)rowSync(String(i));const s=S[+i];card.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${s[0]}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${s[0]} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+const show=i=>{if(window.rowSync)rowSync(String(i));const s=S[+i];card.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${s[0]}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${s[0]} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)));const wf=document.getElementById('hz-wf');if(wf)wf.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n===String(i)))};
 tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.dataset.i)});
 show(9);
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
@@ -357,9 +357,9 @@ const nt=document.getElementById('ntrack');
 nt.innerHTML=N.slice(0,4).map(nst).join('')+`<div class="zone box">${N.filter(s=>s[3]==='box'&&+s[0]<6).map(nst).join('')}<div class="zone fruit">${N.filter(s=>s[3]==='fruit'||s[3]==='set').map(nst).join('')}</div>${N.filter(s=>s[3]==='box'&&+s[0]>9).map(nst).join('')}</div>`+N.slice(11).map(nst).join('');
 const nc=document.getElementById('ncard');
 const NMAP=[0,1,2,3,4,5,5,7,8,9,10,11,12];
-const nshow=i=>{const s=N[+i];const ls=NMAP[+s[0]];nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${ls}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${ls} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<5?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
+const nshow=i=>{const s=N[+i];const ls=NMAP[+s[0]];if(window.rowSync)rowSync(String(ls));nc.innerHTML=`<div><h3>${s[0]} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[7]}</p><p style="margin:10px 0 0"><a class="tolog" href="#step-${ls}" style="font-weight:700;font-size:17px;padding:5px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;display:inline-block">🧠 Open step ${ls} in the 12-step logic ➡️</a></p></div><dl><dt>💻 In SOAR</dt><dd>${s[5]}</dd><dt>🧩 Workflow step</dt><dd>${s[6]}</dd><dt>📍 Where it sits</dt><dd>${s[3]==='box'?'📦 Inside the box loop':s[3]==='fruit'?'🍎 Inside the fruit loop':+s[0]<5?'Before the loops':'After both loops / on every outside step'}</dd></dl>`;nt.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
 nt.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)nshow(b.dataset.i)});
-nshow(7);
+nshow(7);show(9);
 for(const [id,def] of [['tabs','map'],['tabs3','logic']]){const tl=document.getElementById(id);const ps=[...tl.querySelectorAll('.tab')].map(t=>t.dataset.p);
 const open=p=>{tl.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));ps.forEach(x=>{const el=document.getElementById('p-'+x);if(el)el.hidden=x!==p})};
 tl.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)open(t.dataset.p)});open(def)}
@@ -415,6 +415,15 @@ for(const id of Object.keys(NM)){const z=document.getElementById(id);if(!z)conti
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
 <script>{const b=document.getElementById('loopex');if(b)b.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;b.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.lx').forEach(p=>p.hidden=p.id!=='lx-'+t.dataset.x)});}</script>
-<script src="../../assets/search.js?v=27"></script>
-<script>window.addEventListener("load",function(){rowKeys({"#logicRows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]})})</script>
+<script src="../../assets/search.js?v=28"></script>
+<script>window.addEventListener("load",function(){
+/* w1 to w12 = the "who's who" picture; 0 to 12 = the steps */
+const who=document.getElementById('hz-soar'),wf=document.getElementById('hz-wf');
+const lit=(z,a)=>z.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',a.includes(e.dataset.n)));
+who.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t)rowSync('w'+t.dataset.n)});
+who.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' '))rowSync('w'+t.dataset.n)});
+const step=n=>{const b=document.querySelector('#track .st[data-i="'+n+'"]');if(b)b.click();const m=document.querySelector('#ntrack .st[data-i="'+n+'"]');if(m)m.click();rowSync(n)};
+window.rowPick=k=>{if(k[0]==='w'){lit(who,[k.slice(1)]);rowSync(k)}else step(k)};
+window.rowPickMany=a=>{const w=a.filter(x=>x[0]==='w').map(x=>x.slice(1)),n=a.filter(x=>x[0]!=='w');if(w.length)lit(who,w);if(n.length){step(n[0]);lit(wf,n);document.querySelectorAll('#track .st').forEach(b=>b.setAttribute('aria-pressed',n.includes(b.dataset.i)))}rowSync(a.join(' '))};
+rowKeys({"#logicRows": ["0","1","2","3","4","5","6","7","8","9","10","11","12",""],"#mapRows": ["","w12","w1","w2","w3","w4","w4","w5","","w10","w6","w9","12"],"#actRows": ["w11 9","w7 w8 9","w9 10"],"#sayRows": ["w5","w4","","w9"],"#excRows": ["9","","5","5","10 12","1","4","7","9","6 8","8"],"#scoreRows": ["8","5 6","7","5","5 11","8"],"#ruleRows": ["0","8","7","3 4","3 4","4","5","5 6","9","","12"],"#p-why tbody": ["6","5","4","11","1","","5","3 4","11","9","8"],"#nestRows": ["4","4","4","10","5","4","","4"]})})</script>
 </body></html>

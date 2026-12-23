@@ -40,7 +40,7 @@ window.TRACKS=[
 {id:"cloud",t:"☁️ Cloud",k:"cloud aws azure gcp google iam s3 bucket ec2 entra sentinel",
  steps:[
  ["📚 1. Learn the basics",[["☁️ Cloud cheat sheet","cheatsheets/cloud/","AWS, Azure, Google Cloud side by side"]]],
- ["🏠 2. Picture it",[["☁️ Cloud Buildings","study/cloud-buildings/","Cloud as an apartment building"]]],
+ ["🏠 2. Picture it",[["🏢 Cloud Buildings","study/cloud-buildings/","Three clouds as three buildings"],["🏎️ Cloud Car","study/cloud-car/","Three clouds as three race teams"]]],
  ["🛠️ 3. Troubleshoot it",[["☁️ Cloud Access / API","study/troubleshooting/topic.html?t=cloud","Which identity is making the call"]]],
  ["🔑 4. Identity in the cloud",[["🔑 Identity and access","study/diagrams/topic.html?t=iam","IAM, roles and SSO, the same ideas in every cloud"]]]],
  rel:["devops","identity","web"]},
@@ -86,7 +86,7 @@ window.TRACKS=[
 {id:"devops",t:"🐳 Containers + DevOps",k:"ci/cd kubernetes k8s docker container containers pod pods helm ci cd cicd pipeline devops gitlab github actions build deploy",
  steps:[
  ["🧩 1. Learn the basics",[["🐳 Containers cheat sheet: Basics","cheatsheets/containers/#tab=🧩 Basics","Images, containers, pods, nodes"]]],
- ["🏠 2. Picture it",[["🏢 Containers + Kubernetes Building","study/k8s-building/","A cluster as a building"],["🏠 CI/CD House analogy","study/cicd-house/","Build → test → deploy as building a house"],["🏎️ CI/CD Car analogy","study/cicd-car/","The same pipeline as a race car"]]],
+ ["🏠 2. Picture it",[["🏢 Containers + Kubernetes Building","study/k8s-building/","A cluster as an apartment complex"],["🏎️ Containers + Kubernetes Car","study/k8s-car/","A cluster as a race team"],["🏠 CI/CD House analogy","study/cicd-house/","Build → test → deploy as building a house"],["🏎️ CI/CD Car analogy","study/cicd-car/","The same pipeline as a race car"]]],
  ["🛠️ 3. Troubleshoot it",[["🐳 Containers + Kubernetes","study/troubleshooting/topic.html?t=containers","CrashLoopBackOff, image pulls, networking"],["🛠️ Containers cheat sheet: Common Errors","cheatsheets/containers/#tab=🛠️ Common Errors","What each error means and the fix"]]],
  ["⌨️ 4. Practice the commands",[["🐳 Docker Commands","cheatsheets/containers/#tab=🐳 Docker Commands","build, run, logs, exec"],["☸️ kubectl Commands","cheatsheets/containers/#tab=☸️ kubectl Commands","get, describe, logs, rollout"]]]],
  rel:["cloud","code","web"]},

@@ -48,7 +48,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media(max-width:900px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.zones{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div id="hzslot"></div><script src="house-pic.js?v=4"></script>
+<div id="hzslot"></div><script src="house-pic.js?v=5"></script>
 <p class="anchor" style="margin:4px 0 10px">👇 The 15 tactics are the thief's route below: click one to open it. Or see them all in the 🛡️ All 15 tactics tab.</p>
 <section class="route" aria-label="The thief's route">
 <p class="anchor">💬 Case it → Get in → Settle in → Room to room → Grab the jewels → Wreck it <span style="color:var(--amb);font-weight:600">🔄 roughly in this order</span></p>
@@ -145,7 +145,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <p class="say">"The SOC is the security control room. SOAR (Security Orchestration, Automation and Response) is the extra pair of hands that checks every alarm the second it rings, so the people in the room only chase real burglars."</p>
 </div>
 
-<script src="../../assets/row-sync.js?v=3"></script>
+<script src="../../assets/row-sync.js?v=4"></script>
 <script>
 {
 const Z=[
@@ -175,11 +175,17 @@ const zs=document.getElementById('zones');
 zs.innerHTML=Z.map(([n,c,ss])=>`<div class="zone" style="--c:${c}"><h3>${n}</h3>${ss.map(s=>{S.push(s);return `<button class="s" style="--c:${c}" data-i="${S.length-1}" aria-pressed="false">${s[0]}<span class="th">${s[1]}</span></button>`}).join('')}</div>`).join('');
 const card=document.getElementById('card');
 const show=i=>{if(window.rowSync)rowSync(String(i));const s=S[i];card.innerHTML=`<div><h3>${s[0]}</h3><p class="thief">🥷 ${s[2]}</p></div><dl><dt>💻 In security</dt><dd>${s[3]}</dd><dt>👀 What spots it</dt><dd>${s[4]}</dd><dt>🔗 Official page</dt><dd><a href="https://attack.mitre.org/tactics/${s[1]}/">${s[1]} on attack.mitre.org</a></dd></dl>`;zs.querySelectorAll('.s').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)))};
-zs.addEventListener('click',e=>{const b=e.target.closest('.s');if(b)show(+b.dataset.i)});
-show(10);
+zs.addEventListener('click',e=>{const b=e.target.closest('.s');if(b)full(+b.dataset.i)});
 const PIN={"1":[0],"2":[1,13],"3":[2],"4":[2],"5":[8,4],"6":[6],"7":[7],"8":[2],"9":[9,10],"10":[5],"11":[],"12":[10],"13":[11,13],"14":[12],"15":[14],"16":[2,8],"17":[3,10]};
 const hz=document.getElementById('hz-mitre');
-if(hz)hz.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t)return;const m=PIN[t.dataset.n]||[];zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));if(m.length){show(m[0]);zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));const first=zs.querySelector('.s[data-i="'+m[0]+'"]');if(first)first.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+/* tactic -> every matching number on the picture, and back */
+const lit=a=>{if(hz)hz.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',a.includes(e.dataset.n)))};
+const full=i=>{show(i);const a=Object.keys(PIN).filter(n=>PIN[n].includes(i));lit(a);if(window.rowSync)rowSync([i].concat(a.map(n=>'p'+n)).join(' '))};
+const press=n=>{const b=hz&&hz.querySelector('.pin[data-n="'+n+'"]');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}))};
+window.rowPick=k=>k[0]==='p'?press(k.slice(1)):full(+k);
+window.rowPickMany=a=>{if(a[0][0]==='p'){press(a[0].slice(1));const ns=a.map(x=>x.slice(1)),m=[...new Set(ns.flatMap(n=>PIN[n]||[]))];lit(ns);zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));rowSync(a.concat(m).join(' '))}else{full(+a[0]);const ps=Object.keys(PIN).filter(n=>PIN[n].some(i=>a.includes(String(i))));lit(ps);zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',a.includes(b.dataset.i)));rowSync(a.concat(ps.map(n=>'p'+n)).join(' '))}};
+full(10);
+if(hz)hz.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!t)return;const m=PIN[t.dataset.n]||[];zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));if(m.length)show(m[0]);lit([t.dataset.n]);if(window.rowSync)rowSync(m.concat('p'+t.dataset.n).join(' '));if(m.length){zs.querySelectorAll('.s').forEach(b=>b.classList.toggle('hl',m.includes(+b.dataset.i)));const first=zs.querySelector('.s[data-i="'+m[0]+'"]');if(first)first.scrollIntoView({block:'nearest',behavior:'smooth'})}});
 zs.addEventListener('click',()=>zs.querySelectorAll('.s.hl').forEach(b=>b.classList.remove('hl')));
 const tb2=document.getElementById('tacRows');tb2.innerHTML=S.map((x,i)=>`<tr><td>${i+1}</td><td>${x[0]}</td><td><a href="https://attack.mitre.org/tactics/${x[1]}/">${x[1]}</a></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join('');{const h=[...tb2.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb2.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))}
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
@@ -202,6 +208,6 @@ openTab(saved||'map');
 <footer>🛡️ Tactic names and IDs come from the public <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> framework. The house is my own way of explaining them.</footer></div>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=27"></script>
-<script>window.addEventListener("load",function(){rowKeys({"#tacRows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]})})</script>
+<script src="../../assets/search.js?v=28"></script>
+<script>window.addEventListener("load",function(){rowKeys({"#tacRows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"], "#mapRows": ["p15", "p3 p4", "p8", "p5 p10", "p6 p7", "p11", "p9", "p12", "p13", "p13", "p1"], "#storyRows": ["0", "1", "2", "3", "4", "12", "5 10 11 13 14"], "#p-risk tbody": ["11 13", "9 10"]})})</script>
 </body></html>
