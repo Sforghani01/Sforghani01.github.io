@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏠 Identity + Access House Analogy | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="Identity and access explained as a house: the door guard is MFA, one badge is SSO, wristbands and tickets are Kerberos, and the key safe is PAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--pan2:#222b3a;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a;--ok:#6fd49a;--red:#f08a7a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 18px;max-width:78ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:18px;text-decoration:none}
+.back:hover{text-decoration:underline}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* labeled pictures */
+.hz{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 18px}
+.hz .pic{align-self:start;background:#0f1a2b;border:1px solid #2c3746;border-radius:10px;overflow:hidden}
+.hz svg{display:block;width:100%;height:auto}
+.hz .pin{cursor:pointer}.hz .pin circle{fill:#f0c46a;stroke:#141821;stroke-width:3}.hz .pin text{font:700 14px Calibri,Carlito,"Segoe UI",system-ui,sans-serif;fill:#141821;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hz .pin.on circle{fill:#4fc3b5;stroke:#fff}
+.hz ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:800px){.hz ol{grid-template-columns:minmax(0,1fr)}}
+.hz li button{width:100%;text-align:left;background:#1d2532;border:1px solid #2c3746;border-radius:8px;color:#e8edf4;font:inherit;font-size:19px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;min-height:44px}
+.hz li button .no{background:#f0c46a;color:#141821;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:15px}
+.hz li button b{display:block}.hz li button span.m{color:#9fb0c4}
+.hz li button.on{border-color:#4fc3b5;background:#1f3b44}.hz li button.on .no{background:#4fc3b5}
+.hz li button:focus-visible{outline:2px solid #7fb2e5;outline-offset:2px}
+.hz h2{grid-column:1/-1;margin:0;font-size:20px}
+@media(max-width:760px){.hz{grid-template-columns:minmax(0,1fr)}.hz ol{max-height:none}}
+
+/* route */
+.route{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.hook{font-size:17px;font-weight:600;margin:0 0 12px}
+.hook b{color:var(--teal)}
+.track{display:flex;flex-wrap:wrap;gap:8px}
+.zone{display:flex;flex-wrap:wrap;gap:8px;border:2px dashed var(--amb);border-radius:10px;padding:22px 8px 8px;position:relative;flex:1 1 420px}
+.zone::before{content:"🔁 for each car that's beeping";position:absolute;top:2px;left:10px;font-size:16px;color:var(--amb);font-weight:600}
+.st{flex:1 1 92px;min-height:76px;background:var(--pan2);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;color:var(--ink);font:inherit;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.st .n{font-size:16px;color:var(--mut)}.st .w{font-weight:700}
+.st.set{border-top-color:var(--amb);border-style:dashed}.st.set .w::after{content:" ⬆️ sits at top";font-size:12px;color:var(--amb);display:block}
+.st.catch{border-top-color:var(--red)}.st.close{border-top-color:var(--ok)}.st.story{border-top-color:var(--mut)}
+.st:hover{background:#28344a}
+.st:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.st[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.card{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#11161f;border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:22px}
+.card .home{font-size:18px;color:var(--teal);margin:0 0 10px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.say{border-left:3px solid var(--amb);padding:4px 0 4px 12px;color:#f4e2b8;margin:0;font-style:italic}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}.st{flex-basis:30%}}
+
+/* tabs + tables */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.tab:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}
+tr:nth-child(even) td{background:#223040}
+td:first-child{font-weight:700}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--mut);font-size:18px;margin:10px 0 0}
+.tree{background:#121820;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.7}
+.tree .l2{padding-left:22px;border-left:2px dashed var(--amb);margin-left:6px}.tree .l3{padding-left:22px;border-left:2px dashed var(--blue2);margin-left:6px}
+.tree .tag{color:var(--mut);font-size:17px}
+.zone.box::before{content:"📦 Box loop (outer): for each box"}
+.zone.fruit{border-color:var(--blue2);flex:1 1 100%}
+.zone.fruit::before{content:"🍎 Fruit loop (inner): for each fruit in this box";color:var(--blue2)}
+.nesthouse{margin:0 0 22px}
+.part{font-size:26px;margin:8px 0 14px}.part span{color:var(--mut);font-weight:400;font-size:20px}.part.p2{margin-top:34px;padding-top:22px;border-top:3px solid var(--line)}
+.tabgrp{width:100%;font-size:19px;color:var(--ink);margin:0 0 2px;font-weight:700}.tabgrp.l2{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}.tabgrp span{color:var(--mut);font-weight:400;font-size:18px}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:18px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+#p-why tbody{counter-reset:q}#p-why tbody tr{counter-increment:q}#p-why tbody td:nth-child(2)::before{content:counter(q) ". ";font-weight:700}
+.tabs.parts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px;padding:0 0 14px;border-bottom:4px solid var(--amb)}.tabs.parts .tab{flex:1 1 260px;font-size:24px;font-weight:700;padding:18px 22px;border:3px solid var(--amb);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.35)}.tabs.parts .tab:hover{background:#2a3445}.tabs.parts .tab[aria-selected=true]{background:var(--amb);color:#141821;box-shadow:0 0 0 3px rgba(240,196,106,.35)}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#analogies">⬅️ 🏠 Back to all analogies</a><a href="../../">🚀 Home</a></nav>
+<h1>🏠 Identity + Access House Analogy</h1>
+<div class="ana-switch" style="display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 18px"><span style="font-weight:700;font-size:18px;align-self:center">🔀 Pick a version:</span><span aria-current="page" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;background:#7fb2e5;color:#0b1220">🏠 House version ✅ You're here</span><a href="../identity-car/" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:20px;padding:12px 24px;border-radius:14px;border:3px solid #7fb2e5;text-decoration:none;color:inherit">🏎️ Car version ➡️</a></div>
+<p class="sub">🏠 The house is the company · 👤 the people with badges are the users · 🚪 the rooms are the apps · follow one person from the front door (#1) to the day they move out (#10).</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">📚 Cheat sheet:</span><a href="../../cheatsheets/identity/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔑 Identity + Access ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../troubleshooting/topic.html?t=sso" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔑 SSO ➡️</a><a href="../troubleshooting/topic.html?t=kerberos" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🎟️ Kerberos ➡️</a><a href="../troubleshooting/topic.html?t=ldap" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">📇 LDAP ➡️</a><a href="../troubleshooting/topic.html?t=pam-rotation" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔐 PAM rotation ➡️</a><a href="../troubleshooting/topic.html?t=ad-bridging" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🌉 AD bridging ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🗺️ Diagrams:</span><a href="../diagrams/topic.html?t=iam" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔑 Identity and access ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🏎️ Analogy:</span><a href="../identity-car/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🏎️ Identity Car ➡️</a></div>
+<p style="color:var(--mut);margin:0 0 18px">🖼️ Tap a number on the picture, a stop on the route or a table row: they all light up together.</p>
+<div id="hzslot"></div><script src="house-pic.js?v=1"></script>
+<section class="route" aria-label="Identity and access, step by step">
+<p class="hook">🔑 The whole journey: <b>Login · Directory · SSO · Token · Kerberos · Clock · Roles · Service account · PAM · Leaver</b></p>
+<div class="track" id="track"></div>
+<div class="card" id="card"></div>
+</section>
+<div class="tabs" role="tablist" id="tabs">
+<button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
+<button class="tab" role="tab" data-p="map" aria-selected="true">🗺️ House map</button>
+<button class="tab" role="tab" data-p="ts" aria-selected="false">🛠️ When a door won't open</button>
+<button class="tab" role="tab" data-p="say" aria-selected="false">🎤 Say it</button>
+</div>
+<div class="pane" id="p-how" hidden>
+<h2>📖 How to Use</h2>
+<ul class="plain">
+<li>🖼️ <b>Tap a number</b> on the picture, or <b>click a stop</b> on the route: the pin, its label, the card and the table rows light up together. Clicking a row works too.</li>
+<li>🔢 The 10 numbers mean the same thing on the 🏠 House and 🏎️ Car versions.</li>
+<li>🗺️ <b>House map</b> is the one-page cheat sheet; 🛠️ <b>When a door won't open</b> ties each problem to the real check; 🎤 <b>Say it</b> has plain-English answers.</li>
+</ul>
+</div>
+<div class="pane" id="p-map">
+<h2>🗺️ House map: who's who</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏠 In the house</th><th>🔑 In identity</th></tr></thead><tbody><tr><td>🏠 The house</td><td>The company and its systems</td></tr><tr><td>🚪 The rooms</td><td>The apps and servers</td></tr><tr><td>🪪 Guard at the front door + a call to your phone</td><td>Authentication + MFA</td></tr><tr><td>📒 House register on the front desk</td><td>Directory: Active Directory, Entra ID, LDAP</td></tr><tr><td>🏢 Front desk that hands out badges</td><td>Identity Provider (IdP) and SSO</td></tr><tr><td>🎫 Badge with a stamp and an expiry time</td><td>SAML assertion / OIDC ID token</td></tr><tr><td>🎟️ Ticket booth</td><td>Kerberos KDC (on Windows, every domain controller)</td></tr><tr><td>🧣 Day wristband</td><td>TGT, about 10 hours by default</td></tr><tr><td>🏷️ Nameplate on the room door</td><td>SPN (Service Principal Name): no nameplate, no ticket</td></tr><tr><td>⏰ Hall clock</td><td>Clock skew: 5 minutes by default</td></tr><tr><td>🚦 Colored doors</td><td>Authorization: roles (RBAC) and least privilege</td></tr><tr><td>🤖 Robot vacuum with its own key</td><td>Service account</td></tr><tr><td>🔐 Key safe, camera and changing locks</td><td>PAM: vault, session recording, password rotation</td></tr><tr><td>🚨 Sealed emergency key behind glass</td><td>Break-glass account</td></tr><tr><td>👋 Moving out: the badge stops working</td><td>Leaver: account off, sessions ended</td></tr></tbody></table></div>
+</div>
+<div class="pane" id="p-ts" hidden>
+<h2>🛠️ When a door won't open</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏠 In the house</th><th>🔍 What went wrong</th><th>🔑 What to check</th></tr></thead><tbody><tr><td>🎫 Nobody's badge works anymore</td><td>The front desk's stamp changed or expired</td><td>SSO: check the signing certificate, then the ACS URL and entity ID</td></tr><tr><td>🚦 The badge works, but opens the wrong rooms</td><td>The badge lists the wrong group</td><td>SSO: check the groups or claims the IdP sent, then the role mapping</td></tr><tr><td>⏰ Every ticket is refused</td><td>Your watch doesn't match the hall clock</td><td>Kerberos: sync the client, server and domain controller to one time source</td></tr><tr><td>🏷️ No ticket for one room</td><td>The room has no nameplate, or two of them have the same one</td><td>Kerberos: look for a missing or duplicate SPN with <code>setspn -Q</code></td></tr><tr><td>📒 The front desk can't find you</td><td>It's looking on the wrong page of the register, or it can't open the register</td><td>LDAP: check the bind account, the base DN and the filter</td></tr><tr><td>🔐 The robot stopped after the lock changed</td><td>The lock changed, but the robot still has the old key</td><td>PAM: update every service, task and app that uses the account</td></tr></tbody></table></div>
+<p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px"><a href="../../cheatsheets/identity/#tab=🛠️ Troubleshooting" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🔑 Full identity troubleshooting table ➡️</a><a href="../troubleshooting/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">👑 Master troubleshooting flow ➡️</a></p>
+</div>
+<div class="pane" id="p-say" hidden>
+<h2>🎤 Say it</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>❓ If they ask</th><th>💬 What to say</th></tr></thead><tbody><tr><td>🪪 Authentication vs authorization?</td><td>"Authentication is the guard at the front door checking who you are. Authorization is the colored doors deciding what you can do once you're in."</td></tr><tr><td>🏢 What is SSO?</td><td>"The front desk checks you once and gives you one badge that every door trusts. Fewer passwords, but it makes the desk critical, so it needs MFA."</td></tr><tr><td>🎟️ Explain Kerberos simply</td><td>"You prove who you are once and get a wristband, the TGT. Then you show the wristband at the booth and get a ticket for one room. Your password never goes to the room itself."</td></tr><tr><td>🔐 Why does a company need PAM?</td><td>"Because of the master keys. Instead of people carrying them, they borrow one from a safe, on camera, and the lock changes afterward. A stolen copy stops working."</td></tr><tr><td>🤖 What gets missed most?</td><td>"In my view, the robot and the leaver: machine accounts nobody owns, and badges that still work after someone has gone."</td></tr></tbody></table></div>
+</div>
+<script src="../../assets/row-sync.js?v=3"></script>
+<script>{
+const S=[["0", "🪪", "Login + MFA", "", "The guard at the front door checks your ID, then calls your phone to be sure it's really you", "Authentication (AuthN): proving who you are with a password plus a second factor (MFA) or a passkey", "\"Authentication is the guard at the front door: show your ID, then prove it's really you.\""], ["1", "📒", "Directory", "", "The house register on the front desk: everyone who lives or works here, and which group they're in", "Active Directory, Entra ID or OpenLDAP; apps look people up with LDAP (389) or LDAPS (636)", "\"The directory is the house register: every lookup starts there.\""], ["2", "🏢", "IdP + SSO", "", "The front desk checks you once and hands you one badge that opens many doors", "The Identity Provider (IdP) logs you in once, and many apps trust it: Single Sign-On (SSO)", "\"SSO is one badge from the front desk instead of a different key for every door.\""], ["3", "🎫", "Token (SAML / OIDC)", "", "The badge itself: your name, your group, an expiry time and the front desk's stamp", "A signed SAML assertion or OIDC ID token with claims: who you are, your groups and when it expires", "\"The token is the badge: the door trusts it because of the stamp, not because it knows you.\""], ["4", "🎟️", "Kerberos", "", "The ticket booth: show your day wristband and get a ticket for one room", "Login gives you a TGT (the wristband); the KDC swaps it for a service ticket for one service, found by its SPN", "\"Kerberos is a wristband and tickets: prove yourself once, then get a ticket for each room.\""], ["5", "⏰", "Clock", "", "The hall clock: if yours is more than 5 minutes off, your ticket is refused", "Kerberos clock skew: 5 minutes by default. SAML and OIDC tokens have start and end times too", "\"When tickets fail for no clear reason, I check the clock first.\""], ["6", "🚦", "Roles + least privilege", "", "The colored doors upstairs: your badge opens only the rooms your job needs", "Authorization (AuthZ): role-based access control (RBAC) and least privilege decide what you can do", "\"Authorization is the colored doors: being inside the house doesn't open every room.\""], ["7", "🤖", "Service account", "", "The robot vacuum has its own key, and nobody remembers which doors it opens", "A non-human account used by an app or script: often has too much access and is rarely rotated", "\"A service account is the robot's key: nobody holds it, so nobody notices when it opens too much.\""], ["8", "🔐", "PAM vault + rotation", "", "The key safe in the basement: borrow the master key, the camera records you, and the lock changes afterward", "Privileged Access Management: vault, check-out, just-in-time access, session recording and password rotation", "\"PAM is the key safe: you borrow the master key, you're on camera, and the lock changes when you're done.\""], ["9", "👋", "Leaver", "", "Someone moves out: their badge stops working the same day, before they reach the street", "Joiner / mover / leaver: turn the account off, end its sessions and take away its access when someone leaves", "\"The leaver check is simple: does the badge still work after they moved out?\""]];
+const st=s=>`<button class="st" data-i="${s[0]}" aria-pressed="false"><span class="n">${+s[0]+1} ${s[1]}</span><span class="w">${s[2]}</span></button>`;
+const tr=document.getElementById('track');tr.innerHTML=S.map(st).join('');
+const card=document.getElementById('card');
+const show=i=>{const s=S[+i];card.innerHTML=`<div><h3>${+s[0]+1} ${s[1]} ${s[2]}</h3><p class="home">🏠 ${s[4]}</p><p class="say">💬 ${s[6]}</p></div><dl><dt>🔑 In identity</dt><dd>${s[5]}</dd></dl>`;tr.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)));if(window.rowSync)rowSync(String(i));if(window.idOn)idOn(String(i))};
+tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.dataset.i)});
+show(0);
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+rowKeys({"#p-map tbody": ["", "", "0", "1", "2", "3", "4", "4", "4", "5", "6", "7", "8", "8", "9"], "#p-ts tbody": ["3", "6", "5", "4", "1", "8"], "#p-say tbody": ["0", "2", "4", "8", "7"]});
+const tb=document.getElementById('tabs');tb.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tb.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
+}</script>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
+<script src="../../assets/study-check.js"></script>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/copy-code.js?v=2"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+<script src="../../assets/search.js?v=27"></script>
+</body></html>

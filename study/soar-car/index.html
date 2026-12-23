@@ -92,7 +92,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <p class="sub">🏎️ The company is an F1 team · 📹 the detection tools are the car's sensors and cameras · 🏁 the SOC (Security Operations Center) is the pit wall · 🤖 <b>SOAR (Security Orchestration, Automation and Response) is the car's computer</b> that checks every alarm the second it goes off, locks things down and radios for help, so the engineers only chase real threats.</p>
 <div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../../study/troubleshooting/topic.html?t=soar" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">⚙️ SOAR ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">📚 Cheat sheet:</span><a href="../../cheatsheets/soar/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">⚙️ SOAR ➡️</a></div>
 <p style="color:var(--mut);margin:0 0 18px">🖼️ Tap a number on the car or a step on the route: both light up together. 🗺️ The Car map tab has who's who. 🧠 The workflow logic behind it (12-step method, nested loops, scoring) is the same for both versions: <a href="../soar-house/">open it on the 🏠 House version</a>.</p>
-<div id="hzslot"></div><script src="car-pic.js?v=2"></script>
+<div id="hzslot"></div><script src="car-pic.js?v=3"></script>
 <section class="route" aria-label="The F1 car handling one garage alarm">
 <p class="hook">🚨 One garage alarm, handled end to end: <b>(Story first.)</b> Trigger, Check, Group, Loop · Look, Pick, Ask, Settings · Act, Tell, Catch, Close. <span style="font-weight:400">🎛️ Settings are found last, but on the canvas they sit at the top.</span></p>
 <div class="track" id="track"></div>
@@ -101,6 +101,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="tabs" role="tablist" id="tabs">
 <button class="tab" role="tab" data-p="how" aria-selected="false">📖 How to Use</button>
 <button class="tab" role="tab" data-p="map" aria-selected="true">🗺️ Car map</button>
+<button class="tab" role="tab" data-p="steps" aria-selected="false">🧠 12 steps</button>
 <button class="tab" role="tab" data-p="act" aria-selected="false">⚖️ Act or ask</button>
 <button class="tab" role="tab" data-p="say" aria-selected="false">🎤 Say it</button>
 </div>
@@ -109,6 +110,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <ul class="plain">
 <li>🖼️ <b>Tap a number</b> on the car, or <b>click a step</b> on the route: the pin, its label and the step card all light up together.</li>
 <li>🔁 The amber box is the loop: the computer checks each team car one at a time.</li>
+<li>🔢 <b>Click a number or a table row</b>: the matching rows, pin and step light up together.</li>
 <li>🗺️ <b>Car map</b> is the one-page cheat sheet; 🎤 <b>Say it</b> has plain-English answers for interviews and executive conversations.</li>
 <li>🧠 Each step's card links to that step in the 12-step logic on the House version.</li>
 </ul>
@@ -116,6 +118,10 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <div class="pane" id="p-map">
 <h2>🗺️ Car map: who's who</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>🏎️ In the car</th><th>💻 In security</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+</div>
+<div class="pane" id="p-steps" hidden>
+<h2>🧠 The 12 steps, one row each</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🔢 Step</th><th>🏎️ In the car</th><th>💻 In SOAR</th></tr></thead><tbody id="stepRows"></tbody></table></div>
 </div>
 <div class="pane" id="p-act" hidden>
 <h2>⚖️ Lock it now, or radio the boss first?</h2>
@@ -136,6 +142,7 @@ tr.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(b.data
 show(9);
 const rows=(id,d)=>{const tb=document.getElementById(id);tb.innerHTML=d.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');const h=[...tb.closest('table').tHead.rows[0].cells].map(c=>c.textContent);[...tb.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))};
 rows('mapRows',[["🏎️ The F1 team", "The company"], ["🥷 A spy from a rival team", "The threat actor"], ["🧲 Sensors all over the car body", "EDR (Endpoint Detection and Response)"], ["📹 Onboard and garage cameras", "NDR (Network Detection and Response)"], ["📼 The accident data recorder that saves every reading", "SIEM (Security Information and Event Management)"], ["🏁 The pit wall", "SOC (Security Operations Center)"], ["🎧 The race engineer on the pit wall", "SOC analyst"], ["🤖 The car's electronic control unit (ECU)", "SOAR platform"], ["🧠 A strategy AI that investigates on its own", "AI agents (agentic SOC)"], ["📜 The team rulebook", "Playbook / runbook / workflow"], ["〰️ The wiring loom from the ECU to every part", "Integrations (API connections)"], ["📻 Radioing the team boss before a big call", "Human-in-the-loop approval"], ["📋 The incident log", "Case + run log"]]);
+rows('stepRows',S.map(s=>[s[0]+' '+s[1]+' '+s[2],s[4],s[5]]));
 rows('actRows',[["💻 A setup laptop left unlocked in the garage", "Locks it remotely right away and tells the engineer they can unlock it", "Low-impact, reversible: act automatically, give the SOC an undo button"], ["🎫 Someone is using a cloned paddock pass", "Cancels that pass and locks the garage now; the real owner gets a new one", "Clear high-risk signal: act now, undo afterward"], ["🏁 Thinking about pulling the car from the race", "Radios the team boss first and waits; no answer in 30 minutes → keeps the car in the garage, never stops it mid-race", "High-impact or unsure: ask first, with a timeout and a safe default"]]);
 rows('sayRows',[["🤖 What is SOAR?", "\"If the company is an F1 team, the sensors and cameras are the detection tools and the pit wall is the SOC. SOAR is the car's computer: it checks every alarm the second it goes off, locks things down and radios for help, so the engineers only chase real threats.\""], ["⚡ Why does it matter?", "\"An engineer can't watch a thousand sensor alarms a night. The system handles the glitches, so people focus on the real intruder.\""], ["🧠 What does AI add?", "\"Classic automation follows the rulebook exactly. AI agents are like a strategy AI that looks into a strange signal on its own, while the rules still decide what's allowed.\""], ["🙋 What about trust?", "\"For anything big, like pulling the car from the race, it radios the boss first and waits. Small, reversible fixes, like locking a laptop, happen instantly with an undo button.\""]]);
 const tb=document.getElementById('tabs');tb.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tb.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t.dataset.p)});
@@ -145,6 +152,8 @@ document.getElementById('track').addEventListener('click',e=>{const b=e.target.c
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Customer Success Engineer</footer>
 <script src="../../assets/study-check.js"></script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/row-sync.js?v=3"></script>
+<script>rowKeys({"#mapRows": ["", "6", "2", "5", "3", "7", "7", "", "", "0", "5", "10", "12"], "#stepRows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "#actRows": ["9", "9", "10"]});rowPick("9")</script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=26"></script>
+<script src="../../assets/search.js?v=27"></script>
 </body></html>
