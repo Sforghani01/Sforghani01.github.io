@@ -24,7 +24,7 @@ var tag=function(table){
  [].slice.call(table.tBodies).forEach(function(tb){[].slice.call(tb.rows).forEach(function(tr){
   if(tr.querySelector('td.sc-cell,th.sc-cell'))return;
   var cells=tr.cells;if(!cells.length)return;
-  if(cells.length===1&&cells[0].colSpan>1){cells[0].colSpan=cells[0].colSpan+1;return}
+  if(cells.length===1&&cells[0].colSpan>1){if(!tr.dataset.scSpan){tr.dataset.scSpan=1;cells[0].colSpan=cells[0].colSpan+1}return}
   var td=document.createElement('td');td.className='sc-cell';td.innerHTML='<input type="checkbox" aria-label="Studied">';tr.insertBefore(td,tr.firstChild);
   tr.dataset.sc=rowKey(tr);
   td.querySelector('input').addEventListener('change',function(e){if(e.target.checked)done[tr.dataset.sc]=1;else delete done[tr.dataset.sc];save();paintAll()});

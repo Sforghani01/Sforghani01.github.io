@@ -22,7 +22,7 @@ window.TRACKS=[
  ["📚 3. Cheat sheets",[["🛡️ MITRE ATT&CK cheat sheet","cheatsheets/mitre/","Tactics and techniques"],["🔐 OWASP Top 10 cheat sheet","cheatsheets/owasp/","The 2025 web app risks"]]],
  ["🗺️ 4. See the diagrams",[["🧰 Security tools","study/diagrams/topic.html?t=tools","Which tool does what"],["🚨 SOC, SIEM and SOAR","study/diagrams/topic.html?t=soc","How alerts become action"],["🤖 AI in security","study/diagrams/topic.html?t=ai","Where AI helps and where it hurts"]]],
  ["🛠️ 5. Troubleshoot it",[["👑 Master troubleshooting flow","study/troubleshooting/","The one flow for any security tool issue"],["🌍 Website (down, slow or blocked)","study/troubleshooting/topic.html?t=website","Where OWASP issues show up for real"]]]],
- rel:["identity","soc","ir","networking"]},
+ rel:["aiagent","identity","soc","ir","networking"]},
 {id:"identity",t:"🔑 Identity and access",k:"identity iam access sso saml oidc oauth kerberos ldap active directory ad pam password mfa entra",
  steps:[
  ["🗺️ 1. See the big picture",[["🔑 Identity and access diagrams","study/diagrams/topic.html?t=iam","Authentication vs authorization, SSO, PAM"]]],
@@ -43,7 +43,7 @@ window.TRACKS=[
  ["🏠 2. Picture it",[["🏢 Cloud Buildings","study/cloud-buildings/","Three clouds as three buildings"],["🏎️ Cloud Car","study/cloud-car/","Three clouds as three race teams"]]],
  ["🛠️ 3. Troubleshoot it",[["☁️ Cloud Access / API","study/troubleshooting/topic.html?t=cloud","Which identity is making the call"]]],
  ["🔑 4. Identity in the cloud",[["🔑 Identity and access","study/diagrams/topic.html?t=iam","IAM, roles and SSO, the same ideas in every cloud"]]]],
- rel:["devops","identity","web"]},
+ rel:["aiagent","devops","identity","web"]},
 {id:"web",t:"🌍 Web, APIs and JSON",k:"web website api rest http https json jq curl status code tls certificate browser html integration",
  steps:[
  ["📚 1. Learn the basics",[["🌍 Websites cheat sheet","cheatsheets/web/","How a page loads"],["🌐 API cheat sheet","cheatsheets/api/","Status codes, auth, curl"]]],
@@ -55,10 +55,25 @@ window.TRACKS=[
  ["📚 1. Cheat sheets",[["🪟 Windows cheat sheet","cheatsheets/windows/","Basics, commands, PowerShell"],["🐧 Linux cheat sheet","cheatsheets/linux/","Basics and commands"],["🐍 Python cheat sheet","cheatsheets/python/","Scripting basics"]]],
  ["🛠️ 2. Troubleshoot it",[["🪟 Windows","study/troubleshooting/topic.html?t=windows","Login, remote access or rotation fails"],["🐧 Linux","study/troubleshooting/topic.html?t=linux","Reach it? SSH running? Keys right?"]]]],
  rel:["identity","networking"]},
+{id:"aiagent",t:"🤖 AI Agent Support + Security",k:"ai agent agents aiagent llm mcp rag guardrail injection bedrock vertex foundry",
+ steps:[
+ ["🧠 1. AI basics",[["🤖 AI in security","study/diagrams/topic.html?t=ai","The AI stack, RAG and where AI helps"],["🧠 AI tools and assistants","study/diagrams/topic.html?t=aitools","Assistants, agents and connections"]]],
+ ["⚡ 2. PowerShell basics",[["⚡ Windows cheat sheet: PowerShell Basics","cheatsheets/windows/#tab=⚡ PowerShell Basics","The words and the pattern: Verb-Noun"],["🪟 Windows troubleshooting","study/troubleshooting/topic.html?t=windows","See the commands used on a real problem"],["⚡ AI cheat sheet: PowerShell","cheatsheets/ai/#tab=⚡ PowerShell","Read-only checks, with good and bad results"]]],
+ ["🐚 3. Bash basics",[["🐚 Linux cheat sheet: Bash Basics","cheatsheets/linux/#tab=🐚 Bash Basics","Variables, pipes and small scripts"],["🐧 Linux troubleshooting","study/troubleshooting/topic.html?t=linux","See the commands used on a real problem"],["🐧 AI cheat sheet: Bash (Linux + Mac)","cheatsheets/ai/#tab=🐧 Bash (Linux + Mac)","Mac commands are marked 🍎 where they differ"]]],
+ ["🐍 4. Python basics",[["🐍 Python cheat sheet","cheatsheets/python/","Variables, lists, loops, functions"],["🐍 AI cheat sheet: Python","cheatsheets/ai/#tab=🐍 Python","One-line checks and how to read a script"]]],
+ ["🌐 5. APIs + JSON",[["🌐 API cheat sheet","cheatsheets/api/","Methods, status codes, auth"],["🌐 API troubleshooting","study/troubleshooting/topic.html?t=api","401, 403, 429 and 5xx"],["🧾 JSON troubleshooting","study/troubleshooting/topic.html?t=json","Find the broken comma or quote"],["🌐 AI cheat sheet: API Testing","cheatsheets/ai/#tab=🌐 API Testing","Test an AI service step by step"]]],
+ ["🔑 6. Identity + access",[["🏠 Identity House analogy","study/identity-house/","Who gets in, and to which room"],["🏎️ Identity Car analogy","study/identity-car/","The same idea as a race paddock"],["🔑 Identity + Access cheat sheet","cheatsheets/identity/","SSO, tokens, PAM"],["🔑 Identity and access diagrams","study/diagrams/topic.html?t=iam","IAM vs PAM, MFA, Entra ID"],["🔑 SSO troubleshooting","study/troubleshooting/topic.html?t=sso","When a login fails"]]],
+ ["☁️ 7. Cloud basics: AWS + Azure",[["🏢 Cloud Buildings analogy","study/cloud-buildings/","The cloud as buildings"],["🏎️ Cloud Car analogy","study/cloud-car/","The cloud as a race team"],["🔶 Cloud cheat sheet: AWS Basics","cheatsheets/cloud/#tab=🔶 AWS Basics","IAM = who can do what · CloudTrail = who did what"],["🔷 Cloud cheat sheet: Azure Basics","cheatsheets/cloud/#tab=🔷 Azure Basics","Entra ID = logins · Azure Monitor = logs"],["☁️ Cloud access troubleshooting","study/troubleshooting/topic.html?t=cloud","Access denied, step by step"],["☁️ AI cheat sheet: AI in the Cloud","cheatsheets/ai/#tab=☁️ AI in the Cloud","Bedrock, Azure AI, Vertex AI and where their logs live"],["🔶 AWS lab","?lab=aws","The steps of a hands-on AWS lab"],["🔷 Azure lab","?lab=azure","The steps of a hands-on Azure lab"]]],
+ ["🐳 8. Containers",[["🏢 Containers + Kubernetes Building","study/k8s-building/","A cluster as an apartment complex"],["🏎️ Containers + Kubernetes Car","study/k8s-car/","A cluster as a race team"],["🐳 Containers cheat sheet","cheatsheets/containers/","Images, containers, pods"],["🐳 Containers troubleshooting","study/troubleshooting/topic.html?t=containers","When a container won't start"]]],
+ ["🤖 9. How AI agents work",[["🧩 AI cheat sheet: Basics","cheatsheets/ai/#tab=🧩 Basics","Tools, permissions, MCP and guardrails"]]],
+ ["🛡️ 10. AI agent security",[["🛡️ AI cheat sheet: AI Security Risks","cheatsheets/ai/#tab=🛡️ AI Security Risks","The OWASP Top 10 for LLM apps, each with a fix"],["🔐 OWASP Top 10 cheat sheet","cheatsheets/owasp/","The web app list the AI one builds on"],["🏠 OWASP House analogy","study/owasp-house/","Ten ways a burglar gets in"],["🏎️ OWASP Car analogy","study/owasp-car/","Ten ways a rival team cheats"],["🛡️ MITRE ATT&CK cheat sheet","cheatsheets/mitre/","What attackers do, step by step"],["🚨 SOC, SIEM and SOAR diagrams","study/diagrams/topic.html?t=soc","How a security team watches and responds"]]],
+ ["🛠️ 11. Practice troubleshooting",[["🤖 AI Agents + AI Apps troubleshooting","study/troubleshooting/topic.html?t=ai","10 problems: symptom, check, cause, fix, escalate"]]],
+ ["🎤 12. Practice out loud",[["🎤 AI cheat sheet: Say It","cheatsheets/ai/#tab=🎤 Say It","Cover the answer, say it, then check"]]]],
+ rel:["ai","code","cloud","security"]},
 {id:"ai",t:"🤖 AI tools and agents",k:"ai artificial intelligence llm agent chatgpt claude copilot gemini prompt mcp",
  steps:[
  ["🗺️ 1. Diagrams",[["🧠 AI tools and assistants","study/diagrams/topic.html?t=aitools","Choosing an assistant, building agents, AI at work"],["🤖 AI in security","study/diagrams/topic.html?t=ai","Where AI fits in security"]]]],
- rel:["security"]},
+ rel:["aiagent","security"]},
 {id:"career",t:"🎓 Careers and the market",k:"career job certification cert interview market company vendor hiring resume",
  steps:[
  ["🗺️ 1. Diagrams",[["🎓 Careers and certifications","study/diagrams/topic.html?t=career","Paths, certs, getting hired"],["🏢 Security market","study/diagrams/topic.html?t=market","Deals, leaders, startups"]]]],
@@ -97,5 +112,5 @@ window.TRACKS=[
  ["🧾 3. Work with data",[["🧾 API cheat sheet: JSON / jq","cheatsheets/api/#tab=🧾 JSON / 🧮 jq","Read and filter JSON"]]],
  ["🛠️ 4. Troubleshoot it",[["🌐 API (REST · integrations · scripts)","study/troubleshooting/topic.html?t=api","401s, 429s, timeouts"],["🧾 JSON: bad payload or parsing error","study/troubleshooting/topic.html?t=json","Find the broken bracket"]]],
  ["⌨️ 5. Practice",[["🐍 Python: Commands","cheatsheets/python/#tab=⌨️ Commands","Run it yourself"],["🧠 API: Practice quiz","cheatsheets/api/#tab=🧠 Practice quiz","Test yourself"]]]],
- rel:["web","soc","devops"]}
+ rel:["aiagent","web","soc","devops"]}
 ];

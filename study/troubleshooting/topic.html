@@ -64,22 +64,26 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#9ff0e2;wh
 <section class="topic" id="topic"></section>
 <div class="pn" id="pn"></div>
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
-<script src="../../assets/related.js?v=2"></script><script src="playbook-data.js?v=4"></script><script src="topics-meta.js?v=11"></script>
+<script src="../../assets/related.js?v=2"></script><script src="playbook-data.js?v=5"></script><script src="topics-meta.js?v=12"></script>
 <script>
 {
 const F=window.PLAYBOOK,M=window.TOPIC_META;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const LOGO={'🔶 AWS':'aws.svg','🔷 Azure':'azure.svg','🟡 Google Cloud':'gcp.svg'};
 const secLogo=t=>{for(const k in LOGO)if(t.startsWith(k))return `<img src="../../assets/logos/${LOGO[k]}" alt="" style="height:1.3em;vertical-align:-.3em;background:#fff;border-radius:5px;padding:2px 5px;margin-right:8px">`+k.split(' ').slice(1).join(' ')+t.slice(k.length);return t};
-const table=(heads,rows,codeCol)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${secLogo(esc(r[1]))}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
+const isCmd=c=>c&&!/^\p{Extended_Pictographic}/u.test(c);
+const table=(heads,rows,codeCol,mixed)=>`<table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[0]==='§'?`<tr><td class="sec" colspan="${heads.length}">${secLogo(esc(r[1]))}</td></tr>`:'<tr>'+r.map((c,i)=>`<td>${i===codeCol&&(!mixed||isCmd(c))?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
 const STEPN=['🗣️ Story','⚡ Trigger','✅ Check','🗂️ Group','🔁 Loop','🔍 Look','🧮 Pick','❓ Ask','🎛️ Settings','🚨 Act','📣 Tell','🛡️ Catch','🏁 Close + Test'];
 const fitTable=rows=>`<p style="margin:0 0 8px;font-size:15px;color:var(--mut)">📍 <b>Where it fits</b> links to that step in the <a href="../soar-house/#logic">🏠 SOAR House › 🧠 13-step logic</a>.</p><table><thead><tr><th>🧩 Concept</th><th>📖 Plain English</th><th>💬 One line to say</th><th>📍 Where it fits</th><th>❓ Ask yourself</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].length?r[3].map(n=>`<a href="../soar-house/#step-${n+1}" style="white-space:nowrap">${n+1} ${STEPN[n]}</a>`).join('<br>'):(r[4]?'🌐 Used everywhere':'—')}</td><td>${esc(r[4]).replace(/ (?=[②③④⑤⑥⑦])/g,'\n')}</td></tr>`).join('')}</tbody></table>`;
+const LEGEND='<p style="margin:0 0 10px;font-size:16px">🟢 = only looks, changes nothing · 🟠 = changes something · 🪟 Windows · 🐧 Linux · 🍎 Mac. Replace the words in CAPITALS (like YOUR-AI-HOST) with your own.</p>';
+const sourceTable=rows=>`<p style="margin:0 0 10px;font-size:16px">📚 The official pages behind each problem.</p><table><thead><tr><th>🧭 Problem</th><th>📚 Official source</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1].map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener" style="display:inline-block;font-weight:700;font-size:15px;padding:3px 11px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 6px 3px 0">${esc(l[0])} ↗️</a>`).join('')}</td></tr>`).join('')}</tbody></table>`;
 let uid=0;
 const block=(f,m)=>{const id='t'+(uid++);const tabs=[];
  if(f.basics.length)tabs.push(['🧩 Basics',pairLine(m,'basics')+(f.basicsFit?fitTable(f.basics):table(['🧩 Concept','📖 Plain English','💬 One line to say'],f.basics))]);
- if(f.steps.length)tabs.push(['🛠️ Troubleshooting steps',pairLine(m,'steps')+table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps)]);
- if(f.cmds.length)tabs.push(['⌨️ Troubleshooting commands',pairLine(m,'commands')+table(['⌨️ Command','🎯 What it does','🗝️ When to use'],f.cmds,0)]);
+ if(f.steps.length)tabs.push(['🛠️ Troubleshooting steps',pairLine(m,'steps')+table(['🧭 Stage','🛠️ What you do','⌨️ Tool / command'],f.steps,f.code?2:undefined,f.code)]);
+ if(f.cmds.length)tabs.push(['⌨️ Troubleshooting commands',pairLine(m,'commands')+(f.code?LEGEND:'')+table(['⌨️ Command','🎯 What it does','🗝️ When to use',...(f.code?['✅ Good result','❌ Bad result']:[])],f.cmds,0)]);
  if(f.auto&&f.auto.length)tabs.push(['🤖 Automation',table(['⚡ Trigger','🔍 Check → 🚨 Act','📣 Tell'],f.auto)]);
+ if(f.sources)tabs.push(['📚 Sources',sourceTable(f.sources)]);
  const t=tabs.length?`<div class="ttabs" role="tablist">${tabs.map((x,i)=>`<button class="ttab" role="tab" data-g="${id}" data-i="${i}" aria-selected="${i===0}">${x[0]}</button>`).join('')}</div>${tabs.map((x,i)=>`<div class="tpane" data-g="${id}" data-i="${i}"${i?' hidden':''}>${x[1]}</div>`).join('')}`:'';
  return `<div class="flow">${esc(f.flow)}</div><p class="say">💡 Say it: "${esc(f.say)}"</p><span class="hook">🧠 ${esc(f.hook)}</span>${t}`};
 
@@ -97,9 +101,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)re
  document.querySelectorAll(`.ttab[data-g="${g}"]`).forEach(x=>x.setAttribute('aria-selected',x===b));
  document.querySelectorAll(`.tpane[data-g="${g}"]`).forEach(x=>x.hidden=x.dataset.i!==b.dataset.i)});
 }
-</script></div><script src="../../assets/study-check.js"></script>
+</script></div><script src="../../assets/study-check.js?v=2"></script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/copy-code.js?v=2"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=33"></script>
+<script src="../../assets/search.js?v=34"></script>
 </body></html>
