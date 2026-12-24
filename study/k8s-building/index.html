@@ -170,7 +170,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <tr><td>🚪 All hallway doors open</td><td>No NetworkPolicy, so attackers move sideways</td><td>Default-deny network policies</td></tr>
 </table></div></section>
 
-<section class="panel" id="ts" hidden><h2>🛠️ Troubleshooting: the house problems</h2>
+<section class="panel" id="ts" hidden><p class="pair" style="margin:0 0 10px;font-weight:700;font-size:16px">↔️ Same section in the cheat sheet: <a href="../../cheatsheets/containers/#tab=%F0%9F%9B%A0%EF%B8%8F%20Common%20Errors" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">🐳 Containers › 🛠️ Common Errors ➡️</a></p><p class="pair" style="margin:0 0 10px;font-weight:700;font-size:16px">↔️ Same section in troubleshooting: <a href="../../study/troubleshooting/topic.html?t=containers#steps" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">🐳 Containers + Kubernetes › 🛠️ Troubleshooting steps ➡️</a></p><h2>🛠️ Troubleshooting: the house problems</h2>
 <div class="flow"><span>1️⃣ ☸️ Right complex? <code>kubectl config current-context</code></span><span>2️⃣ 🔎 Which unit? <code>kubectl get pods -n &lt;ns&gt;</code></span><span>3️⃣ 🧾 Office notes <code>kubectl describe pod</code> (Events)</span><span>4️⃣ 📜 Tenant's diary <code>kubectl logs --previous</code></span><span>5️⃣ 🛠️ Fix furniture, rules or keycards</span></div>
 <div class="tw"><table>
 <tr><th>⚠️ Status</th><th>🏠 In the house</th><th>🔎 Check</th><th>🛠️ Usual fix</th></tr>
@@ -203,5 +203,5 @@ document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.t);}));
 <script>rowKeys({"#map table": ["", "", "1", "1", "1", "1", "1", "2 12", "3", "4", "5", "5", "6", "7", "8", "9", "10", "10", "10", "3"], "#sec table": ["", "5", "5", "11", "1", "10", "10", "3"], "#ts table": ["", "5", "3", "2", "4", "10", "7", "8"], "#say .say": ["1 2 3 4", "4 5", "3", "10", "5 11"]})</script>
 <script src="../../assets/copy-code.js?v=2"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=36"></script>
+<script src="../../assets/search.js?v=37"></script>
 </body></html>

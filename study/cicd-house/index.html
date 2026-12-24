@@ -92,7 +92,7 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 <p class="note">💡 A supply-chain scanner doesn't only catch malware at install time. With the customer's policies configured, it also flags risky dependencies on the pull request, before the code is merged.</p>
 </div>
 
-<div class="pane" id="p-kc" hidden>
+<div class="pane" id="p-kc" hidden><p class="pair" style="margin:0 0 10px;font-weight:700;font-size:16px">↔️ Same section in the cheat sheet: <a href="../../cheatsheets/mitre/#tab=%E2%9B%93%EF%B8%8F%20Cyber%20Kill%20Chain" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">🛡️ MITRE › ⛓️ Cyber Kill Chain ➡️</a></p>
 <h2>⛓️ Supply-chain attacks, step by step (Cyber Kill Chain)</h2>
 <p style="margin-top:0">🧠 A poisoned package is a way to <b>deliver</b> malware: in the Kill Chain it's the 📧 Delivery step, and MITRE ATT&amp;CK files it under 🚪 Initial Access as <b>Supply Chain Compromise (T1195)</b>, sub-technique <b>Compromise Software Dependencies and Development Tools (T1195.001)</b>. In the house: the thief doesn't break a window, they hide inside a box of windows the builder orders.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>⛓️ Kill Chain step</th><th>🏠 In the house</th><th>💻 In the supply chain</th><th>🛡️ Where it gets caught</th></tr></thead><tbody id="kcRows"></tbody></table></div>
@@ -192,5 +192,5 @@ openTab(saved||'say');
 const sync=window.rowSync;window.rowSync=n=>{sync(n);if(!(+n>6))return;const b=document.querySelector('#hz-cicd button[data-n="'+n+'"]');if(b)document.getElementById('card').innerHTML=`<div><h3>${b.querySelector('b').textContent}</h3><p style="margin:0">${b.querySelector('.m').textContent}</p></div>`}}
 rowKeys({"#p-say>p": ["1 2 3 4 5 7 8 10", "4"], "#cmpRows": ["10", "1", "2", "8", "7", "3", "5", "5", "4", "4", "8", "6", "6"], "#rlpRows": ["1", "8", "7", "2", "3"], "#ciRows": ["5", "6", "5", "5", "5", "3", "3"], "#kcRows": ["2", "7", "2", "3", "8", "10", "9"], "#scaRows": ["7", "3", "2", "7", "2", "5", "9"]});rowPick("4")</script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=36"></script>
+<script src="../../assets/search.js?v=37"></script>
 </body></html>

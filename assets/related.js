@@ -14,3 +14,11 @@ window.pairLine=function(m,key){
   return '<a href="../../cheatsheets/'+x.c+'/#tab='+encodeURIComponent(x.tab)+'" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">'+x.label+' › '+x.tab+' ➡️</a>';
  }).join(' · ')+'</p>';
 };
+/* ↔️ "Same section" lines on a diagram: the cheat sheet tab and the troubleshooting section on the same subject. From `same` in diagrams-data.js; no match, no line. */
+window.diagramLines=function(d){
+ var s=d.same||{},S={basics:'🧩 Basics',steps:'🛠️ Troubleshooting steps',commands:'⌨️ Troubleshooting commands'};
+ var line=function(where,links){return links.length?'<p class="pair" style="margin:0 0 10px;font-weight:700;font-size:16px">↔️ Same section in '+where+': '+links.map(function(x){
+  return '<a href="'+x[0]+'" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">'+x[1]+' ➡️</a>';
+ }).join(' · ')+'</p>':''};
+ return line('the cheat sheet',(s.cheat||[]).map(function(x){return ['../../cheatsheets/'+x[0]+'/#tab='+encodeURIComponent(x[1]),x[2]+' › '+x[1]]}))+line('troubleshooting',(s.ts||[]).map(function(x){return ['../../study/troubleshooting/topic.html?t='+x[0]+'#'+x[1],x[2]+' › '+S[x[1]]]}));
+};
