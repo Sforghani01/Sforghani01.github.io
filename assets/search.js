@@ -18,13 +18,13 @@
   .ss-panel a{display:block;padding:12px 16px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid transparent}
   .ss-panel a:hover,.ss-panel a.sel{background:rgba(127,178,229,.14);border-color:rgba(127,178,229,.45)}
   .ss-t{font-weight:700;font-size:17px}
-  .ss-d{font-size:15px;opacity:.82;margin-top:4px;line-height:1.45}
-  .ss-panel mark{background:rgba(240,196,106,.35);color:inherit;border-radius:3px;padding:0 1px}
+  .ss-d{font-size:15px;color:#c1c7cf;margin-top:4px;line-height:1.45}
+  .ss-panel mark{background:#ffeb3b;color:#111;border-radius:3px;padding:0 2px}
   .ss-none{padding:16px 14px;font-size:16px;opacity:.85}
   .ss-hidden{display:none!important}
   .ss-more{display:block;width:calc(100% - 16px);margin:6px 8px 10px;padding:11px 16px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.12);color:#e6edf3;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:center}
   .ss-more:hover{background:rgba(127,178,229,.25)}
-  mark.ss-hit{background:#f0c46a;color:#11161f;border-radius:4px;padding:1px 3px;box-shadow:0 0 0 3px rgba(240,196,106,.45)}
+  mark.ss-hit{background:#ffeb3b;color:#111;border-radius:4px;padding:1px 3px;box-shadow:0 0 0 2px rgba(255,235,59,.45)}
   .ss-row{outline:3px solid #f0c46a!important;outline-offset:2px;border-radius:6px;animation:ssflash 1.2s ease-in-out 3}
   mark.ss-hit.ss-cur{background:#f08a7a;box-shadow:0 0 0 3px rgba(240,138,122,.55)}
   .ss-bar{position:fixed;right:16px;bottom:16px;z-index:998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#161c27;color:#e6edf3;border:2px solid #f0c46a;border-radius:18px;padding:14px 18px;gap:10px;box-shadow:0 12px 34px rgba(0,0,0,.55);font-size:19px;max-width:94vw}
