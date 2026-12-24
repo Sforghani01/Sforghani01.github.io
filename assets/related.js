@@ -6,3 +6,11 @@ window.relatedBox=function(groups){
   return '<span style="font-weight:700">'+esc(g[0])+'</span>'+g[1].map(function(l){return '<a href="'+esc(l[0])+'" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">'+esc(l[1])+' ➡️</a>'}).join('');
  }).join('<span style="opacity:.5">·</span>')+'</div>';
 };
+/* ↔️ "Same section in the cheat sheet" line on top of a troubleshooting tab. key: basics, steps or commands. */
+window.pairLine=function(m,key){
+ var l=((m&&m.pairs)||{})[key]||[];
+ if(!l.length)return '';
+ return '<p class="pair" style="margin:0 0 10px;font-weight:700;font-size:16px">↔️ Same section in the cheat sheet: '+l.map(function(x){
+  return '<a href="../../cheatsheets/'+x.c+'/#tab='+encodeURIComponent(x.tab)+'" style="display:inline-block;font-weight:700;padding:4px 12px;border:2px solid currentColor;border-radius:99px;text-decoration:none;margin:3px 0">'+x.label+' › '+x.tab+' ➡️</a>';
+ }).join(' · ')+'</p>';
+};
