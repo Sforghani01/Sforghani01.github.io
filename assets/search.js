@@ -38,6 +38,19 @@
   .ss-path a:hover{background:rgba(240,196,106,.22);box-shadow:0 0 0 4px rgba(240,196,106,.15)}
   @media(max-width:600px){.ss-path a{font-size:14px;padding:5px 12px}}
   .ss-homenote{margin:10px 0 0;font-size:14px;color:#f0c46a}
+  .ss-panel.ss-page{display:block;position:static;width:100%;max-height:none;overflow:visible;box-shadow:none;margin:0 0 20px;padding:14px}
+  .ss-page .ss-head{opacity:1;font-size:21px;font-weight:700;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:2px 4px 12px}
+  .ss-page .ss-head span{margin-right:auto}
+  .ss-page .ss-head button{padding:8px 18px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.12);color:#e6edf3;font:inherit;font-size:15px;cursor:pointer}
+  .ss-page .ss-head button:hover{background:rgba(127,178,229,.25)}
+  .ss-bar .ss-back,nav:not(.crumbs) .ss-back{display:inline-block;padding:11px 20px;border-radius:999px;border:2px solid #f0c46a;background:rgba(240,196,106,.14);color:inherit;font-size:17px;font-weight:700;text-decoration:none}
+  .ss-bar .ss-back:hover,nav:not(.crumbs) .ss-back:hover{background:rgba(240,196,106,.3)}
+  .ss-sec{margin:12px 0 0;border:1px solid #2c3746;border-radius:14px;padding:0 10px}
+  .ss-sec>summary{cursor:pointer;list-style:none;padding:14px 6px;font-size:20px;font-weight:700;color:#f0c46a}
+  .ss-sec>summary::-webkit-details-marker{display:none}
+  .ss-sec>summary::before{content:"▶";display:inline-block;margin-right:10px;transition:transform .2s}
+  .ss-sec[open]>summary::before{transform:rotate(90deg)}
+  .ss-sec[open]{padding-bottom:10px}
   @media(max-width:600px){.ss-box input{font-size:16px;padding:11px 14px 11px 40px}}`;
   document.head.appendChild(css);
 
@@ -46,7 +59,9 @@
   nav.appendChild(box);
   if(!/\/study\/path\/?(index\.html)?$/.test(location.pathname)){const sp=document.createElement('div');sp.className='ss-path';sp.innerHTML='<a href="'+root+'study/path/">🧭 Study Path: pick a topic, get your pages in study order ➡️</a>';nav.appendChild(sp)}
   const inp=box.querySelector('input');
-  const panel=document.createElement('div');panel.className='ss-panel';document.body.appendChild(panel);
+  // 📄 On the results page (search/) the same list is drawn in the page itself, with nothing folded away
+  const page=document.getElementById('ss-results');
+  const panel=page||document.createElement('div');panel.classList.add('ss-panel');if(page)panel.classList.add('ss-page');else document.body.appendChild(panel);
 
   let IDX=null;
   function load(cb){
@@ -62,7 +77,10 @@
   function terms(q){const out=[];q=norm(q).replace(/[“”„]/g,'"');
     q=q.replace(/"([^"]*)"?/g,(m,p)=>{p=p.trim();if(p)out.push({w:p,x:new RegExp('(?<![a-z0-9])'+RX(p)+'(?![a-z0-9])','i')});return ' '});
     for(const w of q.split(/\s+/).filter(Boolean))out.push({w,x:null});return out}
-  const txt=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let s='',n;while((n=w.nextNode()))s+=n.nodeValue+' ';return norm(s)};
+  // 🚫 Never searched: menus and link rows (Related, Same section, Pick a version, Previous / Next, footer). Those name other pages, so they aren't real matches
+  const SKIP='script,style,nav,.ss-panel,.ss-box,noscript,footer,.related-links,.pairbar,p.pair,p.rel,.ana-switch,div.pn,.ss-rel';
+  document.querySelectorAll('p.inside').forEach(p=>{if(p.textContent.trim().startsWith('🔗 Related'))p.classList.add('ss-rel')});
+  const txt=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let s='',n;while((n=w.nextNode()))if(!n.parentElement.closest(SKIP))s+=n.nodeValue+' ';return norm(s)};
   const has=(text,t)=>t.x?t.x.test(text):text.includes(t.w);
   const at=(text,t)=>{if(!t.x)return text.indexOf(t.w);const m=text.match(t.x);return m?m.index:-1};
   function mark(text,words){
@@ -82,8 +100,8 @@
   let sel=-1,shown=[];
   function search(q){
     const words=terms(q);
-    if(!words.length||q.trim().length<2){panel.classList.remove('on');homeFilter('');return}
-    homeFilter(q);
+    if(!words.length||q.trim().length<2){panel.classList.remove('on');homeFilter('');if(page){pageUrl('');panel.innerHTML='<div class="ss-none">🔍 Type a word in the search box above.</div>'}return}
+    homeFilter(q);if(page)pageUrl(q.trim());
     load(()=>{
       const hits=[];
       for(const e of IDX){
@@ -96,19 +114,26 @@
       hits.sort((a,b)=>b[0]-a[0]);
       const groups={};for(const [,e] of hits){(groups[e.s]=groups[e.s]||[]).push(e)}
       const keys=Object.keys(groups).sort((a,b)=>{const ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
-      shown=[];let html=`<div class="ss-head">🔎 ${hits.length} result${hits.length==1?'':'s'} for “${esc(q.trim())}” across the whole site · ↵ Enter opens the first one · Esc closes</div>`;
+      const Q=/^["“”].*["“”]$/.test(q.trim())?esc(q.trim()):`“${esc(q.trim())}”`,n=`${hits.length} result${hits.length==1?'':'s'}`,secs=`${keys.length} section${keys.length==1?'':'s'}`;
+      shown=[];let html=page?`<div class="ss-head"><span>🔎 ${hits.length} total hit${hits.length==1?'':'s'} for ${Q}${hits.length?' in '+secs:''}</span>${keys.length>1?'<button type="button" data-all="1">📂 Open all</button><button type="button" data-all="0">📁 Close all</button>':''}</div>`
+        :`<div class="ss-head">🔎 ${n} for ${Q} across the whole site · ↵ Enter opens the full list on its own page · Esc closes</div>`;
       if(!hits.length) html+=`<div class="ss-none">🤷 Nothing found. Try a shorter word, like “dns”, “port” or “saml”.</div>`;
       for(const k of keys){
-        const list=groups[k],max=(k==='⌨️ Commands'||k==='🧩 Basics and terms')?8:12;
-        html+=`<div class="ss-grp">${esc(k)} (${list.length})</div>`;
+        const list=groups[k],max=page?Infinity:(k==='⌨️ Commands'||k==='🧩 Basics and terms')?8:12;
+        // on the results page every section is a dropdown that starts closed
+        html+=page?`<details class="ss-sec" data-g="${esc(k)}"><summary>${esc(k)} (${list.length})</summary>`:`<div class="ss-grp">${esc(k)} (${list.length})</div>`;
         for(const [j,e] of list.entries()){shown.push(e);const ex=j>=max?' class="ss-extra" data-g="'+esc(k)+'" hidden':'';
-          html+=`<a${ex} href="${esc(root+e.u+(e.u.includes('#')?'':'#ss='+encodeURIComponent(q.trim())))}" data-i="${shown.length-1}"><div class="ss-t">${mark(e.t,words)}</div><div class="ss-d">${mark(snippet(e,words),words)}</div></a>`}
+          html+=`<a${ex} href="${esc(root+e.u+(e.u.includes('#')?'':'#ss='+encodeURIComponent(q.trim())+(e.p?'':'&at='+encodeURIComponent(e.t))))}" data-i="${shown.length-1}"><div class="ss-t">${mark(e.t,words)}</div><div class="ss-d">${mark(snippet(e,words),words)}</div></a>`}
         if(list.length>max) html+=`<button type="button" class="ss-more" data-g="${esc(k)}">➕ Show ${list.length-max} more in ${esc(k)} ⬇️</button>`;
+        if(page)html+='</details>';
       }
       panel.innerHTML=html;sel=-1;place();panel.classList.add('on');
     });
   }
+  // Keep the search in the address, so Back, refresh and a copied link show the same list
+  function pageUrl(q){history.replaceState(null,'',location.pathname+(q?'?q='+encodeURIComponent(q):''));document.title=(q?q+' · ':'')+'🔍 Search Results | Sol Forghani'}
   function place(){
+    if(page)return;
     const r=inp.getBoundingClientRect(),w=Math.min(Math.max(900,r.width),innerWidth*.96);
     panel.style.top=(r.bottom+8)+'px';
     panel.style.left=Math.max(8,Math.min(r.left+(r.width-w)/2,innerWidth-w-8))+'px';
@@ -136,8 +161,11 @@
   inp.addEventListener('keydown',e=>{
     const as=[...panel.querySelectorAll('a:not([hidden])')];
     if(e.key==='Escape'){inp.value='';search('');inp.blur();return}
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('sel',i===sel));as[sel].scrollIntoView({block:'nearest'});return}
-    if(e.key==='Enter'){const a=as[sel>=0?sel:0];if(a){e.preventDefault();location.href=a.href}}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('sel',i===sel));const sec=as[sel].closest('details');if(sec)sec.open=true;as[sel].scrollIntoView({block:'nearest'});return}
+    if(e.key==='Enter'){e.preventDefault();clearTimeout(tm);
+      if(sel>=0&&as[sel]){as[sel].click();return} // picked with the arrow keys
+      const q=inp.value.trim();if(!terms(q).length||q.length<2)return;
+      if(page){search(q);inp.blur()}else location.href=root+'search/?q='+encodeURIComponent(q)}
   });
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();inp.focus()}});
   document.addEventListener('click',e=>{if(!box.contains(e.target)&&!panel.contains(e.target))panel.classList.remove('on')});
@@ -147,8 +175,41 @@
   panel.addEventListener('click',e=>{const m=e.target.closest('.ss-more');if(m){e.stopPropagation();panel.querySelectorAll('a.ss-extra').forEach(a=>{if(a.dataset.g===m.dataset.g)a.hidden=false});m.remove();return}
     if(e.target.closest('a'))setTimeout(()=>panel.classList.remove('on'),50)});
 
+  if(page){
+    // ↩️ Coming back from a result: same sections open, and a box around the section and result you clicked, then fade
+    const st=()=>{try{return JSON.parse(sessionStorage.getItem('ssState')||'null')}catch(e){return null}};
+    const secs=()=>[...panel.querySelectorAll('.ss-sec')];
+    const box1=el=>{el.style.transition='outline-color 1s';el.style.outline='3px solid #f0c46a';el.style.outlineOffset='3px';
+      setTimeout(()=>{el.style.outlineColor='transparent'},6000);setTimeout(()=>{el.style.outline='';el.style.transition=''},7100)};
+    const last=()=>{const o=st();if(!o||o.q!==inp.value.trim())return;
+      secs().forEach(d=>{d.open=o.open.includes(d.dataset.g)});
+      const a=[...panel.querySelectorAll('a')].filter(x=>x.href===o.a)[o.n];if(!a)return;const d=a.closest('.ss-sec');d.open=true;
+      box1(d);box1(a);a.scrollIntoView({block:'center'})};
+    panel.addEventListener('click',e=>{const all=e.target.closest('[data-all]');if(all){secs().forEach(d=>d.open=all.dataset.all==='1');return}
+      const a=e.target.closest('a');if(!a)return;const u=new URL(a.href);
+      sessionStorage.removeItem('spBack');
+      sessionStorage.setItem('ssState',JSON.stringify({q:inp.value.trim(),a:a.href,n:[...panel.querySelectorAll('a')].filter(x=>x.href===a.href).indexOf(a),open:secs().filter(d=>d.open).map(d=>d.dataset.g)}));
+      sessionStorage.setItem('ssBack',JSON.stringify({to:u.pathname.replace(/index\.html$/,'')+u.search,from:location.href}))});
+    const nt=performance.getEntriesByType('navigation')[0],ret=sessionStorage.getItem('ssReturn')||(nt&&nt.type==='back_forward');sessionStorage.removeItem('ssReturn');
+    inp.value=new URLSearchParams(location.search).get('q')||'';search(inp.value);
+    if(ret)load(()=>setTimeout(last,150));
+    addEventListener('pageshow',e=>{if(e.persisted){sessionStorage.removeItem('ssReturn');last()}});
+  }
+
+  // ⬅️ Opened from the results page: a button back to it, on top and in the bar at the bottom right
+  let backTo='';
+  try{const b=JSON.parse(sessionStorage.getItem('ssBack')||'null');
+    if(b&&b.to===location.pathname.replace(/index\.html$/,'')+location.search)backTo=b.from;else if(!page)sessionStorage.removeItem('ssBack')}catch(e){}
+  const backBtn=()=>backTo?`<a class="ss-back" href="${esc(backTo)}">⬅️ 🔍 Back to search results</a>`:'';
+  if(backTo){
+    const c=document.querySelector('nav.crumbs');
+    if(c)c.insertAdjacentHTML('afterbegin',backBtn());else box.insertAdjacentHTML('beforebegin',backBtn());
+    if(!/(^#|&)ss=/.test(location.hash)){const f=document.createElement('div');f.className='ss-bar';f.innerHTML=backBtn();document.body.appendChild(f)}
+    document.addEventListener('click',e=>{if(e.target.closest('.ss-back'))sessionStorage.setItem('ssReturn','1')});
+  }
+
   // 🎯 Opened from a search result: open the right tab, scroll to the line and highlight it
-  const SKIP='script,style,nav,.ss-panel,.ss-box,noscript';
+  
   function hiddenUp(el){for(let a=el;a&&a!==document.body;a=a.parentElement){
     if(a.tagName==='DETAILS'&&!a.open&&!(el.closest('summary')&&a.contains(el.closest('summary'))))return a;
     if(a.hidden||getComputedStyle(a).display==='none')return a}return null}
@@ -161,6 +222,12 @@
     if(a.dataset.p)cand.push(`[data-p="${a.dataset.p}"]`);
     for(const c of cand){const b=[...document.querySelectorAll(c)].find(x=>x!==a&&!a.contains(x));if(b){b.click();return true}}
     a.hidden=false;a.style.display='block';return true}
+  // The exact line that was clicked in the results (a command, a term, a diagram title), ignoring spaces and emojis
+  const flat=x=>norm(x).replace(/[\s()·\p{Extended_Pictographic}\uFE0F\u200D]/gu,'');
+  function findLine(t){const w=flat(t);if(w.length<2)return null;let part=null;
+    for(const c of document.querySelectorAll('td,th,li,h2,h3,h4,summary')){if(c.closest(SKIP))continue;const x=flat(c.textContent);
+      if(x===w)return c.closest('tr')||c;if(!part&&w.length>5&&x.startsWith(w))part=c.closest('tr')||c}
+    return part}
   function findHit(q){
     const ws=terms(q);if(!ws.length)return null;
     const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,best=null;
@@ -173,11 +240,11 @@
   if('scrollRestoration' in history&&/(^#|&)ss=/.test(location.hash))history.scrollRestoration='manual';
   function jump(){
     const m=location.hash.match(/(?:^#|&)ss=([^&]*)/);if(!m)return;
-    const q=decodeURIComponent(m[1]);let tries=0;
+    const q=decodeURIComponent(m[1]),am=location.hash.match(/&at=([^&]*)/),want=am?decodeURIComponent(am[1]):'';let tries=0;
     document.body.classList.remove('ss-off');document.querySelectorAll('.ss-bar').forEach(x=>x.remove());document.querySelectorAll('mark.ss-hit').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));document.body.normalize();
     (function go(){
-      const hit=findHit(q);
-      if(!hit){if(++tries<8)return setTimeout(go,250);return}
+      const hit=findHit(q),line=want?findLine(want):null;
+      if(!hit||(want&&!line&&tries<4)){if(++tries<8)return setTimeout(go,250);if(!hit)return}
       // mark EVERY match on the page, like Ctrl F
       const ws=terms(q),re=new RegExp(ws.map(t=>t.x?'(?<![a-z0-9])'+RX(t.w)+'(?![a-z0-9])':RX(t.w)).join('|'),'gi');
       const firstRow=hit.n.parentElement&&(hit.n.parentElement.closest('tr,li')||hit.row);
@@ -195,15 +262,22 @@
         document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));
         const row=mk.closest('tr,li')||mk.parentElement;row.classList.add('ss-row');
         mk.scrollIntoView({block:'center',behavior:'smooth'});
-        bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>`};
-      const off=()=>{document.body.classList.add('ss-off');cur=-1;marks.forEach(x=>x.classList.remove('ss-cur'));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.innerHTML=`<span>🔍 <b>0</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-x="1" title="Close">✖</button>`};
+        bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
+      // the clicked line has no match of its own (it came up through its page title): box the line itself
+      const land=()=>{const k=marks.findIndex(x=>line.compareDocumentPosition(x)&4);cur=(k<0?marks.length:k)-.5;
+        for(let i=0;i<8;i++){const h=hiddenUp(line);if(!h)break;openUp(h)}
+        line.classList.add('ss-row');line.scrollIntoView({block:'center',behavior:'smooth'});
+        bar.innerHTML=`<span>🔍 <b>${marks.length}</b> on this page for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
+      const off=()=>{document.body.classList.add('ss-off');cur=-1;marks.forEach(x=>x.classList.remove('ss-cur'));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.innerHTML=`<span>🔍 <b>0</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
       bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
         if(b.dataset.c){off();return}
         if(b.dataset.x){document.body.classList.remove('ss-off');marks.forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.remove();history.replaceState(null,'',location.pathname+location.search);return}
-        document.body.classList.remove('ss-off');const d=+b.dataset.d;show(cur<0?(d>0?0:marks.length-1):cur+d)});
-      show(cur);
+        document.body.classList.remove('ss-off');const d=+b.dataset.d;show(cur<0?(d>0?0:marks.length-1):d>0?Math.floor(cur+d):Math.ceil(cur+d))});
+      const own=line?marks.findIndex(x=>line.contains(x)):-1;
+      if(own>=0)cur=own;
+      if(line&&own<0)land();else show(cur);
       // land on the first match even if the browser restores an old scroll spot or the layout shifts
-      const first=cur;[700,1500].forEach(t=>setTimeout(()=>{if(cur===first&&marks[cur])marks[cur].scrollIntoView({block:'center'})},t));
+      const first=cur;[700,1500].forEach(t=>setTimeout(()=>{if(cur===first)(marks[cur]||line).scrollIntoView({block:'center'})},t));
       inp.value=q;
     })();
   }
