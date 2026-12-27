@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🤖 Troubleshooting Agent</title>
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:24px;margin:28px 0 12px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:85ch}
+a{color:var(--blue2)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:15px;color:#9ff0e2;white-space:pre-wrap;overflow-wrap:anywhere}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 14px;font-weight:600}
+.big{width:100%;font:inherit;font-size:19px;padding:12px 16px;border-radius:12px;border:2px solid var(--blue2);background:#0f1a2b;color:inherit;margin:0 0 10px}
+textarea.big{min-height:96px;resize:vertical}
+.btn{display:inline-block;font:inherit;font-size:18px;font-weight:800;padding:11px 24px;border-radius:99px;border:2px solid var(--blue2);background:var(--blue2);color:#0b1220;cursor:pointer;text-decoration:none}
+.btn:hover{opacity:.88}.btn.alt{background:none;color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.chip{font:inherit;font-weight:700;font-size:15px;padding:6px 13px;border:2px solid var(--blue2);border-radius:99px;background:none;color:inherit;cursor:pointer}.chip:hover{background:rgba(127,178,229,.2)}
+.found{background:linear-gradient(135deg,#1f3b44,#1c2331);border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:20px 0 14px}
+.found h2{margin:0 0 6px}.found p{margin:0}
+.found .lbl{font-size:15px;font-weight:700;color:var(--teal)}
+details.stage{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:rgba(127,178,229,.05)}
+details.stage>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:19px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+details.stage>summary::-webkit-details-marker{display:none}details.stage>summary::after{content:"▼";font-size:14px;opacity:.7;transition:transform .2s}details.stage:not([open])>summary::after{transform:rotate(-90deg)}
+.cnt{font-size:14px;font-weight:700;color:var(--mut);margin-left:auto}
+.items{padding:0 16px 10px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-top:1px solid #222c3a}.item>input{width:20px;height:20px;margin-top:4px;flex:none}
+.stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;font-size:17px;color:var(--mut)}
+.item.done .stp,.item.done .what,.item.done .tool{opacity:.5}
+.item.match{outline:2px solid var(--amb);outline-offset:-2px;border-radius:10px;background:rgba(240,196,106,.10)}
+.hot{color:var(--amb);margin-left:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0}.pills a{font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+label{display:block;font-weight:700;margin:6px 0 4px}label small,.note{color:var(--mut);font-weight:400;font-size:16px}
+details.opt{margin:0 0 14px}details.opt>summary{cursor:pointer;font-weight:700;padding:4px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.card h2{margin:0 0 10px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:5px 0;overflow-wrap:anywhere}.chk input{width:20px;height:20px;margin-top:5px;flex:none}
+.res{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.res b{display:block}
+.res pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#11161f;border-radius:8px;padding:10px;font-size:14px;margin:6px 0 0}
+.res details summary{cursor:pointer;color:var(--blue2);font-size:15px}
+.ans h2,.ans h3{margin:16px 0 6px}.ans h2:first-child{margin-top:0}.ans pre{background:#11161f;border-radius:8px;padding:12px;overflow-x:auto}.ans li{margin:0 0 6px}
+.err{border-color:#e07a6a}
+</style></head><body><div class="wrap">
+<h1>🤖 Troubleshooting Agent</h1>
+<p class="sub">Say what's going on and what to test. I check it from this computer, find where it breaks and show you the steps. I only look, and every check waits for your click.</p>
+<form id="form">
+<label for="issue">🗣️ What's going on?</label>
+<textarea class="big" id="issue" placeholder="e.g. My script gets a 401 since this morning"></textarea>
+<label for="target">🎯 What should I test? <small>An IP address, server name, website, or an API line (a curl line works too)</small></label>
+<textarea class="big" id="target" style="min-height:54px" rows="1" placeholder="e.g. 10.0.0.5   ·   server01:3389   ·   https://api.example.com/v1/users"></textarea>
+<details class="opt"><summary>🔑 Keys (optional, leave empty to skip)</summary>
+<label for="header">🌐 Key or token for the API you're testing <small>Sent only to that address. The AI never sees it</small></label>
+<input class="big" id="header" type="password" autocomplete="off" placeholder="the token, or a full header like X-API-Key: abc123">
+<label for="ai">🤖 AI key, to turn on the AI <small>From 🟠 Claude, 🟢 ChatGPT or 🔵 Gemini. Kept in memory until you close the agent</small></label>
+<div class="row" style="margin:0"><input class="big" style="flex:3 1 280px;width:auto" id="ai" type="password" autocomplete="off" placeholder="paste your key">
+<select class="big" style="flex:1 1 200px;width:auto" id="company" aria-label="Company"><option value="">🔎 Company: tell from the key</option><option value="claude">🟠 Anthropic (Claude)</option><option value="openai">🟢 OpenAI (ChatGPT)</option><option value="gemini">🔵 Google (Gemini)</option></select></div>
+<div id="pick" hidden><label for="model">🧠 Model <small id="from"></small></label><select class="big" id="model"></select>
+<label class="chk"><input type="checkbox" id="web" checked><span>🔎 Let it search the internet for what the website doesn't cover <small>The company may charge extra for searches</small></span></label></div>
+<p class="note" id="keymsg" role="status"></p>
+<p class="note">🔗 Get a key: <a href="https://platform.claude.com" target="_blank" rel="noopener">Claude ↗️</a> · <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">ChatGPT ↗️</a> · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini ↗️</a>. The company charges the key's owner for use. Gemini has a free tier for some models, but Google can use what you send on it to improve its products.</p>
+<p class="note">With the AI on, your issue, the address and the check results go to that company, with keys and passwords taken out. It is told to keep your addresses and names out of internet searches. With it off, they stay on this computer.</p>
+</details>
+<div class="row"><button class="btn" id="go">🔍 Find the problem</button><button class="btn alt" type="button" id="again" hidden>🧽 New issue</button><span class="note" id="mode"></span></div>
+</form>
+<div id="out" aria-live="polite"></div>
+<footer>🚀 Made by <a href="https://sforghani01.github.io/" target="_blank" rel="noopener">Sol Forghani</a> · 📚 <span id="ver"></span></footer>
+</div>
+<script src="playbook-data.js"></script><script src="playbook.js"></script><script src="diagnose.js"></script>
+<script>
+const TOKEN='__TOKEN__',HAS_KEY=!!'__HAS_KEY__',SITE='https://sforghani01.github.io/';
+const $=id=>document.getElementById(id),out=$('out');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON={ok:'✅',warn:'⚠️',bad:'❌',info:'ℹ️'};
+let session='',ai=false,typed='';
+const mode=()=>{$('mode').textContent=$('model').value?'🤖 AI is on: '+$('model').selectedOptions[0].textContent:'📚 AI is off: I use the playbook. Add a key to turn it on'};
+$('model').addEventListener('change',mode);
+// 🧠 Ask the key's company which models it offers. A newer key always wins over a slow, older answer
+let asked=0,loading=Promise.resolve();
+function forget(){asked++;$('pick').hidden=true;$('model').innerHTML='';$('keymsg').textContent='';mode()}
+function models(){
+  forget();const n=asked,key=$('ai').value.trim();
+  if(!key&&!HAS_KEY)return loading=Promise.resolve();
+  $('keymsg').textContent='⏳ Asking which models this key can use…';
+  return loading=call('models',{ai_key:key,company:$('company').value}).then(r=>{if(n!==asked)return;
+    $('model').innerHTML=r.models.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');$('model').dataset.company=r.company;
+    $('from').textContent=`${r.models.length} from ${r.name}, read live. Pick one`;$('pick').hidden=false;$('keymsg').textContent='';mode()})
+   .catch(e=>{if(n===asked)$('keymsg').textContent='❌ '+e.message})}
+let typing;$('ai').addEventListener('input',()=>{forget();clearTimeout(typing);typing=setTimeout(models,500)});$('company').addEventListener('change',models);
+mode();
+$('ver').textContent=window.IS_NEWEST?'Playbook: newest version from the website':'Playbook: the copy that came with the download (the website could not be reached)';
+document.querySelector('details.opt').open=!HAS_KEY;if(HAS_KEY)models();
+async function call(path,data){
+  let r;try{r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Agent-Token':TOKEN},body:JSON.stringify(data)})}
+  catch(e){throw Error('The agent stopped. Start it again from its folder.')}
+  const j=await r.json();if(!r.ok)throw Error(j.error||'Something went wrong');return j}
+const add=(html,cls='card')=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;out.append(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});return d};
+async function step(wait,work){
+  const w=add('⏳ '+wait);out.querySelectorAll('button').forEach(b=>b.disabled=true);$('go').disabled=true;
+  try{const r=await work();w.remove();show(r)}catch(e){w.remove();add('❌ '+esc(e.message),'card err')}
+  $('go').disabled=false}
+// The AI's answer: headings, lists, bold, code. Everything is escaped first
+function md(t){
+  const inline=s=>esc(s).split(/(`[^`]+`)/).map(x=>/^`.+`$/.test(x)?`<code>${x.slice(1,-1)}</code>`:x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')).join('');
+  let h='',list='',code=null;const close=()=>{if(list){h+=`</${list}>`;list=''}};
+  for(const line of t.split('\n')){let m;
+    if(/^\s*```/.test(line)){if(code===null){close();code=[]}else{h+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';code=null}continue}
+    if(code!==null){code.push(line);continue}
+    if(m=line.match(/^(#{1,4})\s+(.*)/)){close();h+=`<h${m[1].length<3?2:3}>${inline(m[2])}</h${m[1].length<3?2:3}>`}
+    else if(m=line.match(/^\s*(?:([-*•])|(\d+)[.)])\s+(.*)/)){const k=m[1]?'ul':'ol';if(list!==k){close();h+=k==='ol'?`<ol start="${m[2]}">`:'<ul>';list=k}h+=`<li>${inline(m[3])}</li>`}
+    else if(line.trim()){close();h+=`<p>${inline(line)}</p>`}}
+  if(code)h+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';close();return h}
+function results(rs){add('<h2>🔎 What I found</h2>'+rs.map(r=>`<div class="res"><b>${ICON[r.status]} ${esc(r.label)}</b>${esc(r.summary)}${r.detail?`<details><summary>Show details</summary><pre>${esc(r.detail)}</pre></details>`:''}</div>`).join(''))}
+function checks(list,note){
+  const d=add(`<h2>🙋 May I run ${list.length>1?'these checks':'this check'}?</h2>${note?`<div class="ans">${md(note)}</div>`:''}${list.map(c=>`<label class="chk"><input type="checkbox" checked value="${esc(c.id)}"><span>${esc(c.label)}</span></label>`).join('')}<div class="row" style="margin:12px 0 0"><button class="btn">▶️ Run</button><button class="btn alt">⏭️ Skip</button></div>`);
+  const go=ids=>{d.querySelectorAll('input,button').forEach(x=>x.disabled=true);step(ids.length?'Checking…'+(ai?' Then the AI reads the results.':''):'Going on without them…',()=>call('run',{session,approved:ids}))};
+  const [run,skip]=d.querySelectorAll('button');
+  run.onclick=()=>go([...d.querySelectorAll('input:checked')].map(x=>x.value));skip.onclick=()=>go([])}
+function plan(v){
+  const g=window.diagnose(typed),clue=g.clues[0],works=v&&v.where==='✅ Connection';
+  if(v)add(`<div class="lbl">🧩 Where it breaks: ${esc(v.where)}</div><h2>${esc(v.title)}</h2><p>${esc(v.meaning)}</p>`,'found');
+  // the checks beat the words; the words lead when the connection turned out fine, or nothing was tested
+  const useWords=!v||!v.topic||(works&&clue),slug=useWords?(g.topics[0]||(v&&v.topic)||''):v.topic;
+  if(useWords&&clue)add(`<div class="lbl">${v?'🗣️ From what you wrote':'🧩 Most likely'}</div><h2>${esc(clue.title)}</h2><p>${esc(clue.why)}</p>`,'found');
+  if(!slug&&!v)add('🤔 That doesn\'t point to one topic yet. Add the exact error, or an address to test. Until then, follow the master flow below.');
+  add(window.planHTML({slug,step:useWords?(clue&&clue.topic===slug?clue.step:''):v.step,text:typed+' '+(v?v.title:''),root:SITE,ext:true}),'')}
+function ask(){const f=add('<label for="more">💬 Answer, or ask something else</label><textarea class="big" id="more" style="min-height:54px"></textarea><button class="btn">📨 Send</button>');
+  f.querySelector('button').onclick=()=>{const t=f.querySelector('textarea').value.trim();if(!t)return;f.innerHTML='🗣️ '+esc(t);step('Thinking…',()=>call('say',{session,text:t}))}}
+function show(r){
+  if(r.session){session=r.session;ai=r.ai}
+  if(r.results&&r.results.length)results(r.results);
+  if(r.ai_error)add('🤖 '+esc(r.ai_error)+' Here is what I can tell without the AI.','card err');
+  if(r.answer){const a=add(md(r.answer)+(r.no_search?'<p class="note">🔎 This model or key can\'t search the internet, so this comes from the website and what the AI already knows.</p>':''),'card ans');
+    if(r.suggestions){const f=document.createElement('iframe');f.title='Google search suggestions';f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');f.style.cssText='width:100%;height:64px;border:0;margin-top:10px';f.srcdoc='<base target="_blank">'+r.suggestions;a.append(f)}
+    ask()}
+  else if(r.checks)checks(r.checks,r.note);
+  else if('verdict' in r)plan(r.verdict)}
+$('form').addEventListener('submit',async e=>{e.preventDefault();
+  const target=$('target').value.trim();typed=$('issue').value.trim();
+  if(!typed&&!target){$('issue').focus();return}
+  out.innerHTML='';
+  if($('ai').value.trim()&&!$('model').value){clearTimeout(typing);$('go').disabled=true;await models();$('go').disabled=false;if(!$('model').value){$('keymsg').scrollIntoView({block:'center'});return}}
+  $('again').hidden=false;if(/^curl|\/api|\/v\d/i.test(target))typed+=' api';
+  step(target?'Reading the address…':'Thinking…',()=>call('start',{issue:$('issue').value,target,header:$('header').value,...($('model').value?{ai_key:$('ai').value,company:$('model').dataset.company,model:$('model').value,search:$('web').checked}:{})}))});
+$('again').onclick=()=>{out.innerHTML='';$('issue').value=$('target').value=$('header').value='';$('again').hidden=true;$('issue').focus()};
+</script></body></html>
