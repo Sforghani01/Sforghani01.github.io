@@ -44,7 +44,9 @@ table{font-size:17px}.count{font-size:16px}
 #steps .band td{font-size:19px;font-weight:700}#steps .p1 td{background:#1d3a66}#steps .p2 td{background:#5a4510}#steps .p3 td{background:#17503a}
 #steps tr.lead td{background:#24405c}#steps tr.lead td:first-child{box-shadow:inset 5px 0 var(--amb)}
 #steps .extra td{background:#3a3320;border-left:5px solid var(--amb)}
-.quota{margin:16px 0 0;padding:12px 16px;background:#3a3320;border-left:5px solid var(--amb);border-radius:8px}
+.qnote{margin:12px 0 0;padding:0 16px;background:#3a3320;border-left:5px solid var(--amb);border-radius:8px}.extra .qnote{margin:0;padding:0;border:0;white-space:normal}
+.qnote summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none}.qnote summary::-webkit-details-marker{display:none}.qnote summary::before{content:"▶";display:inline-block;margin-right:10px;transition:transform .2s;color:var(--amb)}.qnote[open]>summary::before{transform:rotate(90deg)}.qnote summary:focus-visible{outline:3px solid var(--amb);outline-offset:2px}.qnote p{margin:0;padding:0 0 14px}
+#steps .extra td{padding-top:0;padding-bottom:0}
 #steps tr.help td{color:var(--mut)}#steps tr.help .n,#steps tr.help .s,#steps tr.help .l{font-weight:400}
 .badge{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:99px;font-size:15px;font-weight:700;border:2px solid var(--line);color:var(--ink);white-space:nowrap}
 .lead .badge{background:var(--amb);border-color:var(--amb);color:#0b1220}
@@ -66,16 +68,23 @@ table{font-size:17px}.count{font-size:16px}
 <div class="pane" id="p-vs" role="tabpanel" aria-labelledby="tab-vs" hidden>
 <p style="margin-top:0">🤝 The CSM looks after the results the customer gets. The TAM looks after the technology that gets them there. Some companies give both jobs to one person.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>🧩 Area</th><th>💚 Customer Success Manager (CSM)</th><th>🔧 Technical Account Manager (TAM)</th></tr></thead><tbody id="vs"></tbody></table></div>
-<p class="quota" id="quota"></p></div>
+<p class="count" style="margin:16px 0 0">📝 Notes: click a title to open it, click again to close it.</p>
+<details class="qnote" id="diff"><summary>🆚 CSM or TAM: the quick way to tell them apart</summary><p>The CSM owns the relationship and the business side, and asks "Are you getting value from it?" The TAM is the technical go-to person, and asks "Is it working right?"</p></details>
+<details class="qnote" id="tam-se"><summary>🧠 TAM or Solutions Engineer: before or after the sale</summary><p>The Solutions Engineer (SE) works mainly before the sale: demos and the proof of concept that win the technical yes. The TAM works mainly after it, and keeps the product working well for the customer. Both are technical, and some companies mix the titles.</p></details>
+<details class="qnote" id="nrr"><summary>📊 NRR and GRR: how much money stays</summary><p>Both look only at customers you already had. GRR (gross revenue retention) is the share you kept after cancellations and downgrades, so it never goes above 100%. NRR (net revenue retention) also counts what those customers added, so it can. Example: you start the year with $100K, lose $10K and existing customers add $20K. GRR is 90% and NRR is 110%.</p></details>
+<div id="quota"></div></div>
 <h2>👥 Who the people are</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>🏷️ Short name</th><th>📛 Full name</th><th>🎯 Main job</th><th>🕒 Most active</th></tr></thead><tbody id="who"></tbody></table></div>
 <h2>📚 Where this comes from</h2>
 <ul class="src"><li>🦊 <a href="https://handbook.gitlab.com/handbook/customer-experience/account-team/">GitLab handbook, Account Team</a>: the main source for who leads discovery, the technical trial, handoff, onboarding, business reviews and renewal.</li>
 <li>💚 <a href="https://www.gainsight.com/blog/customer-success-vs-account-management/">Gainsight, Customer Success vs. Account Management</a>: CSM owns onboarding, adoption, health and QBRs. The Account Manager owns renewal and expansion, and usually opens the renewal talk about 90 days before the end date.</li>
 <li>💚 <a href="https://www.gainsight.com/blog/customer-success-upsell-renewal/">Gainsight, Who Owns Upsell and Renewal?</a>: early-stage companies usually have CSMs do everything, and it suggests giving them a quota to hit. Renewals and upsells may move to sales later.</li>
-<li>🦔 <a href="https://posthog.com/blog/technical-account-manager">PostHog, What is a technical account manager</a>: the TAM duties, how titles overlap, and TAMs who work like salespeople and grow the accounts they look after.</li>
-<li>🖥️ <a href="https://goconsensus.com/blog/solutions-engineer">Consensus, What is a Solutions Engineer</a>: technical discovery, demos, proof of concept and handoff notes.</li></ul>
-<p class="note">⚠️ Owners change from company to company. GitLab has the Account Executive lead renewals, while Gainsight gives them to the Account Manager. The step order, the wording and the CSM and TAM split on steps the sources don't cover are a general summary, not a quote. The link between a quota and job posts that ask for closing is part of that summary too. 📅 Checked December 27, 2026.</p>
+<li>🦔 <a href="https://posthog.com/blog/technical-account-manager">PostHog, What is a technical account manager</a>: the TAM duties, how titles overlap, and TAMs who work like salespeople and grow the accounts they look after. It says most companies split the roles into technical and commercial, and at some they are the same job.</li>
+<li>🖥️ <a href="https://goconsensus.com/blog/solutions-engineer">Consensus, What is a Solutions Engineer</a>: technical discovery, demos, proof of concept and handoff notes.</li>
+<li>🦊 <a href="https://handbook.gitlab.com/handbook/customer-experience/roles-overview/">GitLab handbook, Roles Overview</a>: the pre-sales technical role wins the deal, then the account moves to an after-sale role.</li>
+<li>🎯 <a href="https://presalespulse-com.pages.dev/careers/solutions-engineer-vs-tam/">PreSales Pulse, Solutions Engineer vs TAM</a>: SEs work before the contract is signed, TAMs after.</li>
+<li>📊 <a href="https://gainsight.com/blog/net-revenue-retention">Gainsight, Net Revenue Retention</a>: how NRR and GRR are calculated. The $100K example is made up.</li></ul>
+<p class="note">⚠️ Owners change from company to company. GitLab has the Account Executive lead renewals, while Gainsight gives them to the Account Manager. The step order, the wording and the CSM and TAM split on steps the sources don't cover are a general summary, not a quote. The link between a quota and job posts that ask for closing is part of that summary too, and so are the two questions in the CSM or TAM note. 📅 Checked December 27, 2026.</p>
 
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 <script>
@@ -133,11 +142,12 @@ const leads=s=>word(r).test(s[5]),helps=s=>word(r).test(s[6]);
 const hit=(...t)=>!q||!window.ssFind||ssFind.match(q,t.join("\n"));
 // The badge sits under the team names, in the Leads or the Helps column
 const cells=(s,i)=>[i,s[1],s[2],s[3],s[4],em(s[5])+(r&&leads(s)?`<br><span class="badge">👑 ${r} leads</span>`:""),(em(s[6])||"➖")+(r&&!leads(s)?`<br><span class="badge">🙌 ${r} helps</span>`:"")];
+const NB=`<details class="qnote"><summary>${NOTE.title}</summary><p>${NOTE.text}</p></details>`;
 const draw=()=>{let h="",c=0,notes=0;
  P.forEach((n,k)=>{if(p>=0&&p!==k)return;
   const x=S.map((s,i)=>[s,i+1]).filter(([s])=>s[0]===k&&(!r||leads(s)||helps(s))&&hit(...s.slice(1)));
   const extra=k===NOTE.phase&&NOTE.teams.includes(r)&&hit(NOTE.title,NOTE.text);if(!x.length&&!extra)return;c+=x.length;if(extra)notes=1;
-  const last=x.filter(([,i])=>i<=NOTE.after).length-1,noteRow=`<tr class="extra"><td colspan="7"><b>${NOTE.title}</b><br>${NOTE.text}</td></tr>`;
+  const last=x.filter(([,i])=>i<=NOTE.after).length-1,noteRow=`<tr class="extra"><td colspan="7">${NB}</td></tr>`;
   h+=`<tr class="band p${k+1}"><td colspan="7">${n}</td></tr>`+(extra&&last<0?noteRow:"")+x.map(([s,i],n)=>`<tr class="${!r?"":leads(s)?"lead":"help"}">`+cells(s,i).map((v,j)=>`<td data-l="${L[j]}" class="${C[j]}">${v}</td>`).join("")+"</tr>"+(extra&&n===last?noteRow:"")).join("")});
  $("tb").innerHTML=h||'<tr><td colspan="7">🤷 No steps match. Clear the search, or pick another phase or team.</td></tr>';
  $("count").textContent=(c===S.length?`👀 All ${c} steps. Cadence calls, risk checks and QBRs repeat for as long as the customer stays.`:`👀 ${c} of ${S.length} steps`+(notes&&q?" + the 💰 quota note":""))+(r?` · ${E[r]} = ${W.find(w=>w[0]===E[r])[1]}`:"");
@@ -155,7 +165,7 @@ $("q").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault
 // A result opened from the site search needs the whole table, so this page's own filters step aside
 document.addEventListener("ss-jump",()=>{p=-1;r=q=$("q").value="";draw()});
 $("vs").innerHTML=V.map(v=>row(v,["🧩 Area","💚 CSM","🔧 TAM"])).join("");
-$("quota").innerHTML=`<b>${NOTE.title}</b><br>${NOTE.text}`;
+$("quota").innerHTML=NB;
 $("who").innerHTML=W.map(w=>row(w,["🏷️ Short","📛 Full name","🎯 Main job","🕒 Active"])).join("");
 $("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;
  $("tabs").querySelectorAll(".tab").forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);$("p-"+x.dataset.p).hidden=!on})});
@@ -165,5 +175,5 @@ draw();
 </div>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../../assets/col-resize.js?v=1"></script>
-<script src="../../assets/search.js?v=49"></script>
+<script src="../../assets/search.js?v=50"></script>
 </body></html>

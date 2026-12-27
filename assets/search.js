@@ -229,7 +229,7 @@
   const flat=x=>norm(x).replace(/[\s()·\p{Extended_Pictographic}\uFE0F\u200D]/gu,'');
   function findLine(t){const w=flat(t);if(w.length<2)return null;let part=null;
     for(const c of document.querySelectorAll('td,th,li,h2,h3,h4,summary')){if(c.closest(SKIP))continue;const x=flat(c.textContent);
-      if(x===w)return c.closest('tr')||c;if(!part&&w.length>5&&x.startsWith(w))part=c.closest('tr')||c}
+      if(x===w)return c.closest('tr,.qnote')||c;if(!part&&w.length>5&&x.startsWith(w))part=c.closest('tr,.qnote')||c}
     return part}
   function findHit(q){
     const ws=terms(q);if(!ws.length)return null;
@@ -259,7 +259,8 @@
       for(let k=0;k<8;k++){const h=hiddenUp(mk);if(!h)break;openUp(h)}
       marks.forEach(x=>x.classList.toggle('ss-cur',x===mk));
       document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));
-      const row=mk.closest('tr,li')||mk.parentElement;row.classList.add('ss-row');
+      const note=mk.closest('.qnote'),row=mk.closest('tr,li')||note||mk.parentElement;row.classList.add('ss-row');
+      if(note)note.open=true; // a note opens for a match in its title too
       if(!stay)mk.scrollIntoView({block:'center',behavior:'smooth'});
       bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
     // the clicked line has no match of its own (it came up through its page title): box the line itself
