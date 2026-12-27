@@ -75,6 +75,14 @@ details.dgroup>summary::before{content:"▶";display:inline-block;margin-right:1
 details.dgroup[open]>summary::before{transform:rotate(90deg)}
 details.dgroup>summary .dsub{font-size:14px;font-weight:400;color:var(--mut);margin-left:8px}
 details.dgroup>.grid{padding-bottom:16px}
+  .hero-agent{border:2px solid var(--accent2);border-radius:18px;padding:28px 22px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 22%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--accent) 22%,var(--card)));box-shadow:0 0 28px color-mix(in srgb,var(--accent2) 28%,transparent)}
+  .hero-agent h3{margin:0 0 8px;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.2;text-wrap:balance}
+  .hero-agent p{margin:0 auto;max-width:900px;text-wrap:balance}.hero-agent .small{font-size:.9rem;color:var(--muted)}
+  .hero-agent .flow,.hero-agent .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+  .hero-agent .flow span{font-weight:700;font-size:.95rem;padding:6px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+  .go{display:inline-block;font-weight:700;font-size:1.05rem;padding:11px 24px;border-radius:99px;border:2px solid var(--accent2);background:var(--accent2);color:#0b1220;text-decoration:none;transition:transform .15s}
+  .go:hover{transform:scale(1.04);text-decoration:none}.go.gold{background:#f0c46a;border-color:#f0c46a}.go.line{background:none;color:var(--text)}
+  @media (prefers-color-scheme: light){.go:not(.gold):not(.line){color:#fff}}
   .card.lead{grid-column:1/-1;text-align:center}
   .card.lead>p,.card.lead>details{max-width:900px;text-wrap:balance;margin-left:auto!important;margin-right:auto!important}
   .card.lead>details>p{width:fit-content;max-width:100%;text-wrap:wrap;margin-left:auto!important;margin-right:auto!important;text-align:left}
@@ -85,6 +93,7 @@ details.dgroup>.grid{padding-bottom:16px}
 <nav><div class="wrap">
   <a class="brand" href="#about" style="color:var(--text);text-decoration:none">🚀 Sol Forghani</a>
   <a href="#about">👤 About</a>
+  <a href="#agent">🤖 AI Agent</a>
   <a href="#experience">💼 Experience</a>
   <a href="#certs">🎓 Certifications</a>
   <a href="#projects">☁️ Projects</a>
@@ -108,6 +117,7 @@ details.dgroup>.grid{padding-bottom:16px}
   <p>📍 Los Angeles, CA. 10+ years helping enterprise customers get real value from security products: onboarding, adoption, escalations, QBRs (Quarterly Business Reviews) and deep technical troubleshooting. This site is where I share my study pages, plain-English explainers and hands-on projects.</p>
   <div class="btns">
     <a class="btn primary" href="https://www.linkedin.com/in/sol-forghani-8b628339/">🔗 LinkedIn</a>
+    <a class="btn" href="#agent">🤖 AI Agent</a>
     <a class="btn" href="#experience">💼 Experience</a>
     <a class="btn" id="resumeBtn" href="Sol_Resume.pdf" target="_blank" hidden>📄 Resume (PDF)</a>
     <a class="btn" href="#certs">🎓 Certifications</a>
@@ -120,6 +130,17 @@ details.dgroup>.grid{padding-bottom:16px}
   </div>
   </div>
 </header>
+
+<section id="agent">
+  <h2>🤖 AI Troubleshooting Agent</h2>
+  <div class="hero-agent">
+    <h3>Something broken? Tell me the issue, get the fix. 🧩</h3>
+    <p>Type what's going wrong and get the most likely problem, the step to start with and the rest in order. Or download the agent: it runs on your computer, tests an IP address, website or API line, and shows where it breaks.</p>
+    <div class="flow"><span>🗣️ Say the issue</span><span>🔍 It tests the connection</span><span>🧩 It finds the break</span><span>✅ You get the steps</span></div>
+    <div class="acts"><a class="go" href="agent/">🧩 Find my problem ➡️</a><a class="go gold" href="agent/troubleshooting-agent-windows.zip" download>⬇️ Download for Windows (161 KB)</a><a class="go line" href="agent/#download">🚀 How to start it ➡️</a></div>
+    <p class="small">🍎 Mac + 🐧 Linux: 🗓️ coming next · 🆓 Free · 🔑 Works without a key, or with your own Claude, ChatGPT or Gemini key</p>
+  </div>
+</section>
 
 <section id="experience">
   <h2>💼 Experience</h2>
@@ -146,6 +167,12 @@ details.dgroup>.grid{padding-bottom:16px}
   <div class="grid">
     <div class="card lead"><h3>🐙 This site</h3><p>Built with plain HTML, CSS and JavaScript and hosted free on GitHub Pages: analogies, cheat sheets, a troubleshooting playbook, diagrams and a study path.</p><p class="inside">📂 Inside: <a href="#analogies">🏠 Analogies</a> · <a href="#cheatsheets">📚 Cheat Sheets</a> · <a href="study/troubleshooting/">🛠️ Troubleshooting Playbook (👑 master flow + 18 topics)</a> · <a href="#diagrams">🗺️ Diagrams</a> · <a href="study/path/">🧭 Study Path</a></p><details class="more"><summary>🔎 See the details</summary><p class="inside">• 🤖 <b>Built with AI:</b> I use 🤖 Claude as a building partner. I decide the content, structure and design rules; AI drafts the pages, pictures and code, and I review and test every change before it goes live<br>• 🧱 <b>How a web page is built:</b> 🏠 HTML = the walls (the content) · 🎨 CSS = the paint (the look) · ⚙️ JavaScript = the moving parts (📋 copy buttons, ↔️ resizable columns, clickable house numbers)<br>• 🏠 Analogy pages with clickable, labeled pictures<br>• 🛠️ A troubleshooting playbook: one master flow + a page per topic<br>• 📚 Searchable cheat sheets with tabs<br>• 🐙 Versioned in Git, published with GitHub Pages</p></details><span class="tag live">🟢 Live</span> <span class="tag wip">🚧 In progress</span> <a class="tag" href="#analogies">🏠 Analogies ➡️</a> <a class="tag" href="#cheatsheets">📚 Cheat Sheets ➡️</a> <a class="tag" href="study/troubleshooting/">🛠️ Playbook ➡️</a> <a class="tag" href="#diagrams">🗺️ Diagrams ➡️</a> <a class="tag" href="study/path/">🧭 Study Path ➡️</a></div>
   </div>
+  <details class="dgroup">
+    <summary>🤖 AI Projects <span class="dsub">1 project · Troubleshooting Agent</span></summary>
+    <div class="grid">
+    <div class="card"><h3>🤖 AI Troubleshooting Agent</h3><p>A helper on this site that turns an issue into steps, and an agent you download that tests the connection from your own computer.</p><details class="more"><summary>🔎 See the details</summary><p class="inside">• 🧩 <b>On the site:</b> matches the issue to my troubleshooting playbook and shows where to start<br>• 💻 <b>On your computer:</b> checks the name, port, certificate and API answer. It only looks, and every check waits for a click<br>• 🧠 <b>With your own key:</b> Claude, ChatGPT or Gemini reads the results. It uses my playbook first, then what the model knows, then the internet<br>• 🔒 Keys and passwords are taken out before the AI sees anything<br>• 🤖 Built with Claude as my building partner</p></details><span class="tag wip">🚧 In progress</span> <a class="tag" href="agent/">🧩 Open it ➡️</a> <a class="tag" href="agent/troubleshooting-agent-windows.zip" download>⬇️ Download for Windows (161 KB)</a></div>
+    </div>
+  </details>
   <details class="dgroup">
     <summary>💼 Work Projects <span class="dsub">3 projects · SOAR, QBR, supply chain</span></summary>
     <div class="grid">
@@ -231,6 +258,7 @@ details.dgroup>.grid{padding-bottom:16px}
   <h2>🛠️ Troubleshooting Playbook</h2>
   <div class="grid">
     <a class="card lead" href="study/troubleshooting/" style="color:inherit;text-decoration:none"><h3>👑 Master Troubleshooting Flow</h3><p>The one flow I use for any customer issue. Every topic below follows it; only the middle step changes.</p><p class="inside">📂 Inside: 👑 Master flow · 🔍 Search across all 18 topics</p><span class="tag live">🟢 Live: open it ➡️</span> <span class="tag wip">🚧 In progress</span></a>
+    <a class="card lead" href="agent/" style="color:inherit;text-decoration:none"><h3>🤖 Troubleshooting Agent</h3><p>Type what's going wrong and get the most likely problem and the steps to fix it. Or download the agent, give it an IP address, website or API line, and it tests the connection from your computer.</p><p class="inside">📂 Inside: 🧩 Find the problem · 🛠️ Step by step · 💻 Download for Windows</p><span class="tag live">🟢 Live: open it ➡️</span></a>
   </div>
   <details class="dgroup">
     <summary>🔑 Identity + Access <span class="dsub">8 topics · Kerberos, LDAP, SSO, PAM, logins</span></summary>
@@ -262,7 +290,7 @@ details.dgroup>.grid{padding-bottom:16px}
     <div class="card tcard" data-href="study/troubleshooting/topic.html?t=json" style="cursor:pointer"><h3>🧾 JSON: bad payload or parsing error</h3><p>🧠 Validate → Syntax → Types → Path → Header</p><p class="inside">📂 Inside: 🧩 Basics · 🛠️ Troubleshooting steps · ⌨️ Troubleshooting commands</p><a class="tag live" href="study/troubleshooting/topic.html?t=json">🟢 Live: open it ➡️</a><p class="inside" style="margin-top:10px">🔗 Related: <a href="cheatsheets/api/">🧾 JSON / jq cheat sheet ➡️</a> · <a href="cheatsheets/python/">🐍 Python cheat sheet ➡️</a> · <a href="cheatsheets/soar/">⚙️ SOAR cheat sheet ➡️</a> · <a href="study/troubleshooting/topic.html?t=ai">🤖 AI Agents + Apps troubleshooting ➡️</a></p></div>
     <div class="card tcard" data-href="study/troubleshooting/topic.html?t=containers" style="cursor:pointer"><h3>🐳 Containers + ☸️ Kubernetes</h3><p>🧠 The status tells you the stage: Image → Config → Resources → Network → Access</p><p class="inside">📂 Inside: 🛠️ Troubleshooting steps · ⌨️ Troubleshooting commands</p><a class="tag live" href="study/troubleshooting/topic.html?t=containers">🟢 Live: open it ➡️</a><p class="inside" style="margin-top:10px">🔗 Related: <a href="study/cicd-house/">🏠 CI/CD House analogy ➡️</a> · <a href="study/cicd-car/">🏎️ CI/CD Car analogy ➡️</a> · <a href="study/k8s-building/">🏢 Containers + Kubernetes Building analogy ➡️</a> · <a href="study/k8s-car/">🏎️ Containers + Kubernetes Car analogy ➡️</a> · <a href="cheatsheets/containers/">🐳 Containers + Kubernetes cheat sheet ➡️</a> · <a href="study/troubleshooting/topic.html?t=ai">🤖 AI Agents + Apps troubleshooting ➡️</a></p></div>
     <div class="card tcard" data-href="study/troubleshooting/topic.html?t=erp" style="cursor:pointer"><h3>🏢 ERP: access, payment or data-export issue</h3><p>🧠 Who → Roles → Money → Data → Keys</p><p class="inside">📂 Inside: 🧩 Basics · 🛠️ Troubleshooting steps · 🤖 Automation</p><a class="tag live" href="study/troubleshooting/topic.html?t=erp">🟢 Live: open it ➡️</a><p class="inside" style="margin-top:10px">🔗 Related: <a href="cheatsheets/erp/">🏢 ERP cheat sheet ➡️</a> · <a href="study/diagrams/topic.html?t=gov">🧱 Controls + governance diagrams ➡️</a> · <a href="study/diagrams/topic.html?t=iam">🔑 Identity + access diagrams ➡️</a></p></div>
-    <div class="card tcard" data-href="study/troubleshooting/topic.html?t=ai" style="cursor:pointer"><h3>🤖 AI Agents + AI Apps</h3><p>🧠 Reach → Login → Tools → Context → Guard: check in that order</p><p class="inside">📂 Inside: 🧩 Basics · 🛠️ Troubleshooting steps · ⌨️ Troubleshooting commands · 📚 Sources</p><a class="tag live" href="study/troubleshooting/topic.html?t=ai">🟢 Live: open it ➡️</a><p class="inside" style="margin-top:10px">🔗 Related: <a href="study/identity-house/">🏠 Identity House analogy ➡️</a> · <a href="study/identity-car/">🏎️ Identity Car analogy ➡️</a> · <a href="study/owasp-house/">🏠 OWASP House analogy ➡️</a> · <a href="study/owasp-car/">🏎️ OWASP Car analogy ➡️</a> · <a href="cheatsheets/ai/">🤖 AI Agents + Security cheat sheet ➡️</a> · <a href="cheatsheets/api/">🌐 API cheat sheet ➡️</a> · <a href="cheatsheets/python/">🐍 Python cheat sheet ➡️</a> · <a href="cheatsheets/windows/">🪟 Windows cheat sheet ➡️</a> · <a href="cheatsheets/linux/">🐧 Linux cheat sheet ➡️</a> · <a href="cheatsheets/cloud/">☁️ Cloud cheat sheet ➡️</a> · <a href="cheatsheets/identity/">🔑 Identity + Access cheat sheet ➡️</a> · <a href="cheatsheets/dns/">🧭 DNS cheat sheet ➡️</a></p></div>
+    <div class="card tcard" data-href="study/troubleshooting/topic.html?t=ai" style="cursor:pointer"><h3>🤖 AI Agents + AI Apps</h3><p>🧠 Reach → Login → Tools → Context → Guard: check in that order</p><p class="inside">📂 Inside: 🧩 Basics · 🛠️ Troubleshooting steps · ⌨️ Troubleshooting commands · 📚 Sources</p><a class="tag live" href="study/troubleshooting/topic.html?t=ai">🟢 Live: open it ➡️</a><p class="inside" style="margin-top:10px">🔗 Related: <a href="study/identity-house/">🏠 Identity House analogy ➡️</a> · <a href="study/identity-car/">🏎️ Identity Car analogy ➡️</a> · <a href="study/owasp-house/">🏠 OWASP House analogy ➡️</a> · <a href="study/owasp-car/">🏎️ OWASP Car analogy ➡️</a> · <a href="cheatsheets/ai/">🤖 AI Agents + Security cheat sheet ➡️</a> · <a href="cheatsheets/api/">🌐 API cheat sheet ➡️</a> · <a href="cheatsheets/python/">🐍 Python cheat sheet ➡️</a> · <a href="cheatsheets/windows/">🪟 Windows cheat sheet ➡️</a> · <a href="cheatsheets/linux/">🐧 Linux cheat sheet ➡️</a> · <a href="cheatsheets/cloud/">☁️ Cloud cheat sheet ➡️</a> · <a href="cheatsheets/identity/">🔑 Identity + Access cheat sheet ➡️</a> · <a href="cheatsheets/dns/">🧭 DNS cheat sheet ➡️</a> · <a href="agent/">🤖 Troubleshooting Agent ➡️</a></p></div>
     </div>
   </details>
 </section>
@@ -311,7 +339,7 @@ details.dgroup>.grid{padding-bottom:16px}
 
 <script>
 {
-const ids=['experience','certs','projects','analogies','cheatsheets','troubleshooting','diagrams','contact'];
+const ids=['agent','experience','certs','projects','analogies','cheatsheets','troubleshooting','diagrams','contact'];
 const hero=document.getElementById('about');
 const secs=ids.map(i=>document.getElementById(i));
 const links=[...document.querySelectorAll('nav a[href^="#"]')];
@@ -338,6 +366,6 @@ addEventListener('hashchange',()=>{{const q=new URLSearchParams(location.search)
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/col-resize.js?v=1"></script>
 <script>document.addEventListener("click",e=>{const c=e.target.closest(".tcard");if(c&&!e.target.closest("a"))location.href=c.dataset.href});</script>
-<script src="assets/search.js?v=42"></script>
+<script src="assets/search.js?v=43"></script>
 </body>
 </html>
