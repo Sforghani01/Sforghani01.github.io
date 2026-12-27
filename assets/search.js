@@ -228,7 +228,7 @@
   // The exact line that was clicked in the results (a command, a term, a diagram title), ignoring spaces and emojis
   const flat=x=>norm(x).replace(/[\s()·\p{Extended_Pictographic}\uFE0F\u200D]/gu,'');
   function findLine(t){const w=flat(t);if(w.length<2)return null;let part=null;
-    for(const c of document.querySelectorAll('td,th,li,h2,h3,h4,summary')){if(c.closest(SKIP))continue;const x=flat(c.textContent);
+    for(const c of document.querySelectorAll('td,th,li,h2,h3,h4,summary')){if(c.closest(SKIP))continue;const x=flat(c.dataset.at||c.textContent);
       if(x===w)return c.closest('tr,.qnote')||c;if(!part&&w.length>5&&x.startsWith(w))part=c.closest('tr,.qnote')||c}
     return part}
   function findHit(q){

@@ -17,7 +17,7 @@ Plain-English study pages, a troubleshooting playbook, cheat sheets and hands-on
 | 📚 Cheat Sheets | [⚙️ SOAR](https://sforghani01.github.io/cheatsheets/soar/) | 🧩 Basics · ⌨️ Commands |
 | 📚 Cheat Sheets | [🌐 API](https://sforghani01.github.io/cheatsheets/api/) | 🌐 API · 🧾 JSON · 🧠 Practice quiz |
 | 📚 Cheat Sheets | [🌐 OSI Model](https://sforghani01.github.io/cheatsheets/osi/) | 🧩 Networking Basics · 🧱 The 7 Layers · 🔌 Important Ports |
-| 🤝 Customer Success + TAM | [🔄 Customer Lifecycle, Step by Step](https://sforghani01.github.io/customer-success/lifecycle/) | 📋 The steps · 🤝 CSM or TAM · 👥 Who the people are |
+| 🤝 Customer Success + TAM | [🔄 Customer Lifecycle, Step by Step](https://sforghani01.github.io/customer-success/lifecycle/) | 📋 The steps · 🆚 6 role comparisons, such as CSM or TAM · 👥 Who the people are |
 | ☁️ Projects | ⚙️ SOAR Workflows I Designed | File oversharing response (nested loop) · IP threat triage (scoring) |
 | ☁️ Projects | [🔷 QBR: Azure Access Key & Token Rotation](https://sforghani01.github.io/QBR_Azure_Access_Key_Rotation.pdf) | 11-slide QBR deck for a sample Azure customer |
 | ☁️ Projects | 🧩 Supply-Chain Security Support Exercises | 6 troubleshooting cases + a quarterly health check deck |
