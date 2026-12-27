@@ -80,7 +80,7 @@
     q=q.replace(/"([^"]*)"?/g,(m,p)=>{p=p.trim();if(p)out.push({w:p,x:new RegExp('(?<![a-z0-9])'+RX(p)+'(?![a-z0-9])','i')});return ' '});
     for(const w of q.split(/\s+/).filter(Boolean))out.push({w,x:null});return out}
   // 🚫 Never searched: menus and link rows (Related, Same section, Pick a version, Previous / Next, footer). Those name other pages, so they aren't real matches
-  const SKIP='script,style,nav,.ss-panel,.ss-box,noscript,footer,.related-links,.pairbar,p.pair,p.rel,.ana-switch,div.pn,.ss-rel';
+  const SKIP='script,style,nav,.ss-panel,.ss-box,noscript,footer,.related-links,.pairbar,p.pair,p.rel,.ana-switch,div.pn,.ss-rel,.twin';
   document.querySelectorAll('p.inside').forEach(p=>{if(p.textContent.trim().startsWith('🔗 Related'))p.classList.add('ss-rel')});
   const txt=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let s='',n;while((n=w.nextNode()))if(!n.parentElement.closest(SKIP))s+=n.nodeValue+' ';return norm(s)};
   const has=(text,t)=>t.x?t.x.test(text):text.includes(t.w);
@@ -98,7 +98,7 @@
     const a=Math.max(0,i-60),b=Math.min(k.length,i+110);
     return (a?'… ':'')+k.slice(a,b).trim()+(b<k.length?' …':'');
   }
-  const ORDER=['🏠 Homepage','💼 Experience','🎓 Certifications','☁️ Projects','🏠 Analogies','📚 Cheat sheets','🧩 Basics and terms','⌨️ Commands','🛠️ Troubleshooting','🗺️ Diagrams'];
+  const ORDER=['🏠 Homepage','💼 Experience','🎓 Certifications','☁️ Projects','🏠 Analogies','📚 Cheat sheets','🧩 Basics and terms','⌨️ Commands','🛠️ Troubleshooting','🤝 Customer Success + TAM','🗺️ Diagrams'];
   let sel=-1,shown=[];
   function search(q){
     const words=terms(q);
@@ -228,8 +228,8 @@
   // The exact line that was clicked in the results (a command, a term, a diagram title), ignoring spaces and emojis
   const flat=x=>norm(x).replace(/[\s()·\p{Extended_Pictographic}\uFE0F\u200D]/gu,'');
   function findLine(t){const w=flat(t);if(w.length<2)return null;let part=null;
-    for(const c of document.querySelectorAll('td,th,li,h2,h3,h4,summary')){if(c.closest(SKIP))continue;const x=flat(c.textContent);
-      if(x===w)return c.closest('tr')||c;if(!part&&w.length>5&&x.startsWith(w))part=c.closest('tr')||c}
+    for(const c of document.querySelectorAll('td,th,li,h2,h3,h4,summary')){if(c.closest(SKIP))continue;const x=flat(c.dataset.at||c.textContent);
+      if(x===w)return c.closest('tr,.qnote')||c;if(!part&&w.length>5&&x.startsWith(w))part=c.closest('tr,.qnote')||c}
     return part}
   function findHit(q){
     const ws=terms(q);if(!ws.length)return null;
@@ -241,46 +241,55 @@
       best={n,row,t:ws[0]};if(p.offsetParent!==null||hiddenUp(p))break}
     return best}
   if('scrollRestoration' in history&&/(^#|&)ss=/.test(location.hash))history.scrollRestoration='manual';
+  // Take the highlights, the outlined row and the bar away
+  function unmark(){document.body.classList.remove('ss-off');document.querySelectorAll('.ss-bar').forEach(x=>x.remove());document.querySelectorAll('mark.ss-hit').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));document.body.normalize();}
+  // Highlight every match of q inside scope, with the counter bar. stay = don't scroll (while someone is typing). Returns what Next and Previous need
+  function markAll({q,scope=document.body,skip='',firstRow=null,line=null,stay=false}){
+    // mark EVERY match on the page, like Ctrl F
+    const ws=terms(q),re=new RegExp(ws.map(t=>t.x?'(?<![a-z0-9])'+RX(t.w)+'(?![a-z0-9])':RX(t.w)).join('|'),'gi');
+    const nodes=[],tw=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);let n;
+    while((n=tw.nextNode())){const p=n.parentElement;if(!p||p.closest(SKIP+',textarea,mark.ss-hit,.ss-bar'+(skip?','+skip:'')))continue;re.lastIndex=0;if(re.test(n.nodeValue))nodes.push(n)}
+    for(const nd of nodes){const v=nd.nodeValue,f=document.createDocumentFragment();let last=0,mm;re.lastIndex=0;
+      while((mm=re.exec(v))){if(!mm[0].length){re.lastIndex++;continue}f.append(v.slice(last,mm.index));const mk=document.createElement('mark');mk.className='ss-hit';mk.textContent=mm[0];f.append(mk);last=mm.index+mm[0].length}
+      f.append(v.slice(last));nd.replaceWith(f)}
+    const marks=[...document.querySelectorAll('mark.ss-hit')];if(!marks.length)return null;
+    let cur=Math.max(0,marks.findIndex(x=>firstRow&&firstRow.contains(x)));
+    const bar=document.createElement('div');bar.className='ss-bar';document.body.appendChild(bar);
+    const show=(i,stay)=>{document.body.classList.remove('ss-off');cur=(i+marks.length)%marks.length;const mk=marks[cur];
+      for(let k=0;k<8;k++){const h=hiddenUp(mk);if(!h)break;openUp(h)}
+      marks.forEach(x=>x.classList.toggle('ss-cur',x===mk));
+      document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));
+      const note=mk.closest('.qnote'),row=mk.closest('tr,li')||note||mk.parentElement;row.classList.add('ss-row');
+      if(note)note.open=true; // a note opens for a match in its title too
+      if(!stay)mk.scrollIntoView({block:'center',behavior:'smooth'});
+      bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
+    // the clicked line has no match of its own (it came up through its page title): box the line itself
+    const land=()=>{const k=marks.findIndex(x=>line.compareDocumentPosition(x)&4);cur=(k<0?marks.length:k)-.5;
+      for(let i=0;i<8;i++){const h=hiddenUp(line);if(!h)break;openUp(h)}
+      line.classList.add('ss-row');line.scrollIntoView({block:'center',behavior:'smooth'});
+      bar.innerHTML=`<span>🔍 <b>${marks.length}</b> on this page for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
+    const off=()=>{document.body.classList.add('ss-off');cur=-1;marks.forEach(x=>x.classList.remove('ss-cur'));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.innerHTML=`<span>🔍 <b>0</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
+    bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.c){off();return}
+      if(b.dataset.x){document.body.classList.remove('ss-off');marks.forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.remove();history.replaceState(null,'',location.pathname+location.search);return}
+      document.body.classList.remove('ss-off');const d=+b.dataset.d;show(cur<0?(d>0?0:marks.length-1):d>0?Math.floor(cur+d):Math.ceil(cur+d))});
+    const own=line?marks.findIndex(x=>line.contains(x)):-1;
+    if(own>=0)cur=own;
+    if(line&&own<0)land();else show(cur,stay);
+    // land on the first match even if the browser restores an old scroll spot or the layout shifts
+    const first=cur;if(!stay)[700,1500].forEach(t=>setTimeout(()=>{if(cur===first)(marks[cur]||line).scrollIntoView({block:'center'})},t));
+    return {next:d=>bar.isConnected&&bar.querySelector('[data-d="'+d+'"]').click()};
+  }
+  // 🔦 For a page with a search box of its own (customer-success/lifecycle/): the same words, highlights and bar as the site search
+  window.ssFind={mark:markAll,clear:unmark,match:(q,text)=>terms(q).every(t=>has(norm(text),t))};
   function jump(){
     const m=location.hash.match(/(?:^#|&)ss=([^&]*)/);if(!m)return;
     const q=decodeURIComponent(m[1]),am=location.hash.match(/&at=([^&]*)/),want=am?decodeURIComponent(am[1]):'';let tries=0;
-    document.body.classList.remove('ss-off');document.querySelectorAll('.ss-bar').forEach(x=>x.remove());document.querySelectorAll('mark.ss-hit').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));document.body.normalize();
+    document.dispatchEvent(new Event('ss-jump'));unmark();
     (function go(){
       const hit=findHit(q),line=want?findLine(want):null;
       if(!hit||(want&&!line&&tries<4)){if(++tries<8)return setTimeout(go,250);if(!hit)return}
-      // mark EVERY match on the page, like Ctrl F
-      const ws=terms(q),re=new RegExp(ws.map(t=>t.x?'(?<![a-z0-9])'+RX(t.w)+'(?![a-z0-9])':RX(t.w)).join('|'),'gi');
-      const firstRow=hit.n.parentElement&&(hit.n.parentElement.closest('tr,li')||hit.row);
-      const nodes=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-      while((n=tw.nextNode())){const p=n.parentElement;if(!p||p.closest(SKIP+',textarea,mark.ss-hit,.ss-bar'))continue;re.lastIndex=0;if(re.test(n.nodeValue))nodes.push(n)}
-      for(const nd of nodes){const v=nd.nodeValue,f=document.createDocumentFragment();let last=0,mm;re.lastIndex=0;
-        while((mm=re.exec(v))){if(!mm[0].length){re.lastIndex++;continue}f.append(v.slice(last,mm.index));const mk=document.createElement('mark');mk.className='ss-hit';mk.textContent=mm[0];f.append(mk);last=mm.index+mm[0].length}
-        f.append(v.slice(last));nd.replaceWith(f)}
-      const marks=[...document.querySelectorAll('mark.ss-hit')];if(!marks.length)return;
-      let cur=Math.max(0,marks.findIndex(x=>firstRow&&firstRow.contains(x)));
-      const bar=document.createElement('div');bar.className='ss-bar';document.body.appendChild(bar);
-      const show=i=>{document.body.classList.remove('ss-off');cur=(i+marks.length)%marks.length;const mk=marks[cur];
-        for(let k=0;k<8;k++){const h=hiddenUp(mk);if(!h)break;openUp(h)}
-        marks.forEach(x=>x.classList.toggle('ss-cur',x===mk));
-        document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));
-        const row=mk.closest('tr,li')||mk.parentElement;row.classList.add('ss-row');
-        mk.scrollIntoView({block:'center',behavior:'smooth'});
-        bar.innerHTML=`<span>🔍 <b>${cur+1}</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
-      // the clicked line has no match of its own (it came up through its page title): box the line itself
-      const land=()=>{const k=marks.findIndex(x=>line.compareDocumentPosition(x)&4);cur=(k<0?marks.length:k)-.5;
-        for(let i=0;i<8;i++){const h=hiddenUp(line);if(!h)break;openUp(h)}
-        line.classList.add('ss-row');line.scrollIntoView({block:'center',behavior:'smooth'});
-        bar.innerHTML=`<span>🔍 <b>${marks.length}</b> on this page for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-c="1">🧽 Clear</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
-      const off=()=>{document.body.classList.add('ss-off');cur=-1;marks.forEach(x=>x.classList.remove('ss-cur'));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.innerHTML=`<span>🔍 <b>0</b> of <b>${marks.length}</b> for “${esc(q)}”</span><button type="button" data-d="-1">⬆️ Previous</button><button type="button" data-d="1">Next ⬇️</button><button type="button" data-x="1" title="Close">✖</button>${backBtn()}`};
-      bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-        if(b.dataset.c){off();return}
-        if(b.dataset.x){document.body.classList.remove('ss-off');marks.forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.querySelectorAll('.ss-row').forEach(x=>x.classList.remove('ss-row'));bar.remove();history.replaceState(null,'',location.pathname+location.search);return}
-        document.body.classList.remove('ss-off');const d=+b.dataset.d;show(cur<0?(d>0?0:marks.length-1):d>0?Math.floor(cur+d):Math.ceil(cur+d))});
-      const own=line?marks.findIndex(x=>line.contains(x)):-1;
-      if(own>=0)cur=own;
-      if(line&&own<0)land();else show(cur);
-      // land on the first match even if the browser restores an old scroll spot or the layout shifts
-      const first=cur;[700,1500].forEach(t=>setTimeout(()=>{if(cur===first)(marks[cur]||line).scrollIntoView({block:'center'})},t));
+      markAll({q,line,firstRow:hit.n.parentElement&&(hit.n.parentElement.closest('tr,li')||hit.row)});
       inp.value=q;
     })();
   }

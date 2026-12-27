@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔄 Customer Lifecycle, Step by Step | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="The customer lifecycle in 22 steps, from the first sales call to renewal: what each step means, what gets done, where it happens, who leads and who helps. Plus CSM vs TAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.chip{background:#11161f;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+.cat{white-space:nowrap}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+td code{white-space:pre-wrap}
+.set{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fbtn{background:#11161f;border:2px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:6px 16px;min-height:44px;cursor:pointer}
+.fbtn:hover{border-color:var(--blue2)}.fbtn[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#0b1220}
+.fbtn:focus-visible,.tab:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+table{font-size:17px}.count{font-size:16px}
+.n{font-weight:700}.s,.l{font-weight:700}
+#steps .band td{font-size:19px;font-weight:700}#steps .p1 td{background:#1d3a66}#steps .p2 td{background:#5a4510}#steps .p3 td{background:#17503a}
+#steps tr.lead td{background:#24405c}#steps tr.lead td:first-child{box-shadow:inset 5px 0 var(--amb)}
+#steps .extra td{background:#3a3320;border-left:5px solid var(--amb)}
+.qnote{margin:12px 0 0;padding:0 16px;background:#3a3320;border-left:5px solid var(--amb);border-radius:8px}.extra .qnote{margin:0;padding:0;border:0;white-space:normal}
+.qnote summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none}.qnote summary::-webkit-details-marker{display:none}.qnote summary::before{content:"▶";display:inline-block;margin-right:10px;transition:transform .2s;color:var(--amb)}.qnote[open]>summary::before{transform:rotate(90deg)}.qnote summary:focus-visible{outline:3px solid var(--amb);outline-offset:2px}.qnote p{margin:0;padding:0 0 14px}
+#steps .extra td{padding-top:0;padding-bottom:0}.nhint{margin:16px 0 0}.go{margin:0 0 14px;font-size:15px;padding:4px 14px;min-height:40px}
+.tabs{gap:8px;margin:18px 0 10px}.tab{border:2px solid var(--line);border-radius:10px;font-weight:700}.tab[aria-selected=true]{border-color:var(--amb)}.pane{border-radius:10px}h3.nhint{font-size:18px}
+#steps tr.help td{color:var(--mut)}#steps tr.help .n,#steps tr.help .s,#steps tr.help .l{font-weight:400}
+.badge{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:99px;font-size:15px;font-weight:700;border:2px solid var(--line);color:var(--ink);white-space:nowrap}
+.lead .badge{background:var(--amb);border-color:var(--amb);color:#0b1220}
+.src{padding-left:22px;margin:0 0 12px}.src li{margin-bottom:8px}.note{color:var(--mut);max-width:100ch}
+@media(max-width:820px){.stack,.stack tbody{display:block}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 10px 4px 8.5em}.stack td::before{content:attr(data-l);float:left;width:7.6em;margin-left:-7.9em;color:var(--mut);font-weight:400}.stack tr.band{padding:0}.stack tr.band td,.stack td[colspan]{padding:10px}.stack td[colspan]::before{content:none}}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#customer-success">⬅️ 🤝 Back to Customer Success + TAM</a><a href="../../">🚀 Home</a></nav>
+<h1>🔄 Customer Lifecycle, Step by Step <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 📋 The steps · 🆚 6 role comparisons · 👥 Who the people are</span></h1>
+<p class="sub">🧭 The whole customer relationship, from the first sales call to renewal: what each step means, where it happens and who is responsible. This is a general guide to how software companies work.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🧭 Study Path:</span><a href="../../study/path/?q=TAM" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🤝 TAM / Customer Success ➡️</a></div>
+<div class="tools"><input id="q" type="search" placeholder="🔍 Search every tab on this page (e.g. adoption, renewal, NRR)" aria-label="Search every tab on this page"></div>
+<div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" id="tab-steps" data-p="steps" aria-controls="p-steps" aria-selected="true">📋 The steps</button></div>
+<div id="panes">
+<div class="pane" id="p-steps" role="tabpanel" aria-labelledby="tab-steps">
+<p class="how" style="margin-top:0">📖 <b>How to use:</b> read down the table in order, 1 to 22. Press a phase or a team to see only its steps and notes. Press the same button again to bring the full list back.</p>
+<div class="set" id="ph" role="group" aria-label="Phase"></div>
+<div class="set" id="ro" role="group" aria-label="Team"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="found"><div class="scroll"><table class="stack" id="steps"><thead><tr><th>#️⃣</th><th>🪜 Step</th><th>💡 What it means</th><th>✅ What gets done</th><th>📍 Where it happens</th><th>👑 Leads</th><th>🙌 Helps</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div id="notes"></div></div></div>
+</div>
+<h2>👥 Who the people are</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏷️ Short name</th><th>📛 Full name</th><th>🎯 Main job</th><th>🕒 Most active</th></tr></thead><tbody id="who"></tbody></table></div>
+<h2>📚 Where this comes from</h2>
+<ul class="src"><li>🦊 <a href="https://handbook.gitlab.com/handbook/customer-experience/account-team/">GitLab handbook, Account Team</a>: the main source for who leads discovery, the technical trial, handoff, onboarding, business reviews and renewal.</li>
+<li>💚 <a href="https://www.gainsight.com/blog/customer-success-vs-account-management/">Gainsight, Customer Success vs. Account Management</a>: CSM owns onboarding, adoption, health and QBRs. The Account Manager owns renewal and expansion, and usually opens the renewal talk about 90 days before the end date.</li>
+<li>💚 <a href="https://www.gainsight.com/blog/customer-success-upsell-renewal/">Gainsight, Who Owns Upsell and Renewal?</a>: early-stage companies usually have CSMs do everything, and it suggests giving them a quota to hit. Renewals and upsells may move to sales later.</li>
+<li>🦔 <a href="https://posthog.com/blog/technical-account-manager">PostHog, What is a technical account manager</a>: the TAM duties, how titles overlap, and TAMs who work like salespeople and grow the accounts they look after. It says most companies split the roles into technical and commercial, and at some they are the same job.</li>
+<li>🖥️ <a href="https://goconsensus.com/blog/solutions-engineer">Consensus, What is a Solutions Engineer</a>: technical discovery, demos, proof of concept and handoff notes.</li>
+<li>🦊 <a href="https://handbook.gitlab.com/handbook/customer-experience/roles-overview/">GitLab handbook, Roles Overview</a>: the pre-sales technical role wins the deal, then the account moves to an after-sale role.</li>
+<li>🎯 <a href="https://presalespulse-com.pages.dev/careers/solutions-engineer-vs-tam/">PreSales Pulse, Solutions Engineer vs TAM</a>: SEs work before the contract is signed, TAMs after.</li>
+<li>🎫 <a href="https://buttondown.com/supportnotes/archive/support-vs-tam/">Andy's Support Notes, Support vs. TAM</a>: support reacts to problems from all customers, while the TAM is more proactive and focused on the relationship.</li>
+<li>🛠️ <a href="https://www.gainsight.com/blog/aligning-customer-success-and-services/">Gainsight, Aligning Customer Success and Services</a>: Professional Services is paid and works through a set project until it is complete. Customer Success is part of the contract.</li>
+<li>💼 <a href="https://www.indeed.com/hire/c/info/account-manager-vs-account-executive">Indeed, Account Manager vs. Account Executive</a>: the AE brings in new customers, the AM keeps current ones and sells them more.</li>
+<li>📊 <a href="https://gainsight.com/blog/net-revenue-retention">Gainsight, Net Revenue Retention</a>: how NRR and GRR are calculated. The $100K example is made up.</li></ul>
+<p class="note">⚠️ Owners change from company to company. GitLab has the Account Executive lead renewals, while Gainsight gives them to the Account Manager. The step order, the wording and the CSM and TAM split on steps the sources don't cover are a general summary, not a quote. The link between a quota and job posts that ask for closing is part of that summary too, and so are the two questions in the CSM or TAM note and the comparison rows the sources don't cover. 📅 Checked December 27, 2026.</p>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
+<script>
+{
+const P=["🔵 Before the sale","🟡 Closing the sale","🟢 After the sale"],
+S=[
+[0,"🎯 Qualify","Find out if this is a real fit before anyone spends time on it.","Check need, budget, timeline and who decides.","📞 First sales call","AE","SE"],
+[0,"🔍 Discovery","Learn the customer's problem, goals and current setup.","Ask questions, map pain points, turn them into technical requirements.","💻 Video calls","AE + SE",""],
+[0,"🖥️ Demo","Show the product solving the customer's own problem.","Tailor the demo, answer technical questions, handle objections.","💻 Live screen share","SE","AE"],
+[0,"⚖️ Evaluation","The customer compares options and checks the product is safe to buy.","Agree on success criteria, answer security and compliance questions, confirm integrations.","🏢 Customer's IT and security teams","SE","AE"],
+[0,"🧪 POC (Proof of Concept)","A small, time-limited trial that proves it works.","Set up a test, measure it against the success criteria, get the technical yes.","🧰 Test environment","SE","AE"],
+[1,"💵 Pricing","Turn the need into a quote.","Size the licenses, choose the package, send the proposal.","📄 Proposal and call","AE","SE"],
+[1,"🗣️ Negotiation","Agree on price, terms and contract length.","Work through discounts, legal terms and purchasing steps.","⚖️ Legal and purchasing","AE","Legal"],
+[1,"✍️ Signature","The contract is signed and the deal is closed.","Collect signatures, process the order, confirm the start date.","📝 E-signature","AE","Legal"],
+[1,"🔁 Handoff","Sales passes everything it learned to the after-sale team.","Share goals, promises made, technical notes, contacts and known risks.","🏠 Internal meeting","AE + SE","CSM, TAM"],
+[2,"🚀 Kickoff","The official start with the customer.","Introduce the team, confirm goals, agree on roles, timeline and next steps.","💻 First meeting after the sale","CSM","TAM, AE"],
+[2,"🗺️ Success plan","A shared written plan for what good looks like.","Write goals, owners, milestones and how success is measured.","📄 Shared document","CSM","TAM"],
+[2,"🛠️ Deployment","Get the product installed, connected and working.","Configure, integrate, test, fix blockers and go live.","🏢 Customer's live environment","TAM / PS","CSM, Support"],
+[2,"🎓 Training","Teach people how to use the product.","Run admin and user sessions, share guides and recordings.","🧑‍🏫 Live sessions","TAM / PS","CSM"],
+[2,"💪 Enablement","Help the customer's team run it on their own.","Share best practices, playbooks and use cases for each team.","📚 Workshops and resources","CSM + TAM","PS"],
+[2,"📈 Adoption","People really use it, and use more of it over time.","Track usage, find unused features, remove what blocks people.","📊 Usage dashboards","CSM","TAM"],
+[2,"📅 Cadence calls","Regular check-ins, such as weekly or monthly.","Review open items, usage, upcoming changes and next actions.","💻 Recurring calls","CSM + TAM","Support"],
+[2,"🚨 Support and escalations","Fix problems, and push the urgent ones up.","Troubleshoot, route bugs, give updates, explain the root cause.","🎫 Support tickets and calls","Support + TAM","CSM"],
+[2,"🚦 Risk assessment","Spot early signs the customer may leave.","Check health score, usage drops, open tickets and lost contacts. Build a recovery plan.","📊 Health score review","CSM","TAM, AE"],
+[2,"💼 QBR (Quarterly Business Review)","Show leaders the value they got and what comes next.","Present results against goals, technical health, risks and the plan ahead.","🤝 Meeting with leaders","CSM","TAM, AE"],
+[2,"🌱 Expansion","The customer buys more seats, products or features.","Spot the need, show the value, quote and close.","💻 Sales call","AM / AE","CSM, TAM, SE"],
+[2,"🔄 Renewal","The customer signs on for another term.","Start about 90 days early, prove the value, settle risks, agree on terms.","📝 New contract","AM / AE","CSM, TAM"],
+[2,"📣 Advocacy","A happy customer speaks up for you.","Ask for a referral, review, case study or reference call.","🌐 Events, reviews and calls","CSM","AE"]],
+W=[["💼 AE","Account Executive","Owns the deal: price, terms and signature.","Before and during the sale"],
+["🧠 SE","Solutions Engineer (also Sales Engineer or Solutions Architect)","Owns the technical side of the sale: demo and proof of concept.","Before the sale"],
+["💚 CSM","Customer Success Manager","Owns adoption, customer health and results.","After the sale"],
+["🔧 TAM","Technical Account Manager","Owns technical setup, advice and escalations for assigned accounts.","After the sale"],
+["🛠️ PS","Professional Services","Carries out setup projects, often paid.","Deployment and training"],
+["🎫 Support","Technical Support","Solves tickets for all customers, not only assigned accounts.","After the sale"],
+["💰 AM","Account Manager","Owns renewal and expansion deals where the AE does not.","Expansion and renewal"],
+["⚖️ Legal","Legal and purchasing","Reviews contract terms on both sides.","During the sale"]];
+// 🆚 One tab for each comparison: id, tab name, the two teams, the line on top, its notes, the table rows
+const CMP=[{id:"vs",tab:"🤝 CSM or TAM",a:"CSM",b:"TAM",intro:"🤝 The CSM looks after the results the customer gets. The TAM looks after the technology that gets them there. Some companies give both jobs to one person.",notes:["diff", "nrr", "quota"],rows:[
+["🎯 Main goal", "Customer reaches its business goals and stays", "Product runs well and fits the customer's setup"],
+["🚀 Onboarding", "Runs kickoff, timeline and success plan", "Guides setup, integrations and testing"],
+["📈 Adoption", "Tracks who uses it and why some don't", "Recommends features and better configuration"],
+["🚨 Problems", "Keeps the customer informed and calm", "Troubleshoots, escalates and explains the cause"],
+["🚦 Risk", "Watches the health score and relationships", "Watches technical debt, versions and open bugs"],
+["💼 QBR", "Leads it: goals, value and next steps", "Adds technical health and recommendations"],
+["🔄 Renewal", "Proves the value and flags risk early", "Clears technical blockers before the date"],
+["👥 Talks most with", "Business leaders and program owners", "Admins, engineers and architects"]]},
+{id:"tam-se",tab:"🧠 TAM or Solutions Engineer",a:"TAM",b:"SE",intro:"🧠 The Solutions Engineer proves the product before the customer buys it. The TAM keeps it working well afterwards.",notes:["tam-se"],rows:[
+["🎯 Main goal", "Product runs well and fits the customer's setup", "Customer sees that the product solves their problem"],
+["🕒 Most active", "After the sale, for as long as the customer stays", "Before the sale"],
+["🖥️ Demo and POC", "Usually not involved yet", "Leads both and gets the technical yes"],
+["🔁 Handoff", "Receives the technical notes, goals and known risks", "Passes them on, together with the AE"],
+["🚀 Onboarding", "Guides setup, integrations and testing", "Has usually moved on to the next deal"],
+["🚨 Problems", "Troubleshoots, escalates and explains the cause", "Solves what comes up during the trial"],
+["🌱 Expansion", "Points out technical needs and gives advice", "Comes back to demo the new products"],
+["🔄 Renewal", "Clears technical blockers before the date", "Usually not involved"],
+["👥 Talks most with", "Admins, engineers and architects", "Technical buyers and security teams"]]},
+{id:"tam-support",tab:"🎫 TAM or Support Engineer",a:"TAM",b:"Support",intro:"🎫 Both fix problems. Support answers tickets from every customer. The TAM knows a set of assigned accounts and tries to stay ahead of problems.",notes:["tam-support"],rows:[
+["🎯 Main goal", "Product runs well and fits the customer's setup", "The reported problem gets solved"],
+["🏢 Which customers", "Assigned accounts only", "All customers"],
+["🏁 How work starts", "Often with a plan: reviews, advice and upcoming changes", "A customer opens a ticket"],
+["🚀 Onboarding", "Guides setup, integrations and testing", "Helps when something breaks during setup"],
+["📅 Cadence calls", "Leads them with the CSM", "Gives updates on open tickets"],
+["🚨 Problems", "Troubleshoots, escalates and explains the cause", "Troubleshoots the ticket and passes on bugs"],
+["🚦 Risk", "Watches technical debt, versions and open bugs", "Flags urgent or repeated tickets"],
+["🔄 Renewal", "Clears technical blockers before the date", "Usually not involved"],
+["👥 Talks most with", "Admins, engineers and architects", "Whoever opened the ticket"]]},
+{id:"csm-am",tab:"💚 CSM or Account Manager",a:"CSM",b:"AM",intro:"💚 The CSM owns the results. The Account Manager owns the deal. They meet at the renewal.",notes:["csm-am", "nrr", "quota"],rows:[
+["🎯 Main goal", "Customer reaches its business goals and stays", "Account renews and grows"],
+["🕒 Most active", "From kickoff on, for as long as the customer stays", "Expansion and renewal"],
+["🚀 Onboarding", "Runs kickoff, timeline and success plan", "Usually in the background"],
+["📈 Adoption", "Tracks who uses it and why some don't", "Looks for teams that could use more"],
+["🚨 Problems", "Keeps the customer informed and calm", "Steps in when a problem puts the deal at risk"],
+["🚦 Risk", "Watches the health score and builds the recovery plan", "Plans the renewal around the risks the CSM raises"],
+["💼 QBR", "Leads it: goals, value and next steps", "May join to talk about growth"],
+["🌱 Expansion", "Spots the need and shows the value", "Quotes the price and closes"],
+["🔄 Renewal", "Proves the value and flags risk early", "Starts about 90 days early, agrees on terms and closes"],
+["👥 Talks most with", "Business leaders and program owners", "Decision makers and purchasing"]]},
+{id:"csm-ps",tab:"🛠️ CSM or Professional Services",a:"CSM",b:"PS",intro:"🛠️ Professional Services does the setup project. The CSM is there before, during and after it.",notes:["csm-ps"],rows:[
+["🎯 Main goal", "Customer reaches its business goals and stays", "The setup project gets finished and works"],
+["⏳ How long they stay", "The whole relationship", "One project, with a start and an end"],
+["💵 What it costs", "Usually part of the contract", "Often paid separately"],
+["🚀 Kickoff", "Leads it", "May join to plan the setup"],
+["🛠️ Deployment", "Keeps people and timeline on track", "Does the setup work, unless the TAM does"],
+["🎓 Training", "Gets the right people into the sessions", "Runs the sessions, unless the TAM does"],
+["📈 Adoption", "Tracks who uses it and why some don't", "Has usually finished by then"],
+["🚨 Problems", "Keeps the customer informed and calm", "Fixes problems in its own project"],
+["🔄 Renewal", "Proves the value and flags risk early", "Usually not involved"],
+["👥 Talks most with", "Business leaders and program owners", "The customer's project lead and admins"]]},
+{id:"ae-am",tab:"💼 Account Executive or Account Manager",a:"AE",b:"AM",intro:"💼 Both sell. The Account Executive brings in new customers. The Account Manager looks after the ones you already have.",notes:["ae-am", "nrr", "quota"],rows:[
+["🎯 Main goal", "Wins new customers", "Keeps and grows existing customers"],
+["🕒 Most active", "Before and during the sale", "Expansion and renewal"],
+["🔍 First calls", "Checks the fit and leads discovery with the SE", "Not involved yet"],
+["💵 Price and terms", "Agrees on the first contract", "Agrees on upsells and renewals"],
+["🔁 Handoff", "Passes goals, promises and contacts to the after-sale team", "Gets to know the account before the first renewal"],
+["🌱 Expansion", "Leads it where there is no Account Manager", "Leads it: spots the need, quotes and closes"],
+["🔄 Renewal", "Leads it at some companies, such as GitLab", "Leads it at companies that have this role"],
+["👥 Talks most with", "New buyers and their decision makers", "Current decision makers and purchasing"]]}];
+const FULL={"CSM": "💚 Customer Success Manager (CSM)", "TAM": "🔧 Technical Account Manager (TAM)", "SE": "🧠 Solutions Engineer (SE)", "AM": "💰 Account Manager (AM)", "Support": "🎫 Support Engineer", "PS": "🛠️ Professional Services (PS)", "AE": "💼 Account Executive (AE)"};
+const R=["AE","SE","CSM","TAM","PS","Support","AM","Legal"],E=Object.fromEntries(W.map(w=>[w[0].split(" ")[1],w[0]]));
+const $=i=>document.getElementById(i),word=r=>new RegExp("\\b"+r+"\\b");
+const em=t=>t.replace(/\b(AE|SE|CSM|TAM|PS|Support|AM|Legal)\b/g,m=>E[m].replace(" ","\u00a0"));
+const row=(a,l)=>"<tr>"+a.map((c,i)=>`<td data-l="${l[i]}"${i?"":' class="s"'}>${c}</td>`).join("")+"</tr>";
+const L=["#️⃣ Number","🪜 Step","💡 Meaning","✅ Done","📍 Where","👑 Leads","🙌 Helps"],C=["n","s","","","","l",""];
+// The quota note also shows as a row under step 21 (Renewal)
+const NOTE={id:"quota",money:1,after:21,phases:[2],teams:["","CSM","TAM","AM","AE"],title:"💰 Quota: why some CSM and TAM jobs ask for closing",text:"A quota is a sales target, such as the amount of renewals to bring in this year. In the usual setup above, the AE or AM closes. Some companies, often smaller or early-stage ones, have the CSM or TAM own renewals or upsells (selling the customer more) and carry a quota, so their job posts ask for closing."};
+// 📝 All the notes, written once: under the steps table (by phase, team and search) and on the comparison tabs they belong to
+const NOTES=[{id:"diff",phases:[2],teams:["", "CSM", "TAM"],title:"🆚 CSM or TAM: the quick way to tell them apart",text:"The CSM owns the relationship and the business side, and asks \"Are you getting value from it?\" The TAM is the technical go-to person, and asks \"Is it working right?\""},
+{id:"tam-se",phases:[0, 2],teams:["", "SE", "TAM"],title:"🧠 TAM or Solutions Engineer: before or after the sale",text:"The Solutions Engineer (SE) works mainly before the sale: demos and the proof of concept that win the technical yes. The TAM works mainly after it, and keeps the product working well for the customer. Both are technical, and some companies mix the titles."},
+{id:"csm-am",phases:[2],teams:["", "CSM", "AM", "AE"],title:"💚 CSM or Account Manager: who handles the renewal",text:"The CSM helps the customer get results and spots risk early. The Account Manager (AM) handles the deal: price, terms and upsells. Both touch the renewal: the CSM proves the value, then the AM or the Account Executive closes it. At smaller companies the CSM may do both."},
+{id:"tam-support",phases:[2],teams:["", "TAM", "Support"],title:"🎫 TAM or Support Engineer: who fixes the problem",text:"The Support Engineer solves tickets as they come in, for all customers. The TAM looks after assigned accounts, knows their setup and tries to prevent problems. On an urgent issue they work together: Support works the ticket, and the TAM pushes it along and explains the cause."},
+{id:"csm-ps",phases:[2],teams:["", "CSM", "PS", "TAM"],title:"🛠️ CSM or Professional Services: who owns the first months",text:"Professional Services (PS) comes in for a set project, such as setup or training. It is often paid, and it ends when the work is done. The CSM leads the kickoff and the success plan, and stays for the whole relationship. In the 22 steps, the TAM or PS leads deployment and training. Some companies call the setup role an onboarding or implementation specialist."},
+{id:"ae-am",phases:[0, 1, 2],teams:["", "AE", "AM"],title:"💼 Account Executive or Account Manager: new or existing customer",text:"The Account Executive (AE) wins new customers and closes the first deal. The Account Manager (AM) keeps and grows the customers you already have, through renewals and upsells. Some companies have the AE lead renewals too."},
+{id:"nrr",money:1,phases:[2],teams:["", "CSM", "TAM", "AM", "AE"],title:"📊 NRR and GRR: how much money stays",text:"Both look only at customers you already had. GRR (gross revenue retention) is the share you kept after cancellations and downgrades, so it never goes above 100%. NRR (net revenue retention) also counts what those customers added, so it can. Example: you start the year with $100K, lose $10K and existing customers add $20K. GRR is 90% and NRR is 110%."},
+NOTE];
+let p=-1,r="",q=""; // phase (-1 = all), team ("" = everyone), search words
+let found=null; // the highlights on the page: next(1) and next(-1) move through them
+const leads=s=>word(r).test(s[5]),helps=s=>word(r).test(s[6]);
+const hit=(...t)=>!q||!window.ssFind||ssFind.match(q,t.join("\n"));
+// The badge sits under the team names, in the Leads or the Helps column
+const cells=(s,i)=>[i,s[1],s[2],s[3],s[4],em(s[5])+(r&&leads(s)?`<br><span class="badge">👑 ${r} leads</span>`:""),(em(s[6])||"➖")+(r&&!leads(s)?`<br><span class="badge">🙌 ${r} helps</span>`:"")];
+const go=n=>(CMP.find(c=>c.notes[0]===n.id)||{}).id; // the tab with the full table for a note
+const HINT='<p class="count nhint">📝 Notes: click a title to open it, click again to close it.</p>';
+const list=(ns,draw)=>ns.length?HINT+["🆚 Who does what","💵 Money words"].map((t,i)=>{const g=ns.filter(n=>+!!n.money===i);return g.length?`<h3 class="nhint">${t}</h3>`+g.map(draw).join(""):""}).join(""):"";
+// "twin" = a second copy of a note on this page: the searches skip it, so every match counts once
+const box=(n,twin,open)=>`<details class="qnote${twin?" twin":""}"${twin?"":` id="${n.id}"`}${open?" open":""}><summary>${n.title}</summary><p>${n.text}</p>${!twin&&go(n)?`<button type="button" class="fbtn go nhint" data-go="${go(n)}">🆚 See the full table ➡️</button>`:""}</details>`;
+const draw=()=>{let h="",c=0,notes;
+ P.forEach((n,k)=>{if(p>=0&&p!==k)return;
+  const x=S.map((s,i)=>[s,i+1]).filter(([s])=>s[0]===k&&(!r||leads(s)||helps(s))&&hit(...s.slice(1)));
+  const extra=NOTE.phases.includes(k)&&NOTE.teams.includes(r)&&hit(NOTE.title,NOTE.text);if(!x.length&&!extra)return;c+=x.length;
+  const last=x.filter(([,i])=>i<=NOTE.after).length-1,noteRow=`<tr class="extra"><td colspan="7">${box(NOTE,0,q)}</td></tr>`;
+  h+=`<tr class="band p${k+1}"><td colspan="7">${n}</td></tr>`+(extra&&last<0?noteRow:"")+x.map(([s,i],n)=>`<tr class="${!r?"":leads(s)?"lead":"help"}">`+cells(s,i).map((v,j)=>`<td data-l="${L[j]}" class="${C[j]}">${v}</td>`).join("")+"</tr>"+(extra&&n===last?noteRow:"")).join("")});
+ const nl=NOTES.filter(n=>(p<0||n.phases.includes(p))&&n.teams.includes(r)&&hit(n.title,n.text)),low=q?nl.filter(n=>n!==NOTE):nl;notes=nl.length;
+ $("notes").innerHTML=list(low,n=>box(n,n===NOTE,q));
+ $("tb").innerHTML=h||'<tr><td colspan="7" class="none">'+(low.length?'📝 No steps match, but the notes below do.</td></tr>':'🤷 No steps match. Clear the search, or pick another phase or team.</td></tr>');
+ $("count").textContent=(c===S.length?`👀 All ${c} steps. Cadence calls, risk checks and QBRs repeat for as long as the customer stays.`:`👀 ${c} of ${S.length} steps`+(notes&&q?` + 📝 ${notes} note${notes>1?"s":""}`:""))+(r?` · ${E[r]} = ${W.find(w=>w[0]===E[r])[1]}`:"");
+ $("ph").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===p));
+ $("ro").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===r));
+ // 🔦 Same highlights, outlined row and hit counter as the site search
+ if(!window.ssFind)return;ssFind.clear();// Every tab is searched. The tab that is open comes first; with no match there, the first tab with a match opens
+ found=q?ssFind.mark({q,scope:$("panes"),firstRow:document.querySelector(".pane:not([hidden])"),skip:"thead,.band,.badge,.none,.nhint,.how,.set,.count",stay:true}):null};
+const btn=(v,t)=>`<button type="button" class="fbtn" data-v="${v}">${t}</button>`;
+$("ph").innerHTML=btn(-1,"🌐 All phases")+P.map((n,i)=>btn(i,n)).join("");
+$("ro").innerHTML=btn("","👥 Everyone")+R.map(n=>btn(n,E[n])).join("");
+$("ph").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=+b.dataset.v;p=p===v?-1:v;draw()});
+$("ro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;r=r===v?"":v;draw()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim();draw()});
+$("q").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();if(found)found.next(e.shiftKey?-1:1)});
+// A result opened from the site search needs the whole table, so this page's own filters step aside
+document.addEventListener("ss-jump",()=>{p=-1;r=q=$("q").value="";draw()});
+const cap=c=>c.tab.replace(/^\S+ /,""); // data-at = the row's name in the site search, since the tables share row names
+$("tabs").insertAdjacentHTML("beforeend",CMP.map(c=>`<button class="tab" role="tab" id="tab-${c.id}" data-p="${c.id}" aria-controls="p-${c.id}" aria-selected="false">${c.tab}</button>`).join(""));
+$("panes").insertAdjacentHTML("beforeend",CMP.map(c=>`<div class="pane" id="p-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}" hidden><p style="margin-top:0">${c.intro}</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Area</th><th>${FULL[c.a]}</th><th>${FULL[c.b]}</th></tr></thead><tbody>${c.rows.map(v=>row(v,["🧩 Area",E[c.a],E[c.b]]).replace("<td",`<td data-at="${v[0]} · ${cap(c)}"`)).join("")}</tbody></table></div>
+${list(NOTES.filter(n=>c.notes.includes(n.id)),n=>box(n,1))}</div>`).join(""));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;$("tab-"+b.dataset.go).click();$("tabs").scrollIntoView({block:"start",behavior:"smooth"})});
+$("who").innerHTML=W.map(w=>row(w,["🏷️ Short","📛 Full name","🎯 Main job","🕒 Active"])).join("");
+$("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;
+ $("tabs").querySelectorAll(".tab").forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);$("p-"+x.dataset.p).hidden=!on})});
+draw();
+}
+</script>
+</div>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+<script src="../../assets/search.js?v=52"></script>
+</body></html>

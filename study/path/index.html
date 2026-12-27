@@ -60,8 +60,8 @@ details.stage>summary .cnt{font-size:14px;font-weight:700;color:var(--mut);margi
 <div class="chips" id="chips"></div>
 <div id="out"></div>
 </div>
-<script src="../../assets/search-index.js"></script>
-<script src="tracks.js?v=9"></script>
+<script src="../../assets/search-index.js?v=52"></script>
+<script src="tracks.js?v=10"></script>
 <script>
 {
 const T=window.TRACKS,R='../../',ch=document.getElementById('chips'),out=document.getElementById('out'),q=document.getElementById('q');
@@ -86,7 +86,7 @@ function track(t){
   ch.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.id===t.id));
 }
 function fallback(w,raw){
-  const I=window.SEARCH_INDEX||[],order=['📚 Cheat sheets','🧩 Basics and terms','🏠 Analogies','🗺️ Diagrams','🛠️ Troubleshooting','⌨️ Commands'];
+  const I=window.SEARCH_INDEX||[],order=['📚 Cheat sheets','🧩 Basics and terms','🏠 Analogies','🗺️ Diagrams','🛠️ Troubleshooting','🤝 Customer Success + TAM','⌨️ Commands'];
   const hits=I.filter(x=>w.every(v=>(x.t+' '+(x.k||'')+' '+(x.d||'')).toLowerCase().includes(v)));
   if(!hits.length){out.innerHTML=`<p class="note">🤔 Nothing on the site matches “${esc(raw)}” yet. Try one of the topics above.</p>`;return}
   const seen=new Set();const groups=order.map(s=>[s,hits.filter(x=>x.s===s&&!seen.has(x.u+x.t)&&seen.add(x.u+x.t)).slice(0,8)]).filter(g=>g[1].length);
@@ -128,5 +128,5 @@ it.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{it.style.o
 addEventListener('pageshow',()=>setTimeout(hl,350));}</script>
 <footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../../assets/search.js?v=47"></script>
+<script src="../../assets/search.js?v=52"></script>
 </body></html>
