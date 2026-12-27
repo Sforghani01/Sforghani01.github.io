@@ -33,7 +33,9 @@ details.stage>summary::-webkit-details-marker{display:none}details.stage>summary
 .stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;overflow-wrap:anywhere;font-size:17px;color:var(--mut)}
 .item.done .stp,.item.done .what,.item.done .tool{opacity:.5}
 .item.match{outline:2px solid var(--amb);outline-offset:-2px;border-radius:10px;background:rgba(240,196,106,.10)}
-.item{cursor:pointer}.sys{font-weight:700;color:var(--teal);margin:0 0 12px}
+.item{cursor:pointer}.exact{border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:20px 0 14px;background:rgba(79,195,181,.12)}.exact .lbl{font-size:20px;font-weight:800;color:var(--teal)}
+.ans{margin-top:12px;overflow-wrap:anywhere}.ans+.ans{border-top:1px solid var(--line);padding-top:12px}.ans code{font-size:22px}.ans p{margin:4px 0 8px}.ans .t{font-size:21px}.ans .cmd span{font-weight:700}.exact.near{border-color:var(--line)}.ans a{display:inline-block;font-size:15px;font-weight:700;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
+.sys{font-weight:700;color:var(--teal);margin:0 0 12px}
 .also{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px;padding:14px 18px;border:2px solid var(--blue2);border-radius:14px;background:rgba(127,178,229,.1)}.also b{font-size:24px}.also .chip{font-size:20px;padding:9px 20px}
 .hot{color:var(--amb);margin-left:6px}
 .pills{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0}.pills a{font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
@@ -91,7 +93,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 </div>
 <footer>🚀 <a href="../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
-<script src="../study/troubleshooting/playbook-data.js?v=7"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=2"></script>
+<script src="../study/troubleshooting/playbook-data.js?v=7"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=2"></script><script src="answer.js?v=1"></script>
 <script>
 {
 // 🗂️ Two tabs. agent/#download opens the download tab, and what you typed in the helper stays
@@ -108,14 +110,24 @@ let text='',topic='';
 const webSearch=()=>`<div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(Array.from(text.replace(/\s+/g,' ')).slice(0,400).join(''))}">🔎 Search the web for this ↗️</a><span>Opens Google with what you typed, so take out passwords and keys first.</span></div>`;
 function draw(slug){
   const d=window.diagnose(text),top=slug||d.topics[0]||'',clue=d.clues.find(c=>c.topic===top),others=slug?d.topics.slice(0,4):d.topics.slice(1,4);
-  out.innerHTML=(clue?`<div class="found"><div class="lbl">🧩 Most likely</div><h2>${esc(clue.title)}</h2><p>${esc(clue.why)}</p></div>`
+  const fit=slug&&slug!==d.topics[0];
+  out.innerHTML='<div id="exact"></div>'+(clue?`<div class="found"><div class="lbl">🧩 Most likely</div><h2>${esc(clue.title)}</h2><p>${esc(clue.why)}</p></div>`
     :top?`<div class="found"><div class="lbl">🧩 Closest topic</div><h2>${esc(window.topicTitle(top))}</h2><p>Add the exact error message for a closer answer.</p></div>`
     :`<div class="found"><div class="lbl">🤔 Not sure yet</div><h2>That doesn't point to one topic</h2><p>Add the exact error message, or what you were trying to reach. Until then, the master flow below works for any issue.</p></div>`)
    +(clue?'':webSearch())
    +(others.length?`<div class="also"><b>🔀 Could also be:</b>${others.map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="${s===slug}">${esc(window.topicTitle(s))}</button>`).join('')}</div>`:'')
    +window.planHTML({slug:top,step:clue?clue.step:'',text,root:'../'})
    +'<div class="row"><a class="btn alt" href="#download">🤖 Troubleshoot with the AI Agent ➡️</a></div>';
-  topic=top;clear.hidden=false}
+  topic=top;clear.hidden=false;
+  if(fit&&!out.querySelector('.item.match'))out.querySelector('.flow').insertAdjacentHTML('afterend',`<div class="row nofit"><b>🤷 No step here fits what you typed.</b><button type="button" class="chip" data-s="${d.topics[0]}">⬅️ Back to ${esc(window.topicTitle(d.topics[0]))}</button></div>`);
+  exact(text)}
+// 🎯 The exact command on top, from the cheat sheets. The list of commands loads with the first question
+let index;const commands=()=>index||(index=new Promise((ok,no)=>{if(window.SEARCH_INDEX)return ok(window.SEARCH_INDEX);const s=document.createElement('script');
+  s.src='../assets/search-index.js'+(document.querySelector('script[src*="assets/search.js"]').src.match(/\?.*$/)||[''])[0];s.onload=()=>ok(window.SEARCH_INDEX);s.onerror=()=>{index=null;no()};document.head.appendChild(s)}));
+const exact=t=>commands().then(list=>{const box=document.getElementById('exact');if(!box||t!==text)return;const a=window.exactAnswer(t,list);if(!a.length)return;
+  const near=a[0].near;
+  box.innerHTML=`<div class="exact${near?' near':''}"><div class="lbl">${near?'🔎 Closest command on this site':'🎯 Exact answer'}</div>${a.map(x=>`<div class="ans">${x.t?`<b class="t">${esc(x.t)}</b><p>${esc(x.what)}</p>${x.fix?`<p class="fix">👉 ${esc(x.fix)}</p>`:''}`:`<div class="cmd"><code>${esc(x.bare)}</code>${x.c.length>x.bare.length?` <span>${esc(x.c.slice(x.bare.length))}</span>`:''}</div><p>${esc(x.what)}</p>`}<a href="../${x.u}#ss=${encodeURIComponent(x.bare||x.t)}&at=${encodeURIComponent(x.bare||x.t)}">📖 See it on: ${esc(x.sheet)} ➡️</a></div>`).join('')}</div>`;
+  const web=out.querySelector('.web');if(web&&!near)web.hidden=true}).catch(()=>{});
 // The issue stays in this browser tab: it isn't put in the address or sent anywhere, unless the visitor clicks the web search button
 // 🟡 Highlight, both ways: a Try example and the step it starts at light up together. No true match: the example stays unlit
 const chips=[...ex.querySelectorAll('.chip')],name=b=>b.textContent.replace(/^\S+\s/,'');
@@ -130,7 +142,7 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
 clear.addEventListener('click',()=>{q.value='';mark();out.innerHTML='';clear.hidden=true;q.focus()});
 ex.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){q.value=b.textContent.replace(/^\S+\s/,'');run()}});
-out.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){draw(b.dataset.s);out.scrollIntoView({block:'start',behavior:'smooth'})}});
+out.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){draw(b.dataset.s);const hit=out.querySelector('.item.match');(hit||out).scrollIntoView({block:hit?'center':'start',behavior:'smooth'})}});
 }
 </script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

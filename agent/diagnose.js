@@ -90,6 +90,20 @@ var closest=function(gs,text){ // the group that shares the most words with the 
 /* 🪟🐧🍎 The issue names one system: its commands come first, then the ones for every system, then the others */
 var SYS=[['🐧','Linux',/linux|ubuntu|debian|red ?hat|\brhel\b|centos|fedora/],['🪟','Windows',/windows|powershell/],['🍎','Mac',/\bmac(os|book)?\b(?! ?addr)/]];
 var system=function(text){var t=plain(text),hit=SYS.filter(function(s){return s[2].test(t)});return hit.length===1?hit[0]:null};
+window.issueSystem=system;
+/* The words that carry meaning, with the same word for the same thing: flush = clear, certificate = cert */
+var STOP=/^(a|an|and|are|as|at|be|but|by|can|cannot|cant|could|did|do|does|doesnt|dont|for|from|get|gets|give|gives|got|has|have|how|i|if|in|is|isnt|it|its|just|me|my|need|no|not|of|off|on|one|or|our|out|please|see|show|so|some|tell|that|the|their|them|then|there|this|to|up|us|use|using|want|was|we|what|when|where|which|who|why|will|with|wont|would|you|your|command|commands|cmd|linux|ubuntu|debian|redhat|rhel|centos|fedora|windows|powershell|mac|macos|macbook|run|running|way|exact|specific|someone|something|all|now|too)$/;
+var SAME={flush:'clear',flushes:'clear',empty:'clear',purge:'clear',clean:'clear',delete:'remove',certificate:'cert',certificates:'cert',certs:'cert',address:'ip',addresses:'ip',expiry:'expire',expiration:'expire',expired:'expire',expires:'expire',expiring:'expire',valid:'expire',dir:'folder',directory:'folder',directories:'folder',lookups:'lookup',resolve:'lookup',nslookup:'lookup',dig:'lookup',mail:'email',ssl:'tls',https:'tls',reachable:'reach',view:'show',display:'show',displays:'show',shows:'show',lists:'list',tests:'test',checks:'check',boot:'reboot',ram:'memory',webpage:'website',storage:'disk',latest:'last',newest:'last',clock:'time',ntp:'time',skew:'time',follow:'live',stream:'live',watch:'live',tail:'live',logon:'login',signin:'login',lockout:'lock',doors:'port',door:'port',kill:'stop',end:'stop',operating:'os'};
+window.issueWords=function(text,keep){var seen={},t=plain(text).replace(/look(s|ing)? up/g,'lookup').replace(/'/g,'').replace(/\btrace ?route|\btracert\b|\bnetwork path\b/g,'traceroute').replace(/\b(what|which) ports? (is|are) (open|in use|used)|\b(open|used) ports\b|\bports (are )?(open|in use)/g,'listening port').replace(/\bwho ?am ?i\b|\bwho i am\b/g,'whoami').replace(/\b(log|sign)(s|ged|ging|ing)?[ -](in|on)s?\b/g,'login');
+ (t.match(/[a-z0-9]+/g)||[]).forEach(function(w){if(STOP.test(w)||(w.length<2&&!/\d/.test(w)))return;
+  if(w==='nslookup'||w==='dig')seen.dns=1;if(keep)seen[w]=1;
+  w=SAME[w]||w;if(w.length>4)w=w.replace(/(ies)$/,'y').replace(/([^s])s$/,'$1').replace(/(ing|ed)$/,'');seen[SAME[w]||w]=1});
+ return Object.keys(seen)};
+/* The step of a list that fits the words best, or -1: used when a topic was picked without a clue */
+var fits=function(rows,text){var q=window.issueWords(text),best=0,at=-1;
+ var sets=rows.map(function(r){return [window.issueWords(r[0]),window.issueWords(r[1]+' '+r[2])]});
+ sets.forEach(function(s,i){var n=q.reduce(function(a,x){var many=sets.filter(function(o){return o[0].indexOf(x)>-1||o[1].indexOf(x)>-1}).length;return a+(s[0].indexOf(x)>-1?3/many:s[1].indexOf(x)>-1?1/many:0)},0);if(n>best+.001){best=n;at=i}});
+ return at};
 var order=function(cell,sys){if(!sys)return cell;
  var rank=function(p){var marks=SYS.filter(function(s){return p.indexOf(s[0])>-1});return !marks.length?1:marks.indexOf(sys)<0?2:marks.length>1?1:0};
  return cell.split(' · ').map(function(p,i){return [rank(p),i,p]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]}).join(' · ')};
@@ -99,6 +113,7 @@ window.planHTML=function(o){
  var i=at(o.slug),f=window.PLAYBOOK[i],m=window.TOPIC_META[i],gs=groups(f),pick=gs.length>1?closest(gs,o.text||''):0,sys=system(o.text||'');
  var tab=o.ext?' target="_blank" rel="noopener"':'';
  var first=-1;if(o.step){var parts=o.step.split('|');for(var p=0;p<parts.length&&first<0;p++){var re=new RegExp(parts[p],'i');gs[pick].rows.forEach(function(r,j){if(first<0&&re.test(r[0]))first=j})}}
+ if(first<0&&i&&o.text)first=fits(gs[pick].rows,o.text);
  var row=function(r,n,hot){return '<div class="item'+(hot?' match':'')+'"><input type="checkbox" aria-label="Done"><div><div class="stp"><span class="num">'+n+'</span> '+esc(r[0])+(hot?' <span class="hot">👉 Start here</span>':'')+'</div><div class="what">'+esc(r[1])+'</div>'+(r[2]?'<div class="tool">'+window.cmdCell(order(r[2],sys),true)+'</div>':'')+'</div></div>'};
  var html=gs.map(function(g,k){return '<details class="stage"'+(k===pick?' open':'')+'><summary><span>'+(g.name?esc(g.name):'🛠️ Step by step')+'</span><span class="cnt">0 / '+g.rows.length+'</span></summary><div class="items">'+g.rows.map(function(r,j){return row(r,j+1,k===pick&&j===first)}).join('')+'</div></details>'}).join('');
  var url=i?'study/troubleshooting/topic.html?t='+o.slug:'study/troubleshooting/';
