@@ -27,7 +27,7 @@ textarea.big{min-height:96px;resize:vertical}
 details.stage{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:rgba(127,178,229,.05)}
 details.stage>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:19px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
 details.stage>summary::-webkit-details-marker{display:none}details.stage>summary::after{content:"▼";align-self:center;font-size:14px;opacity:.7;transition:transform .2s}details.stage:not([open])>summary::after{transform:rotate(-90deg)}
-.cnt{font-size:14px;font-weight:700;color:var(--mut);margin-left:auto}
+.cnt{white-space:nowrap;align-self:center;font-size:14px;font-weight:700;color:var(--mut);margin-left:auto}
 .items{padding:0 16px 10px}
 .item{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-top:1px solid #222c3a}.item>input{width:20px;height:20px;margin-top:4px;flex:none}
 .stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;overflow-wrap:anywhere;font-size:17px;color:var(--mut)}
@@ -35,6 +35,7 @@ details.stage>summary::-webkit-details-marker{display:none}details.stage>summary
 .item.match{outline:2px solid var(--amb);outline-offset:-2px;border-radius:10px;background:rgba(240,196,106,.10)}
 .item{cursor:pointer}.exact{border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:20px 0 14px;background:rgba(79,195,181,.12)}.exact .lbl{font-size:20px;font-weight:800;color:var(--teal)}
 .ans{margin-top:12px;overflow-wrap:anywhere}.ans+.ans{border-top:1px solid var(--line);padding-top:12px}.ans code{font-size:22px}.ans p{margin:4px 0 8px}.ans .t{font-size:21px}.ans .cmd span{font-weight:700}.exact.near{border-color:var(--line)}.ans a{display:inline-block;font-size:15px;font-weight:700;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
+#all{margin-top:30px;border-top:1px solid var(--line)}.topic>.body{padding:0 16px 6px}.topic .topic-in>h2{display:none}
 .sys{font-weight:700;color:var(--teal);margin:0 0 12px}
 .also{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px;padding:14px 18px;border:2px solid var(--blue2);border-radius:14px;background:rgba(127,178,229,.1)}.also b{font-size:24px}.also .chip{font-size:20px;padding:9px 20px}
 .hot{color:var(--amb);margin-left:6px}
@@ -63,6 +64,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="row"><button class="btn">🧩 Find the problem</button><button class="btn alt" type="button" id="clear" hidden>🧽 Clear</button></div></form>
 <div class="row" id="ex"></div>
 <div id="out" aria-live="polite"></div>
+<section id="all"><h2>📂 All topics and their steps</h2><p class="sub">Prefer to look around? Open any topic to see its steps, without typing or picking an example.</p><div id="list"></div></section>
 </div>
 
 <div class="pane" id="p-agent" role="tabpanel" hidden>
@@ -138,8 +140,13 @@ const light=f=>chips.forEach(b=>b.setAttribute('aria-pressed',f(b)));
 const mark=()=>light(b=>name(b)===q.value.trim());
 chips.forEach(b=>{const c=window.diagnose(name(b)).clues[0],box=document.createElement('div');box.innerHTML=window.planHTML({slug:c.topic,step:c.step,text:name(b),root:'../'});b.key=c.topic+[...box.querySelectorAll('.item')].findIndex(i=>i.matches('.match'))});
 q.addEventListener('input',mark);
-out.addEventListener('click',e=>{const row=e.target.closest('.item');if(!row||e.target.closest('input,button,a')||String(getSelection()))return;
-  const rows=[...out.querySelectorAll('.item')];rows.forEach(r=>r.classList.toggle('match',r===row));light(b=>b.key===topic+rows.indexOf(row))});
+// 📂 Every topic as a closed dropdown, always there. Clicking a step lights its Try example here too
+const list=document.getElementById('list');
+list.innerHTML=window.PLAYBOOK.map((f,i)=>{const slug=i?window.TOPIC_META[i].slug:'',n=f.steps.filter(r=>r[0]!=='§').length;
+  return `<details class="stage topic" data-topic="${slug}"><summary><span>${esc(f.t)}</span><span class="cnt">${n} steps</span></summary><div class="body topic-in">${window.planHTML({slug,step:'',text:'',root:'../'})}</div></details>`}).join('');
+document.getElementById('p-helper').addEventListener('click',e=>{const row=e.target.closest('.item');if(!row||e.target.closest('input,button,a')||String(getSelection()))return;
+  const box=row.closest('.topic')||out,rows=[...box.querySelectorAll('.item')],slug=box===out?topic:box.dataset.topic;
+  document.querySelectorAll('#p-helper .item.match').forEach(r=>r.classList.remove('match'));row.classList.add('match');light(b=>b.key===slug+rows.indexOf(row))});
 const run=()=>{text=q.value.trim();mark();if(!text){q.focus();return}draw();out.scrollIntoView({block:'start',behavior:'smooth'})};
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();run()});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
