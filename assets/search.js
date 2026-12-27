@@ -380,7 +380,7 @@
   const label=el=>{
     if(here===home){const s=el.closest('section[id]')||(location.hash.length>1&&document.getElementById(location.hash.slice(1)));return s&&s.querySelector('h2')?{hash:'#'+s.id,name:name(s.querySelector('h2').textContent)}:null}
     const h=(document.querySelector('h1')||{}).textContent||document.title.split('|')[0];
-    const n=/^agent\//.test(at)?'🤖 Back to AI Troubleshooting':/^study\/path\//.test(at)?'🧭 Back to Study Path':/^search\//.test(at)?'🔍 Back to search results':/^study\/diagrams\/topic/.test(at)?'🗺️ Back to diagram'
+    const n=/^agent\//.test(at)?'🤖 Back to AI Tools':/^study\/path\//.test(at)?'🧭 Back to Study Path':/^search\//.test(at)?'🔍 Back to search results':/^study\/diagrams\/topic/.test(at)?'🗺️ Back to diagram'
       :/^study\/troubleshooting\/topic/.test(at)?name(h.replace(/:.*$/,'').replace(/ \(.*$/,''))+' troubleshooting':name(h);
     return {hash:/ss=/.test(location.hash)?'':location.hash,name:n}};
   // 📸 What is open on the page: dropdowns and tabs
