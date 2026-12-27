@@ -341,6 +341,26 @@
   setTimeout(go,450);
 })();
 
+/* 🗺️ Opened an analogy from a diagram: a "Back to diagram" button, kept when you switch between the house and the car */
+(function(){
+  const isAn=/\/study\/[a-z0-9]+-(house|car|buildings?)\/$/;
+  const from=(new URLSearchParams(location.search).get('from')||'').replace(/[^a-z0-9-]/g,'');
+  const onAn=isAn.test(location.pathname.replace(/index\.html$/,''));
+  const slugFor=a=>{
+    if(onAn)return from;
+    if(/\/study\/diagrams\/topic(\.html)?$/.test(location.pathname))return new URLSearchParams(location.search).get('t')||'net';
+    const d=a.closest('details[data-slug]');if(d)return d.dataset.slug;
+    const c=a.closest('#diagrams .card[data-href*="topic.html?t="]');return c?c.dataset.href.split('?t=')[1]:''};
+  const run=()=>{
+    document.querySelectorAll('a[href]').forEach(a=>{
+      if(a.closest('.ss-panel'))return;
+      const u=new URL(a.getAttribute('href'),location.href);if(u.origin!==location.origin||!isAn.test(u.pathname))return;
+      const s=slugFor(a);if(s){u.searchParams.set('from',s);a.setAttribute('href',u.href)}});
+    const nav=onAn&&from&&document.querySelector('nav.crumbs');
+    if(nav){const b=document.createElement('a');b.href='../diagrams/topic.html?t='+from;b.textContent='⬅️ 🗺️ Back to diagram';nav.prepend(b)}};
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else run();
+})();
+
 /* 🔗 Links to other sites (LinkedIn, MITRE, docs…) open in a new tab, so the site stays open */
 (function(){
   const fix=()=>document.querySelectorAll('a[href^="http"]').forEach(a=>{
