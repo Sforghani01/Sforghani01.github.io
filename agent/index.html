@@ -50,8 +50,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:17px}th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px}td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}tr:nth-child(even) td{background:#223040}td:first-child{font-weight:600}
 .note{color:var(--mut);font-size:16px}
 </style></head><body><div class="wrap">
-<nav class="crumbs"><a href="../#agent">⬅️ 🤖 Back to AI Agent</a><a href="../#troubleshooting">🛠️ Troubleshooting</a><a href="../">🚀 Home</a></nav>
-<div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" data-p="helper" aria-controls="p-helper" aria-selected="true">🧩 Troubleshooting Helper</button><button class="tab" role="tab" data-p="agent" aria-controls="p-agent" aria-selected="false">🤖 AI Agent download</button></div>
+<nav class="crumbs"><a href="../#agent">⬅️ 🤖 Back to AI Troubleshooting</a><a href="../#troubleshooting">🛠️ Troubleshooting</a><a href="../">🚀 Home</a></nav>
+<div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" data-p="helper" aria-controls="p-helper" aria-selected="true">🧩 Troubleshooting Helper</button><button class="tab" role="tab" data-p="agent" aria-controls="p-agent" aria-selected="false">🤖 Download the AI Troubleshooting Agent</button></div>
 <div class="pane" id="p-helper" role="tabpanel">
 <div class="part">🌐 The helper · on this page, nothing to install</div>
 <h1>🧩 Troubleshooting Helper</h1>
@@ -64,7 +64,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 </div>
 
 <div class="pane" id="p-agent" role="tabpanel" hidden>
-<section class="dl" id="download"><div class="part">⬇️ The download · runs on your computer</div><h1>🤖 Troubleshoot with the AI agent</h1>
+<section class="dl" id="download"><div class="part">⬇️ The download · runs on your computer</div><h1>🤖 Download the AI Troubleshooting Agent</h1>
 <p style="margin:0 0 12px">This part is a program you download. It works on the whole issue with you: it runs on your computer, uses the same playbook as the helper, tests the address you give it, and shows where it breaks.</p>
 <div class="row"><a class="btn" href="troubleshooting-agent-windows.zip" download>⬇️ Download for Windows (162 KB)</a><span class="note">🆓 Free · 🍎 Mac + 🐧 Linux: 🗓️ coming next</span></div>
 <h3 style="margin:16px 0 6px">🚀 Start it</h3>
@@ -94,7 +94,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <script src="../study/troubleshooting/playbook-data.js?v=7"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=2"></script>
 <script>
 {
-// 🗂️ Two tabs. agent/#download opens the AI Agent tab, and what you typed in the helper stays
+// 🗂️ Two tabs. agent/#download opens the download tab, and what you typed in the helper stays
 const tabs=document.getElementById('tabs');
 const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p)};
 tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;openTab(t.dataset.p);if(e.isTrusted)history.replaceState(null,'',t.dataset.p==='agent'?'#download':location.pathname+location.search)});
@@ -114,7 +114,7 @@ function draw(slug){
    +(clue?'':webSearch())
    +(others.length?`<div class="also"><b>🔀 Could also be:</b>${others.map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="${s===slug}">${esc(window.topicTitle(s))}</button>`).join('')}</div>`:'')
    +window.planHTML({slug:top,step:clue?clue.step:'',text,root:'../'})
-   +'<div class="row"><a class="btn alt" href="#download">🤖 Troubleshoot with the AI agent ⬇️</a></div>';
+   +'<div class="row"><a class="btn alt" href="#download">🤖 Troubleshoot with the AI Agent ➡️</a></div>';
   topic=top;clear.hidden=false}
 // The issue stays in this browser tab: it isn't put in the address or sent anywhere, unless the visitor clicks the web search button
 // 🟡 Highlight, both ways: a Try example and the step it starts at light up together. No true match: the example stays unlit
