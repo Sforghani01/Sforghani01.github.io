@@ -26,7 +26,7 @@
   .ss-more:hover{background:rgba(127,178,229,.25)}
   mark.ss-hit{background:#ffeb3b;color:#111;border-radius:4px;padding:1px 3px;box-shadow:0 0 0 2px rgba(255,235,59,.45)}
   .ss-row{outline:3px solid #f0c46a!important;outline-offset:2px;border-radius:6px;animation:ssflash 1.2s ease-in-out 3}
-  mark.ss-hit.ss-cur{background:#f08a7a;box-shadow:0 0 0 3px rgba(240,138,122,.55)}
+  mark.ss-hit.ss-cur{background:#ff6a00;box-shadow:0 0 0 3px #fff}
   .ss-bar{position:fixed;right:16px;bottom:16px;z-index:998;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#161c27;color:#e6edf3;border:2px solid #f0c46a;border-radius:18px;padding:14px 18px;gap:10px;box-shadow:0 12px 34px rgba(0,0,0,.55);font-size:19px;max-width:94vw}
   .ss-bar button{padding:11px 20px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.14);color:#e6edf3;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   .ss-bar button:hover{background:rgba(127,178,229,.3)}
