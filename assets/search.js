@@ -80,7 +80,7 @@
     q=q.replace(/"([^"]*)"?/g,(m,p)=>{p=p.trim();if(p)out.push({w:p,x:new RegExp('(?<![a-z0-9])'+RX(p)+'(?![a-z0-9])','i')});return ' '});
     for(const w of q.split(/\s+/).filter(Boolean))out.push({w,x:null});return out}
   // 🚫 Never searched: menus and link rows (Related, Same section, Pick a version, Previous / Next, footer). Those name other pages, so they aren't real matches
-  const SKIP='script,style,nav,.ss-panel,.ss-box,noscript,footer,.related-links,.pairbar,p.pair,p.rel,.ana-switch,div.pn,.ss-rel';
+  const SKIP='script,style,nav,.ss-panel,.ss-box,noscript,footer,.related-links,.pairbar,p.pair,p.rel,.ana-switch,div.pn,.ss-rel,.twin';
   document.querySelectorAll('p.inside').forEach(p=>{if(p.textContent.trim().startsWith('🔗 Related'))p.classList.add('ss-rel')});
   const txt=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let s='',n;while((n=w.nextNode()))if(!n.parentElement.closest(SKIP))s+=n.nodeValue+' ';return norm(s)};
   const has=(text,t)=>t.x?t.x.test(text):text.includes(t.w);
