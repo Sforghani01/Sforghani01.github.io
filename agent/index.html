@@ -41,12 +41,18 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:15px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
 .part{display:inline-block;font-size:16px;font-weight:700;padding:4px 14px;border-radius:99px;margin:0 0 10px;background:var(--teal);color:#0b1220}.dl .part{background:var(--amb)}
-.dl{background:var(--panel);border:2px solid var(--amb);border-radius:14px;padding:18px;margin:64px 0 0}.dl h2{margin:0 0 6px}.dl li{margin:0 0 6px}
+.dl{background:var(--panel);border:2px solid var(--amb);border-radius:14px;padding:18px;scroll-margin-top:90px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 18px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700;box-shadow:inset 0 3px 0 var(--teal)}.tab[data-p=agent][aria-selected=true]{box-shadow:inset 0 3px 0 var(--amb)}
+.pane{border-top:1px solid var(--line);padding-top:18px}.dl li{margin:0 0 6px}
 .dl .btn{background:var(--amb);border-color:var(--amb)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:17px}th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px}td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}tr:nth-child(even) td{background:#223040}td:first-child{font-weight:600}
 .note{color:var(--mut);font-size:16px}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../#agent">⬅️ 🤖 Back to AI Agent</a><a href="../#troubleshooting">🛠️ Troubleshooting</a><a href="../">🚀 Home</a></nav>
+<div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" data-p="helper" aria-controls="p-helper" aria-selected="true">🧩 Troubleshooting Helper</button><button class="tab" role="tab" data-p="agent" aria-controls="p-agent" aria-selected="false">🤖 AI Agent download</button></div>
+<div class="pane" id="p-helper" role="tabpanel">
 <div class="part">🌐 The helper · on this page, nothing to install</div>
 <h1>🧩 Troubleshooting Helper</h1>
 <p class="sub">Type what's going wrong. You get the most likely problem, the step to start with, and the rest of the steps in order. ✅ Tick them off as you go.</p>
@@ -55,9 +61,11 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="row"><button class="btn">🧩 Find the problem</button><button class="btn alt" type="button" id="clear" hidden>🧽 Clear</button></div></form>
 <div class="row" id="ex"></div>
 <div id="out" aria-live="polite"></div>
+</div>
 
-<section class="dl" id="download"><div class="part">⬇️ The download · runs on your computer</div><h2>🤖 Troubleshoot with the AI agent</h2>
-<p style="margin:0 0 12px">This part is a program you download. It works on the whole issue with you: it runs on your computer, uses the same playbook as the helper above, tests the address you give it, and shows where it breaks.</p>
+<div class="pane" id="p-agent" role="tabpanel" hidden>
+<section class="dl" id="download"><div class="part">⬇️ The download · runs on your computer</div><h1>🤖 Troubleshoot with the AI agent</h1>
+<p style="margin:0 0 12px">This part is a program you download. It works on the whole issue with you: it runs on your computer, uses the same playbook as the helper, tests the address you give it, and shows where it breaks.</p>
 <div class="row"><a class="btn" href="troubleshooting-agent-windows.zip" download>⬇️ Download for Windows (162 KB)</a><span class="note">🆓 Free · 🍎 Mac + 🐧 Linux: 🗓️ coming next</span></div>
 <h3 style="margin:16px 0 6px">🚀 Start it</h3>
 <ol style="margin:0;padding-left:24px">
@@ -80,11 +88,18 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <li>🔄 Each time it opens, it reads the newest steps from this site. It sends nothing back here.</li>
 <li>🔒 With the AI on, your issue and the results go to the company you picked, with keys and passwords taken out. With it off, they stay on your computer.</li></ul>
 </section>
+</div>
 <footer>🚀 <a href="../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
 <script src="../study/troubleshooting/playbook-data.js?v=7"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=2"></script>
 <script>
 {
+// 🗂️ Two tabs. agent/#download opens the AI Agent tab, and what you typed in the helper stays
+const tabs=document.getElementById('tabs');
+const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p)};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;openTab(t.dataset.p);if(e.isTrusted)history.replaceState(null,'',t.dataset.p==='agent'?'#download':location.pathname+location.search)});
+const fromHash=()=>{if(location.hash==='#download'){openTab('agent');document.getElementById('download').scrollIntoView()}else if(!location.hash)openTab('helper')};
+addEventListener('hashchange',fromHash);fromHash();
 const q=document.getElementById('q'),out=document.getElementById('out'),clear=document.getElementById('clear'),ex=document.getElementById('ex');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 ex.innerHTML='<b>💡 Try:</b>'+["🔒 Account keeps locking","🧭 Works by IP but not by name (DNS)","📶 Can't connect to the VPN","🪟 Remote Desktop won't connect","🌍 Website shows a 500 error","⏰ Certificate expired","🔑 SSO fails for one user","🔐 My script gets a 401","🐧 SSH times out","📇 LDAP bind failed","⏱️ Kerberos clock skew","🔶 AWS S3 access denied","🐳 ImagePullBackOff","⚙️ SOAR workflow didn't run","🤖 AI agent can't use its tool"].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
