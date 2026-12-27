@@ -36,8 +36,11 @@ window.guideChat=function(o){
     if(typeof r[2]==='string')go(window.guideGo(id,r[2]),esc(r[1]));
     else{fix=r[2];out.push(bot('<p><b>'+esc(r[1])+'</b></p>'+fixed(fix)))}}});
   return {out:out,id:id,fix:fix,end:end,seen:seen}};
- box.innerHTML='<div class="chat"><div class="log" role="log" aria-label="Conversation"></div><div class="opts"></div><form class="reply"><textarea rows="2" aria-label="Your answer"></textarea><button class="btn">💬 Send</button></form><p class="note">🔒 Take out passwords and keys before you paste. Nothing you type here is sent anywhere. 🟠 means that the step changes something, so ask first if it isn\'t your system.</p><div class="row tools"><button type="button" class="chip" data-do="back">⬅️ Back one step</button><button type="button" class="chip" data-do="over">🔄 Start over</button></div></div>';
+ box.innerHTML='<div class="chat"><div class="talk"><div class="log" role="log" aria-label="Conversation" tabindex="0"></div><div class="opts"></div><form class="reply"><textarea rows="2" aria-label="Your answer"></textarea><button class="btn">💬 Send</button></form></div><p class="note">🔒 Take out passwords and keys before you paste. Nothing you type here is sent anywhere. 🟠 means that the step changes something, so ask first if it isn\'t your system.</p><div class="row tools"><button type="button" class="chip" data-do="back">⬅️ Back one step</button><button type="button" class="chip" data-do="over">🔄 Start over</button></div></div>';
  var log=box.querySelector('.log'),opts=box.querySelector('.opts'),form=box.querySelector('.reply'),input=form.querySelector('textarea'),now;
+ // Like any chat: the newest message sits at the bottom, right above the answers and the reply box, and older ones scroll up. One that is too long to fit shows from its first line
+ var newest=function(){var m=log.lastChild;if(m)log.scrollTop=m.offsetHeight>log.clientHeight?m.offsetTop:log.scrollHeight};
+ new ResizeObserver(newest).observe(log);
  var opt=function(label,attr){return '<button type="button" class="chip opt" '+attr+'>'+esc(label)+'</button>'};
  var draw=function(moved){now=walk();
   // Only what changed is drawn, so a screen reader reads just the new messages
@@ -55,7 +58,7 @@ window.guideChat=function(o){
   form.hidden=!!now.end;input.placeholder=now.fix?'✍️ Or type it, e.g. yes, or still broken':'✍️ Or type or paste what you got';
   box.querySelector('.tools').hidden=!moves.length;
   if(o.changed)o.changed({topic:topicOf(now.id),start:start,moves:moves},!!moved);
-  if(moved){var to=log.children[Math.min(same,log.children.length-1)];to.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+  newest();if(moved)log.parentNode.scrollIntoView({block:'nearest'})};
  var add=function(m){m.id=now.id;moves.push(m);draw(true);if(!form.hidden&&matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true})};
  var read=function(raw){var t=raw.toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim(),said=raw.length>700?raw.slice(0,700)+' …':raw,asks=/\?$|^(how|where|what)\b/.test(t),h=helpFor(t);
   if(asks&&h>-1)return {said:said,r:'help',note:h};
