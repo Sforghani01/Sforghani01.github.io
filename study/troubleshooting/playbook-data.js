@@ -9,8 +9,8 @@ steps:[
 ["🎯 Scope (5 W's + H)","👤 Who is affected? ❓ What exactly fails? 🕐 When did it start? 📍 Where (which servers/sites)? 🤔 Why does it matter (business impact)? 🛠️ How does it fail (exact error, steps)?","Ask the customer"],
 ["🔄 What changed?","🆕 Never worked → it's a configuration issue. 💔 Worked and then stopped → find what changed: upgrade, patch, password change, new config, network change?","Change tickets, recent alerts"],
 ["🔁 Reproduce","Make it happen again yourself, or watch the customer do it","Screen share, test account"],
-["📜 Logs","Find the exact error and timestamp","Event Viewer (🪟) · /var/log/secure, journalctl (🐧) · product logs"],
-["⚙️ Config / Auth / Network (OSI, bottom-up)","Work up the layers: 📶 Can I reach it? → 🚪 Is the port open? → ⚙️ Is the service up? → 🔐 Does auth work? → 🖥️ Is the app configured right? Topic-specific checks go here","ping (both) · Test-NetConnection (🪟) / nc -zv (🐧) · Get-Service (🪟) / systemctl status (🐧)"],
+["📜 Logs","Find the exact error and timestamp","Event Viewer (🪟) · /var/log/secure · journalctl (🐧) · product logs"],
+["⚙️ Config / Auth / Network (OSI, bottom-up)","Work up the layers: 📶 Can I reach it? → 🚪 Is the port open? → ⚙️ Is the service up? → 🔐 Does auth work? → 🖥️ Is the app configured right? Topic-specific checks go here","ping (both) · Test-NetConnection (🪟) · nc -zv (🐧) · Get-Service (🪟) · systemctl status (🐧)"],
 ["🧩 Root cause","Name the actual cause, not the symptom",""],
 ["🛠️ Fix or escalate","Fix it, or hand Support/Engineering the logs, timestamps and steps tried","Support case"],
 ["✅ Verify","Confirm it works for the customer, not just in your test",""],
@@ -21,8 +21,8 @@ cmds:[
 ["🚪 Test-NetConnection server -Port PORT (🪟) · nc -zv server PORT (🐧)","Can I reach a specific port?","Rule out firewalls"],
 ["🧭 nslookup name (🪟 + 🐧)","Does the name resolve to the right IP?","Any name-based connection issue"],
 ["🌐 ipconfig /all (🪟) · ip a (🐧)","Shows this machine's IP, DNS servers, gateway","Check the client's network settings"],
-["📜 eventvwr (🪟) · tail -f /var/log/secure, journalctl -f (🐧)","Opens or streams the logs","Find the exact error and time"],
-["🕐 w32tm /query /status (🪟) · date, timedatectl (🐧)","Shows the time","Time-sensitive auth (Kerberos, MFA)"],
+["📜 eventvwr (🪟) · tail -f /var/log/secure · journalctl -f (🐧)","Opens or streams the logs","Find the exact error and time"],
+["🕐 w32tm /query /status (🪟) · date · timedatectl (🐧)","Shows the time","Time-sensitive auth (Kerberos, MFA)"],
 ["🌐 curl -v https://host (🐧 + 🪟 10+ as curl.exe) · Invoke-WebRequest (🪟 PowerShell)","Calls a URL/API and shows the response, headers and certificate","API or web call fails · 'untrusted certificate' = something in the middle"],
 ["🔐 openssl s_client -connect host:443 (🐧)","Shows the full certificate chain: who it's issued to and who signed it","Cert errors · spot an SSL-inspecting proxy"],
 ["📡 netstat -ano (🪟) · ss -tulpn (🐧)","Shows which ports are listening and what's connected","Is the service actually listening on its port?"],
@@ -49,13 +49,13 @@ steps:[
 ["🎯 Scope","One user, one server, or everyone? Kerberos only or every login?","Error message"],
 ["🔄 What changed?","New server, DNS change, password reset, new CNAME, time change?","Change tickets"],
 ["🔁 Reproduce","Try the login and check for tickets","klist (empty = no Kerberos)"],
-["⏱️ Time (clock sync)","More than 5 minutes off from the domain controller?","w32tm /query /status (🪟) · timedatectl, chronyc tracking (🐧)"],
+["⏱️ Time (clock sync)","More than 5 minutes off from the domain controller?","w32tm /query /status (🪟) · timedatectl · chronyc tracking (🐧)"],
 ["🧭 DNS","Name→IP and IP→name agree? Can it find the KDC?","nslookup name · nslookup IP"],
 ["🏷️ SPN","Missing, duplicate, or none for a CNAME?\n→ The SPN is the name a client asks for when it wants a 🎟️ ticket to a service (e.g. HTTP/webserver.company.com)\n→ 🚫 No SPN = no ticket → login falls back to NTLM or fails","setspn -L account · setspn -X"],
 ["🔒 Account","Locked, disabled, or expired?","AD Users and Computers · chage -l user"],
 ["📜 Logs","Exact error and timestamp","Event Viewer (Security) · /var/log/secure · journalctl -u sssd"],
 ["🛠️ Fix or escalate","Fix the cause or escalate with evidence","w32tm /resync · setspn -S · unlock"],
-["✅ Verify","Clear old tickets, log in again, confirm tickets","klist purge / kdestroy, then klist"],
+["✅ Verify","Clear old tickets, log in again, confirm tickets","klist purge (🪟) · kdestroy (🐧) · klist"],
 ["💬 Follow up","Cause, fix, prevention","Summary to the customer"]],
 cmds:[
 ["📋 klist","Lists your tickets","Is Kerberos being used at all?"],
@@ -94,8 +94,8 @@ cmds:[
 ["🧭 nslookup -type=SRV _kerberos._tcp.domain.com (🪟 + 🐧)","Finds the domain controllers / KDCs","Domain services can't be found"],
 ["🧹 ipconfig /flushdns (🪟) · resolvectl flush-caches (🐧) · ipconfig /displaydns (🪟)","Clears (or shows) the DNS answers your own machine saved","After fixing a record, or when the machine keeps going to an old IP"],
 ["🌐 ipconfig /all (🪟) · cat /etc/resolv.conf (🐧)","Shows which DNS servers are used","Wrong DNS server configured"],
-["📶 ping name vs 🅰️ nslookup name (🪟 + 🐧)","Ping uses the hosts file + cache first, then DNS · nslookup asks the DNS server directly","Different IPs = hosts file or cache is overriding DNS"],
-["📄 hosts file: C:\\Windows\\System32\\drivers\\etc\\hosts (🪟) · /etc/hosts (🐧)","Local name → IP list on the machine; overrides DNS","Ping and nslookup disagree: look for an old entry"]]},
+["📶 ping name · 🅰️ nslookup name (🪟 + 🐧)","Ping uses the hosts file + cache first, then DNS · nslookup asks the DNS server directly","Different IPs = hosts file or cache is overriding DNS"],
+["📄 notepad C:\\Windows\\System32\\drivers\\etc\\hosts (🪟) · cat /etc/hosts (🐧)","Local name → IP list on the machine; overrides DNS","Ping and nslookup disagree: look for an old entry"]]},
 
 {t:"🐧 Linux: login, SSH or rotation fails",
 flow:"🎯 Scope → 🔄 What changed → 🔁 Reproduce (ssh -v 🐧 — verbose login) → 📶 Network (🧭 DNS · ping · 🚪 port 22)\n→ ⚙️ sshd service (🐧 — the SSH service) → 👤 Account → 🔑 Keys & permissions\n→ 🌉 AD join / SSSD (System Security Services Daemon — logs in AD users on 🐧)\n→ 📜 Logs (/var/log/secure 🐧 — login and auth log) → 🛠️ Fix or escalate → ✅ Verify → 💬 Follow up",
@@ -171,7 +171,7 @@ steps:[
 ["✅ Verify","The failing action works, services running","Re-run it · Get-Service"],
 ["💬 Follow up","Cause, fix, prevention (WinRM via GPO on all servers)","Summary to the customer"]],
 cmds:[
-["🚪 Test-NetConnection server -Port 5985 (🪟) — also 5986 · 135 · 445 · 3389","Is the port open from here?","Firewall check"],
+["🚪 Test-NetConnection server -Port 5985 (🪟) — also 5986, 135, 445, 3389","Is the port open from here?","Firewall check"],
 ["⚙️ Get-Service WinRM · Start-Service WinRM (🪟)","Is WinRM running? Starts it","Remote management fails"],
 ["🔗 Test-WSMan server (🪟)","Does WinRM answer from a remote machine?","Service is up but the connection still fails"],
 ["🛠️ winrm quickconfig (🪟)","Turns on WinRM and its firewall rule","WinRM was never set up"],
@@ -217,7 +217,7 @@ cmds:[
 ["🔒 Get-ADUser svc -Properties LockedOut (🪟) · passwd -S user (🐧)","Is the admin account locked?","Rotation suddenly fails"],
 ["🪟 winrm quickconfig (🪟)","Enables WinRM","WinRM not set up"],
 ["⚙️ Get-Service (🪟) · systemctl list-units --type=service (🐧)","Lists services","Find dependencies using the account"],
-["📜 eventvwr (Security) (🪟) · tail -f /var/log/secure (🐧)","Target-side logs","Why the target rejected the change"]]},
+["📜 eventvwr (🪟) → Security log · tail -f /var/log/secure (🐧)","Target-side logs","Why the target rejected the change"]]},
 
 {t:"🌉 AD Bridging: AD user can't log in to Linux",
 flow:"🎯 Scope → 🔄 What changed → 🔁 ssh -v aduser (🐧 — verbose login)\n→ 📶 Domain controller reachable (DNS, 88, 389)\n→ ⚙️ SSSD or the AD bridging agent running\n→ 👤 AD account OK → 🚪 Allowed on this server → ⏱️ Clock & AD join\n→ 📜 Logs → 🛠️ Fix → ✅ Verify → 💬 Follow up",
@@ -322,7 +322,7 @@ cmds:[
 ["§","🔷 Azure"],
 ["🔑 az login · az account show","Logs in · shows the current tenant and subscription","Wrong tenant or subscription"],
 ["🔐 az ad app credential list --id <app ID>","Lists client secrets / certificates and their end dates","Expired secret (AADSTS7000222)"],
-["✅ az ad app permission list · admin-consent --id <app ID>","Lists Graph permissions · grants admin consent","Missing or unconsented permission"],
+["✅ az ad app permission list --id <app ID> · az ad app permission admin-consent --id <app ID>","Lists Graph permissions · grants admin consent","Missing or unconsented permission"],
 ["🛡️ az role assignment list --assignee <app ID> --all","Shows RBAC roles and their scopes","403 / missing permission"],
 ["📜 az monitor activity-log list","Azure audit log of resource actions","Denied or changed actions"],
 ["§","🟡 Google Cloud"],
@@ -664,7 +664,7 @@ steps:[
 ["🧭 Right segment?", "The sensor may be watching level 3 while the PLCs talk at level 1", "Network diagram"],
 ["🔍 Can it decode it?", "Unknown, encrypted or vendor-specific protocol variant", "Capture a sample in Wireshark"],
 ["🧠 Still learning?", "A new sensor in learning mode alerts very little until the baseline is built", "Sensor status"],
-["📤 Reaching the console and the SIEM?", "Firewall rules, certificates and proxies between the sensor, its console and the SIEM", "Test-NetConnection / nc · curl -v"],
+["📤 Reaching the console and the SIEM?", "Firewall rules, certificates and proxies between the sensor, its console and the SIEM", "Test-NetConnection (🪟) · nc -zv (🐧) · curl -v"],
 ["§ ✅ Finish"],
 ["🛠️ Fix (safely)", "Fix the VLAN, IP, route or rule, or isolate the device. In OT, plan it with the plant team in a change window", "Change ticket"],
 ["✅ Verify", "Device reachable, process values updating on the HMI, no new alarms", "HMI · monitoring"],
@@ -823,3 +823,25 @@ cmds:[
 ["10 · 📋 Before you escalate",[["MCP: debugging","https://modelcontextprotocol.io/docs/tools/debugging"],["journalctl manual","https://man7.org/linux/man-pages/man1/journalctl.1.html"],["Apple: viewing log messages","https://developer.apple.com/documentation/os/viewing-log-messages"]]]]}
 
 ];
+
+/* ⌨️ One "Tool / command" cell, for the troubleshooting pages and the cheat sheets' steps tab.
+   Real commands go in <code> (light green, copy button); plain notes stay normal text with no button.
+   A new tool: add its name to CMD. oldKey keeps rows already ticked as studied. */
+(function(){
+var CMD=/^(adinfo|arp|aws|az|cat|certlm\.msc|chage|chmod|chown|chronyc|codesign|curl|curl\.exe|date|df|dig|docker|echo|eventvwr|free|gcloud|getent|gpresult|grep|id|ip|ipconfig|journalctl|jq|kdestroy|kinit|klist|kubectl|launchctl|ldapsearch|ldp\.exe|log|ls|lsof|mdatp|mstsc|nc|net|netsh|netstat|nltest|nmap|notepad|nslookup|openssl|passwd|ping|printenv|ps|python|python3|realm|resolvectl|sc\.exe|schtasks|setspn|sftp|sha256sum|shasum|ss|ssh|sss_cache|sudo|sw_vers|systemctl|systemextensionsctl|tail|timedatectl|top|tracert|traceroute|tshark|uname|w32tm|whoami|winrm)(?=\s|$)|^[A-Z][A-Za-z]+-[A-Z]\w+|^\[[A-Z]\w+\.|^'<json>'/;
+var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var bare=function(t){return t.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,'')};
+window.isCommand=function(t){return CMD.test(bare(t))};
+window.cmdCell=function(text,wasCode){
+ text=String(text==null?'':text);if(!text)return '';
+ var old=wasCode?text.split(' · ').reduce(function(a,x){return a.concat(x.split(/(?<=[\u{1FA9F}\u{1F427}]\)?)\s+\/\s+/u))},[]).map(function(x){return x.trim()+'📋'}).join(''):text;
+ var out=[],notes=[],flush=function(){if(notes.length){out.push(esc(notes.join(' · ')));notes=[]}};
+ text.split(' · ').forEach(function(p){
+  if(!window.isCommand(p)){notes.push(p);return}
+  flush();
+  /* a trailing explanation is a note too: (test the pull) · → Windows Logs · — also 5986 */
+  var m=p.match(/^(.*?)(\s+(?:→|—)\s.*|\s+\((?![^()]*\p{Extended_Pictographic})[^()]*\))$/u);
+  out.push('<code>'+esc(m?m[1]:p)+'</code>'+(m?esc(m[2]):''));
+ });flush();
+ return '<span data-k="'+esc(old).replace(/"/g,'&quot;')+'">'+(out.length>1?out.map(function(x,i){return '<span style="display:block'+(i?';margin-top:4px':'')+'">'+x+'</span>'}).join(''):out[0])+'</span>'};
+})();
