@@ -30,7 +30,7 @@ details.stage>summary::-webkit-details-marker{display:none}details.stage>summary
 .cnt{font-size:14px;font-weight:700;color:var(--mut);margin-left:auto}
 .items{padding:0 16px 10px}
 .item{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-top:1px solid #222c3a}.item>input{width:20px;height:20px;margin-top:4px;flex:none}
-.stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;font-size:17px;color:var(--mut)}
+.stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;overflow-wrap:anywhere;font-size:17px;color:var(--mut)}
 .item.done .stp,.item.done .what,.item.done .tool{opacity:.5}
 .item.match{outline:2px solid var(--amb);outline-offset:-2px;border-radius:10px;background:rgba(240,196,106,.10)}
 .hot{color:var(--amb);margin-left:6px}
@@ -85,7 +85,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 {
 const q=document.getElementById('q'),out=document.getElementById('out'),clear=document.getElementById('clear'),ex=document.getElementById('ex');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-ex.innerHTML='<b>💡 Try:</b>'+["🔐 My script gets a 401","⏰ Certificate expired","🧭 Works by IP but not by name","🐧 SSH times out","🔑 SSO fails for one user","🐳 ImagePullBackOff"].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
+ex.innerHTML='<b>💡 Try:</b>'+["🔒 Account keeps locking","🧭 Works by IP but not by name (DNS)","📶 Can't connect to the VPN","🪟 Remote Desktop won't connect","🌍 Website shows a 500 error","⏰ Certificate expired","🔑 SSO fails for one user","🔐 My script gets a 401","🐧 SSH times out","📇 LDAP bind failed","⏱️ Kerberos clock skew","🔶 AWS S3 access denied","🐳 ImagePullBackOff","⚙️ SOAR workflow didn't run","🤖 AI agent can't use its tool"].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
 let text='';
 // 🔎 No clear match in the playbook: a normal web search for the same text (cut at 400 characters, so a pasted log still fits)
 const webSearch=()=>`<div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(Array.from(text.replace(/\s+/g,' ')).slice(0,400).join(''))}">🔎 Search the web for this ↗️</a><span>Opens Google with what you typed, so take out passwords and keys first.</span></div>`;
