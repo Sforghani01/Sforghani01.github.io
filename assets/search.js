@@ -43,6 +43,8 @@
   .ss-page .ss-head span{margin-right:auto}
   .ss-page .ss-head button{padding:8px 18px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.12);color:#e6edf3;font:inherit;font-size:15px;cursor:pointer}
   .ss-page .ss-head button:hover{background:rgba(127,178,229,.25)}
+  .nb-pill{position:fixed;right:16px;bottom:16px;z-index:997;max-width:94vw;padding:13px 22px;border-radius:999px;border:2px solid #f0c46a;background:#161c27;color:#e6edf3;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+  .nb-pill:hover{background:#24303f}.nb-pill[hidden]{display:none}
   .ss-bar .ss-back,nav:not(.crumbs) .ss-back{display:inline-block;padding:11px 20px;border-radius:999px;border:2px solid #f0c46a;background:rgba(240,196,106,.14);color:inherit;font-size:17px;font-weight:700;text-decoration:none}
   .ss-bar .ss-back:hover,nav:not(.crumbs) .ss-back:hover{background:rgba(240,196,106,.3)}
   .ss-sec{margin:12px 0 0;border:1px solid #2c3746;border-radius:14px;padding:0 10px}
@@ -200,7 +202,7 @@
   let backTo='';
   try{const b=JSON.parse(sessionStorage.getItem('ssBack')||'null');
     if(b&&b.to===location.pathname.replace(/index\.html$/,'')+location.search)backTo=b.from;else if(!page)sessionStorage.removeItem('ssBack')}catch(e){}
-  const backBtn=()=>backTo?`<a class="ss-back" href="${esc(backTo)}">⬅️ 🔍 Back to search results</a>`:'';
+  const backBtn=()=>backTo?`<a class="ss-back" href="${esc(backTo)}">⬅️ 🔍 Back to search results</a>`:(window.navBackBtn||''); // or the page you came from (see 'Back to the section' below)
   if(backTo){
     const c=document.querySelector('nav.crumbs');
     if(c)c.insertAdjacentHTML('afterbegin',backBtn());else box.insertAdjacentHTML('beforebegin',backBtn());
@@ -213,6 +215,7 @@
   function hiddenUp(el){for(let a=el;a&&a!==document.body;a=a.parentElement){
     if(a.tagName==='DETAILS'&&!a.open&&!(el.closest('summary')&&a.contains(el.closest('summary'))))return a;
     if(a.hidden||getComputedStyle(a).display==='none')return a}return null}
+  window.ssReveal=el=>{for(let i=0;i<8;i++){const h=hiddenUp(el);if(!h)break;openUp(h)}};
   function openUp(a){
     if(a.tagName==='DETAILS'){a.open=true;return true}
     const cand=[];
@@ -359,6 +362,85 @@
     const nav=onAn&&from&&document.querySelector('nav.crumbs');
     if(nav){const b=document.createElement('a');b.href='../diagrams/topic.html?t='+from;b.textContent='⬅️ 🗺️ Back to diagram';nav.prepend(b)}};
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* ⬅️ Back to the section you came from. A click on a link to another page of this site is kept in this browser tab (sessionStorage):
+   the new page gets a back button to that section, and going back puts the page as it was and boxes the link you clicked, then fades.
+   A page opened directly has no such button. Links to the homepage are left alone: they have their own way back (see above) */
+(function(){
+  const me=document.querySelector('script[src*="assets/search.js"]');if(!me)return;
+  const root=new URL(me.src.replace(/assets\/search\.js.*$/,'')),S=sessionStorage;
+  const get=(k,d)=>{try{return JSON.parse(S.getItem(k)||'null')||d}catch(e){return d}},put=(k,v)=>{try{S.setItem(k,JSON.stringify(v))}catch(e){}};
+  const key=u=>{const x=new URL(u,location.href);x.searchParams.delete('back');x.searchParams.delete('from');return x.pathname.replace(/index\.html$/,'')+(x.searchParams.toString()?'?'+x.searchParams:'')};
+  const here=key(location.href),home=root.pathname,at=here.slice(home.length),isAn=/^study\/([a-z0-9]+)-(house|car|buildings?)\/$/;
+  const flat=t=>t.replace(/[📋✅]/gu,'').replace(/\s+/g,' ').trim().slice(0,90);
+  const LINK='a[href],[data-href]',say=e=>flat((e.matches('a')?e:e.querySelector('h3')||e).textContent),url=e=>e.getAttribute('data-href')||e.getAttribute('href');
+  // 🏷️ The name on the back button: emoji first, like the other back buttons
+  const name=t=>{t=t.replace(/\s+/g,' ').replace(/ · inside:.*$/,'').trim();const m=t.match(/^([^\p{L}\p{N}]+)\s+(.*)$/u);return m?m[1].trim()+' Back to '+m[2]:'Back to '+t};
+  const label=el=>{
+    if(here===home){const s=el.closest('section[id]')||(location.hash.length>1&&document.getElementById(location.hash.slice(1)));return s&&s.querySelector('h2')?{hash:'#'+s.id,name:name(s.querySelector('h2').textContent)}:null}
+    const h=(document.querySelector('h1')||{}).textContent||document.title.split('|')[0];
+    const n=/^agent\//.test(at)?'🤖 Back to AI Troubleshooting':/^study\/path\//.test(at)?'🧭 Back to Study Path':/^search\//.test(at)?'🔍 Back to search results':/^study\/diagrams\/topic/.test(at)?'🗺️ Back to diagram'
+      :/^study\/troubleshooting\/topic/.test(at)?name(h.replace(/:.*$/,'').replace(/ \(.*$/,''))+' troubleshooting':name(h);
+    return {hash:/ss=/.test(location.hash)?'':location.hash,name:n}};
+  // 📸 What is open on the page: dropdowns and tabs
+  const TABS='[role=tab],.tab,.ttab,.tabs button',boxes=()=>[...document.querySelectorAll('details')].filter(d=>!d.closest('.ss-panel'));
+  const snap=el=>{const all=[...document.querySelectorAll(LINK)].filter(e=>say(e)===say(el)&&key(url(e))===key(url(el)));
+    return {open:boxes().map(d=>+d.open),tabs:[...document.querySelectorAll(TABS)].filter(t=>t.getAttribute('aria-selected')==='true'&&t.offsetParent).map(t=>flat(t.textContent)),say:say(el),to:key(url(el)),n:all.indexOf(el),y:scrollY}};
+  let stack=get('nbStack',[]);
+  document.addEventListener('click',e=>{
+    if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const el=e.target.closest(LINK);if(!el||el.dataset.nb||el.target==='_blank'||el.hasAttribute('download')||(el.closest('nav.crumbs')&&!/study\/path\/$/.test(el.pathname||''))||(!el.matches('a')&&e.target.closest('summary,button,input')))return;
+    let u;try{u=new URL(url(el),location.href)}catch(x){return}
+    const to=key(u);if(u.origin!==location.origin||!to.startsWith(home)||to===here||to===home||/\.(pdf|zip|png|jpe?g|svg|json|js)$/i.test(u.pathname))return;
+    // the address can change while the page is open (?q= on the Study Path)
+    const now=key(location.href),last=stack[stack.length-1];if(last&&last.to===here&&now!==here)last.to=now;
+    const an=at.match(isAn),an2=to.slice(home.length).match(isAn);
+    put('nbGo',to);
+    // Previous, Next and the house / car switch stay in the same place: they keep the way back that the page has
+    if((an&&an2&&an[1]===an2[1])||/(^|\s)(Previous|Next)\b/.test(el.textContent)&&at.split('/')[1]===to.slice(home.length).split('/')[1]){put('nbStack',last&&(last.to===here||last.to===now)?stack.slice(0,-1).concat({...last,to}):[]);return}
+    const l=label(el);if(!l){put('nbStack',[]);return}
+    put('nbStack',stack.concat({to,from:(here===home?home:location.pathname+location.search)+l.hash,name:l.name,snap:snap(el)}).slice(-20))},true);
+  // 🔙 Coming back: same tabs and dropdowns, then the link that was clicked
+  const restore=o=>{let k=0;const go=()=>{
+      const all=[...document.querySelectorAll(LINK)].filter(e=>say(e)===o.say&&key(url(e))===o.to&&!e.closest('.ss-panel')),el=all[o.n]||all[0];
+      if(!el)return ++k<14?setTimeout(go,200):0;
+      o.tabs.forEach(t=>{const b=[...document.querySelectorAll(TABS)].find(x=>flat(x.textContent)===t&&x.offsetParent);if(b&&b.getAttribute('aria-selected')!=='true')b.click()});
+      const d=boxes();if(d.length===o.open.length)d.forEach((x,i)=>{x.open=!!o.open[i]});
+      if(window.ssReveal)window.ssReveal(el);
+      const c=el;c.style.transition='outline-color 1s';c.style.outline='3px solid #f0c46a';c.style.outlineOffset='3px';c.dataset.nbHere='1';
+      const show=()=>c.scrollIntoView({block:'center'});show();setTimeout(show,500);
+      setTimeout(()=>{c.style.outlineColor='transparent'},6000);setTimeout(()=>{c.style.outline='';c.style.transition='';delete c.dataset.nbHere},7100)};
+    setTimeout(go,350)};
+  const run=()=>{
+    const type=(performance.getEntriesByType('navigation')[0]||{}).type,back=get('nbReturn',null),went=get('nbGo','');S.removeItem('nbReturn');S.removeItem('nbGo');
+    const ret=back&&key(back.from)===here?back:null;
+    // the browser's own Back button: the last link clicked on this page
+    let i=stack.length-1;const own=type==='back_forward'?[...stack].reverse().find(x=>key(x.from)===here):null;
+    if(!ret&&went!==here&&type==='navigate')stack=[];
+    else{for(i=stack.length-1;i>=0&&stack[i].to!==here;i--);stack=stack.slice(0,i+1)}
+    put('nbStack',stack);
+    const o=ret||own;if(o&&!/^search\//.test(at)&&!(/^study\/path\//.test(at)&&S.getItem('spLast'))&&!new URLSearchParams(location.search).get('back')){if('scrollRestoration' in history)history.scrollRestoration='manual';restore(o.snap)}
+    const e=stack[stack.length-1];if(!e||e.to!==here)return;
+    const nav=document.querySelector('nav.crumbs')||document.createElement('nav'); // the homepage (labs) has no such row: only the button at the bottom
+    const leave=()=>{put('nbStack',stack.slice(0,-1));put('nbReturn',e);if(/\/search\/$/.test(e.from.split('?')[0]))S.setItem('ssReturn','1')};
+    const same=[...nav.querySelectorAll('a')].find(a=>key(a.href)===key(e.from)&&(key(e.from)!==home||new URL(a.href).hash===new URL(e.from,location.href).hash));
+    let a=same;
+    if(!same||same!==nav.querySelector('a')){if(!same){a=document.createElement('a');a.href=e.from}a.textContent='⬅️ '+e.name;nav.prepend(a);
+      // one arrow is enough: the other links on top keep their emoji and name
+      nav.querySelectorAll('a').forEach(x=>{if(x!==a&&/^⬅️ /.test(x.textContent))x.textContent=x.textContent.replace(/^⬅️ /,'')})}
+    a.dataset.nb='1';a.href=e.from;
+    a.addEventListener('click',leave);
+    // the same button at the bottom right while the one on top is out of view
+    const html='<a class="ss-back" data-nb="1" href="'+a.href.replace(/"/g,'&quot;')+'">'+a.textContent+'</a>';
+    if(!document.querySelector('.ss-back'))window.navBackBtn=html;
+    document.addEventListener('click',x=>{const b=x.target.closest('.ss-back[data-nb]');if(b)leave()});
+    if('IntersectionObserver' in window&&!document.querySelector('.ss-back')){const p=document.createElement('a');p.className='nb-pill ss-back';p.dataset.nb='1';p.href=a.href;p.textContent=a.textContent;p.hidden=true;document.body.appendChild(p);
+      let up=true;const upd=()=>{p.hidden=up||!!document.querySelector('.ss-bar')};
+      if(a.isConnected)new IntersectionObserver(v=>{up=v[v.length-1].isIntersecting;upd()}).observe(a);else{up=false;upd()}
+      new MutationObserver(upd).observe(document.body,{childList:true})}};
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(run,70));else setTimeout(run,70);
+  addEventListener('pageshow',e=>{if(!e.persisted)return;const o=[...get('nbStack',[])].reverse().find(x=>key(x.from)===here);S.removeItem('nbGo');S.removeItem('nbReturn');put('nbStack',stack);if(o&&!/^search\//.test(at))restore(o.snap)});
 })();
 
 /* 🔗 Links to other sites (LinkedIn, MITRE, docs…) open in a new tab, so the site stays open */

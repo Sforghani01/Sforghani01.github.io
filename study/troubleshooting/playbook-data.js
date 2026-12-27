@@ -79,19 +79,19 @@ basics:[
 steps:[
 ["🎯 Scope","One server or many? By name only, or by IP too?","Try by name and by IP"],
 ["🔄 What changed?","Server moved, new IP, record edited, new CNAME?","Change tickets"],
-["🅰️ Forward lookup","Name gives the right IP? Which DNS server answered?","nslookup servername"],
-["🔁 Reverse lookup","IP gives back the same name? (PTR)","nslookup IP"],
-["🏷️ Alias (CNAME) vs 🅰️ A record","Does the alias point to the right A record, and does that A record have the right IP? SPN exists for the alias?\n→ 🅰️ A record = name → IP\n→ 🏷️ CNAME = alias → another name (its own record, same DNS zone)","nslookup alias · nslookup -type=CNAME alias · setspn -L account (🪟)"],
-["🧭 SRV records","Can machines find the domain controllers / KDC?","nslookup -type=SRV _kerberos._tcp.domain.com"],
-["🧹 Clear cache","Old answers can stick around","ipconfig /flushdns · resolvectl flush-caches"],
+["🅰️ Forward lookup","Name gives the right IP? Which DNS server answered?","nslookup servername (🪟 + 🐧) · Resolve-DnsName servername (🪟) · dig servername (🐧) · host servername (🐧)"],
+["🔁 Reverse lookup","IP gives back the same name? (PTR)","nslookup IP (🪟 + 🐧) · Resolve-DnsName IP (🪟) · dig -x IP (🐧) · host IP (🐧)"],
+["🏷️ Alias (CNAME) vs 🅰️ A record","Does the alias point to the right A record, and does that A record have the right IP? SPN exists for the alias?\n→ 🅰️ A record = name → IP\n→ 🏷️ CNAME = alias → another name (its own record, same DNS zone)","nslookup alias (🪟 + 🐧) · nslookup -type=CNAME alias (🪟 + 🐧) · Resolve-DnsName alias -Type CNAME (🪟) · dig alias CNAME (🐧) · host -t CNAME alias (🐧) · setspn -L account (🪟)"],
+["🧭 SRV records","Can machines find the domain controllers / KDC?","nslookup -type=SRV _kerberos._tcp.domain.com (🪟 + 🐧) · Resolve-DnsName _kerberos._tcp.domain.com -Type SRV (🪟) · dig _kerberos._tcp.domain.com SRV (🐧) · host -t SRV _kerberos._tcp.domain.com (🐧)"],
+["🧹 Clear cache","Old answers can stick around","ipconfig /flushdns (🪟) · Clear-DnsClientCache (🪟) · resolvectl flush-caches (🐧) · sudo killall -HUP mDNSResponder (🍎)"],
 ["🛠️ Fix","Correct the A, PTR, or CNAME record","DNS Manager on the domain controller"],
-["✅ Verify","Look up name and IP again; test the connection","nslookup · ping"],
+["✅ Verify","Look up name and IP again; test the connection","nslookup servername (🪟 + 🐧) · dig servername (🐧) · ping servername (🪟 + 🐧)"],
 ["💬 Follow up","What was wrong; update DNS whenever a server moves","Summary to the customer"]],
 cmds:[
-["🅰️ nslookup name (🪟 + 🐧)","Name → IP","Forward lookup"],
-["🔁 nslookup IP (🪟 + 🐧)","IP → name","Reverse lookup (PTR)"],
+["🅰️ nslookup name (🪟 + 🐧) · Resolve-DnsName name (🪟) · dig name (🐧) · host name (🐧)","Name → IP","Forward lookup"],
+["🔁 nslookup IP (🪟 + 🐧) · Resolve-DnsName IP (🪟) · dig -x IP (🐧) · host IP (🐧)","IP → name","Reverse lookup (PTR)"],
 ["🏷️ nslookup -type=CNAME alias (🪟 + 🐧) · dig alias CNAME (🐧)","Shows which main name an alias points to","Check the alias points to the right A record"],
-["🧭 nslookup -type=SRV _kerberos._tcp.domain.com (🪟 + 🐧)","Finds the domain controllers / KDCs","Domain services can't be found"],
+["🧭 nslookup -type=SRV _kerberos._tcp.domain.com (🪟 + 🐧) · dig _kerberos._tcp.domain.com SRV (🐧)","Finds the domain controllers / KDCs","Domain services can't be found"],
 ["🧹 ipconfig /flushdns (🪟) · resolvectl flush-caches (🐧) · ipconfig /displaydns (🪟)","Clears (or shows) the DNS answers your own machine saved","After fixing a record, or when the machine keeps going to an old IP"],
 ["🌐 ipconfig /all (🪟) · cat /etc/resolv.conf (🐧)","Shows which DNS servers are used","Wrong DNS server configured"],
 ["📶 ping name · 🅰️ nslookup name (🪟 + 🐧)","Ping uses the hosts file + cache first, then DNS · nslookup asks the DNS server directly","Different IPs = hosts file or cache is overriding DNS"],
@@ -828,7 +828,7 @@ cmds:[
    Real commands go in <code> (light green, copy button); plain notes stay normal text with no button.
    A new tool: add its name to CMD. oldKey keeps rows already ticked as studied. */
 (function(){
-var CMD=/^(adinfo|arp|aws|az|cat|certlm\.msc|chage|chmod|chown|chronyc|codesign|curl|curl\.exe|date|df|dig|docker|echo|eventvwr|free|gcloud|getent|gpresult|grep|id|ip|ipconfig|journalctl|jq|kdestroy|kinit|klist|kubectl|launchctl|ldapsearch|ldp\.exe|log|ls|lsof|mdatp|mstsc|nc|net|netsh|netstat|nltest|nmap|notepad|nslookup|openssl|passwd|ping|printenv|ps|python|python3|realm|resolvectl|sc\.exe|schtasks|setspn|sftp|sha256sum|shasum|ss|ssh|sss_cache|sudo|sw_vers|systemctl|systemextensionsctl|tail|timedatectl|top|tracert|traceroute|tshark|uname|w32tm|whoami|winrm)(?=\s|$)|^[A-Z][A-Za-z]+-[A-Z]\w+|^\[[A-Z]\w+\.|^'<json>'/;
+var CMD=/^(adinfo|arp|aws|az|cat|certlm\.msc|chage|chmod|chown|chronyc|codesign|curl|curl\.exe|date|df|dig|docker|echo|eventvwr|free|gcloud|getent|gpresult|grep|host|id|ip|ipconfig|journalctl|jq|kdestroy|kinit|klist|kubectl|launchctl|ldapsearch|ldp\.exe|log|ls|lsof|mdatp|mstsc|nc|net|netsh|netstat|nltest|nmap|notepad|nslookup|openssl|passwd|ping|printenv|ps|python|python3|realm|resolvectl|sc\.exe|schtasks|setspn|sftp|sha256sum|shasum|ss|ssh|sss_cache|sudo|sw_vers|systemctl|systemextensionsctl|tail|timedatectl|top|tracert|traceroute|tshark|uname|w32tm|whoami|winrm)(?=\s|$)|^[A-Z][A-Za-z]+-[A-Z]\w+|^\[[A-Z]\w+\.|^'<json>'/;
 var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
 var bare=function(t){return t.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,'')};
 window.isCommand=function(t){return CMD.test(bare(t))};

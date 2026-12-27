@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>🤖 Troubleshooting Agent | Sol Forghani</title>
+<title>🧩 Troubleshooting Helper | Sol Forghani</title>
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta name="description" content="Type an issue and get the likely problem and the steps to fix it. Or download the agent, give it an IP address, website or API line, and it tests the connection from your own computer.">
+<meta name="description" content="Type an issue and get the likely problem and the steps to fix it. Or download the AI agent, which works on the issue with you from your own computer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
@@ -20,41 +20,55 @@ textarea.big{min-height:96px;resize:vertical}
 .btn{display:inline-block;font:inherit;font-size:18px;font-weight:800;padding:11px 24px;border-radius:99px;border:2px solid var(--blue2);background:var(--blue2);color:#0b1220;cursor:pointer;text-decoration:none}
 .btn:hover{opacity:.88}.btn.alt{background:none;color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
-.chip{font:inherit;font-weight:700;font-size:15px;padding:6px 13px;border:2px solid var(--blue2);border-radius:99px;background:none;color:inherit;cursor:pointer}.chip:hover{background:rgba(127,178,229,.2)}
+.chip{font:inherit;font-weight:700;font-size:15px;padding:6px 13px;border:2px solid var(--blue2);border-radius:99px;background:none;color:inherit;cursor:pointer}.chip:hover{background:rgba(127,178,229,.2)}.chip[aria-pressed=true]{outline:2px solid var(--amb);outline-offset:2px;border-color:var(--amb);background:rgba(240,196,106,.10)}
 .found{background:linear-gradient(135deg,#1f3b44,#1c2331);border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:20px 0 14px}
 .found h2{margin:0 0 6px}.found p{margin:0}
 .found .lbl{font-size:15px;font-weight:700;color:var(--teal)}
 details.stage{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:rgba(127,178,229,.05)}
 details.stage>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:19px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
-details.stage>summary::-webkit-details-marker{display:none}details.stage>summary::after{content:"▼";font-size:14px;opacity:.7;transition:transform .2s}details.stage:not([open])>summary::after{transform:rotate(-90deg)}
+details.stage>summary::-webkit-details-marker{display:none}details.stage>summary::after{content:"▼";align-self:center;font-size:14px;opacity:.7;transition:transform .2s}details.stage:not([open])>summary::after{transform:rotate(-90deg)}
 .cnt{font-size:14px;font-weight:700;color:var(--mut);margin-left:auto}
 .items{padding:0 16px 10px}
 .item{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-top:1px solid #222c3a}.item>input{width:20px;height:20px;margin-top:4px;flex:none}
-.stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;font-size:17px;color:var(--mut)}
+.stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;overflow-wrap:anywhere;font-size:17px;color:var(--mut)}
 .item.done .stp,.item.done .what,.item.done .tool{opacity:.5}
 .item.match{outline:2px solid var(--amb);outline-offset:-2px;border-radius:10px;background:rgba(240,196,106,.10)}
+.item{cursor:pointer}.exact{border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:20px 0 14px;background:rgba(79,195,181,.12)}.exact .lbl{font-size:20px;font-weight:800;color:var(--teal)}
+.ans{margin-top:12px;overflow-wrap:anywhere}.ans+.ans{border-top:1px solid var(--line);padding-top:12px}.ans code{font-size:22px}.ans p{margin:4px 0 8px}.ans .t{font-size:21px}.ans .cmd span{font-weight:700}.exact.near{border-color:var(--line)}.ans a{display:inline-block;font-size:15px;font-weight:700;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
+.sys{font-weight:700;color:var(--teal);margin:0 0 12px}
+.also{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px;padding:14px 18px;border:2px solid var(--blue2);border-radius:14px;background:rgba(127,178,229,.1)}.also b{font-size:24px}.also .chip{font-size:20px;padding:9px 20px}
 .hot{color:var(--amb);margin-left:6px}
 .pills{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0}.pills a{font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:15px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
-.dl{background:var(--panel);border:2px solid var(--amb);border-radius:14px;padding:18px;margin:34px 0 0}.dl h2{margin:0 0 6px}.dl li{margin:0 0 6px}
+.part{display:inline-block;font-size:16px;font-weight:700;padding:4px 14px;border-radius:99px;margin:0 0 10px;background:var(--teal);color:#0b1220}.dl .part{background:var(--amb)}
+.dl{background:var(--panel);border:2px solid var(--amb);border-radius:14px;padding:18px;scroll-margin-top:90px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 18px;font:inherit;font-size:18px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700;box-shadow:inset 0 3px 0 var(--teal)}.tab[data-p=agent][aria-selected=true]{box-shadow:inset 0 3px 0 var(--amb)}
+.pane{border-top:1px solid var(--line);padding-top:18px}.dl li{margin:0 0 6px}
 .dl .btn{background:var(--amb);border-color:var(--amb)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:17px}th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px}td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}tr:nth-child(even) td{background:#223040}td:first-child{font-weight:600}
 .note{color:var(--mut);font-size:16px}
 </style></head><body><div class="wrap">
-<nav class="crumbs"><a href="../#agent">⬅️ 🤖 Back to AI Agent</a><a href="../#troubleshooting">🛠️ Troubleshooting</a><a href="../">🚀 Home</a></nav>
-<h1>🤖 Troubleshooting Agent</h1>
+<nav class="crumbs"><a href="../#agent">⬅️ 🤖 Back to AI Troubleshooting</a><a href="../#troubleshooting">🛠️ Troubleshooting</a><a href="../">🚀 Home</a></nav>
+<div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" data-p="helper" aria-controls="p-helper" aria-selected="true">🧩 Troubleshooting Helper</button><button class="tab" role="tab" data-p="agent" aria-controls="p-agent" aria-selected="false">🤖 Download the AI Troubleshooting Agent</button></div>
+<div class="pane" id="p-helper" role="tabpanel">
+<div class="part">🌐 The helper · on this page, nothing to install</div>
+<h1>🧩 Troubleshooting Helper</h1>
 <p class="sub">Type what's going wrong. You get the most likely problem, the step to start with, and the rest of the steps in order. ✅ Tick them off as you go.</p>
 <div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">📚 Cheat sheets:</span><a href="../cheatsheets/ai/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🤖 AI Agents + Security ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../study/troubleshooting/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">👑 Master flow ➡️</a><a href="../study/troubleshooting/topic.html?t=ai" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🤖 AI Agents + Apps ➡️</a></div>
 <form id="form"><textarea class="big" id="q" aria-label="What's going wrong?" placeholder="🗣️ e.g. My script gets a 401 · Users can't log in with SSO · Server doesn't answer on port 443"></textarea>
 <div class="row"><button class="btn">🧩 Find the problem</button><button class="btn alt" type="button" id="clear" hidden>🧽 Clear</button></div></form>
 <div class="row" id="ex"></div>
 <div id="out" aria-live="polite"></div>
+</div>
 
-<section class="dl" id="download"><h2>💻 Want it to test the connection for you?</h2>
-<p style="margin:0 0 12px">A website can't reach into your network. The downloaded agent can: it runs on your computer, tries the address you give it, and shows where it breaks.</p>
-<div class="row"><a class="btn" href="troubleshooting-agent-windows.zip" download>⬇️ Download for Windows (161 KB)</a><span class="note">🆓 Free · 🍎 Mac + 🐧 Linux: 🗓️ coming next</span></div>
+<div class="pane" id="p-agent" role="tabpanel" hidden>
+<section class="dl" id="download"><div class="part">⬇️ The download · runs on your computer</div><h1>🤖 Download the AI Troubleshooting Agent</h1>
+<p style="margin:0 0 12px">This part is a program you download. It works on the whole issue with you: it runs on your computer, uses the same playbook as the helper, tests the address you give it, and shows where it breaks.</p>
+<div class="row"><a class="btn" href="troubleshooting-agent-windows.zip" download>⬇️ Download for Windows (163 KB)</a><span class="note">🆓 Free · 🍎 Mac + 🐧 Linux: 🗓️ coming next</span></div>
 <h3 style="margin:16px 0 6px">🚀 Start it</h3>
 <ol style="margin:0;padding-left:24px">
 <li>🐍 Install <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3.10 or newer ↗️</a> if you don't have it. During the install, tick <b>Add python.exe to PATH</b>.</li>
@@ -76,35 +90,69 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <li>🔄 Each time it opens, it reads the newest steps from this site. It sends nothing back here.</li>
 <li>🔒 With the AI on, your issue and the results go to the company you picked, with keys and passwords taken out. With it off, they stay on your computer.</li></ul>
 </section>
+</div>
 <footer>🚀 <a href="../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
-<script src="../study/troubleshooting/playbook-data.js?v=6"></script><script src="../study/troubleshooting/topics-meta.js?v=14"></script><script src="diagnose.js?v=1"></script>
+<script src="../study/troubleshooting/playbook-data.js?v=7"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=3"></script><script src="answer.js?v=1"></script>
 <script>
 {
+// 🗂️ Two tabs. agent/#download opens the download tab, and what you typed in the helper stays
+const tabs=document.getElementById('tabs');
+const openTab=p=>{tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p)};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;openTab(t.dataset.p);if(e.isTrusted)history.replaceState(null,'',t.dataset.p==='agent'?'#download':location.pathname+location.search)});
+const fromHash=()=>{if(location.hash==='#download'){openTab('agent');document.getElementById('download').scrollIntoView()}else if(!location.hash)openTab('helper')};
+addEventListener('hashchange',fromHash);fromHash();
 const q=document.getElementById('q'),out=document.getElementById('out'),clear=document.getElementById('clear'),ex=document.getElementById('ex');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-ex.innerHTML='<b>💡 Try:</b>'+["🔐 My script gets a 401","⏰ Certificate expired","🧭 Works by IP but not by name","🐧 SSH times out","🔑 SSO fails for one user","🐳 ImagePullBackOff"].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
-let text='';
+ex.innerHTML='<b>💡 Try:</b>'+["🔒 Account keeps locking","🧭 Works by IP but not by name (DNS)","📶 Can't connect to the VPN","🪟 Remote Desktop won't connect","🌍 Website shows a 500 error","⏰ Certificate expired","🔑 SSO fails for one user","🔐 My script gets a 401","🐧 SSH times out","📇 LDAP bind failed","⏱️ Kerberos clock skew","🔶 AWS S3 access denied","🐳 ImagePullBackOff","⚙️ SOAR workflow didn't run","🤖 AI agent can't use its tool"].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
+let text='',topic='';
+// 🔎 No clear match in the playbook: a normal web search for the same text (cut at 400 characters, so a pasted log still fits)
+const webSearch=()=>`<div class="row web"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(Array.from(text.replace(/\s+/g,' ')).slice(0,400).join(''))}">🔎 Search the web for this ↗️</a><span>Opens Google with what you typed, so take out passwords and keys first.</span></div>`;
 function draw(slug){
-  const d=window.diagnose(text),top=slug||d.topics[0]||'',clue=d.clues.find(c=>c.topic===top),others=d.topics.filter(s=>s!==top).slice(0,3);
-  out.innerHTML=(clue?`<div class="found"><div class="lbl">🧩 Most likely</div><h2>${esc(clue.title)}</h2><p>${esc(clue.why)}</p></div>`
+  const d=window.diagnose(text),top=slug||d.topics[0]||'',clue=d.clues.find(c=>c.topic===top),others=slug?d.topics.slice(0,4):d.topics.slice(1,4);
+  const fit=slug&&slug!==d.topics[0];
+  out.innerHTML='<div id="exact"></div>'+(clue?`<div class="found"><div class="lbl">🧩 Most likely</div><h2>${esc(clue.title)}</h2><p>${esc(clue.why)}</p></div>`
     :top?`<div class="found"><div class="lbl">🧩 Closest topic</div><h2>${esc(window.topicTitle(top))}</h2><p>Add the exact error message for a closer answer.</p></div>`
     :`<div class="found"><div class="lbl">🤔 Not sure yet</div><h2>That doesn't point to one topic</h2><p>Add the exact error message, or what you were trying to reach. Until then, the master flow below works for any issue.</p></div>`)
-   +(others.length?`<div class="row"><b>🔀 Could also be:</b>${others.map(s=>`<button type="button" class="chip" data-s="${s}">${esc(window.topicTitle(s))}</button>`).join('')}</div>`:'')
+   +(clue?'':webSearch())
+   +(others.length?`<div class="also"><b>🔀 Could also be:</b>${others.map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="${s===slug}">${esc(window.topicTitle(s))}</button>`).join('')}</div>`:'')
    +window.planHTML({slug:top,step:clue?clue.step:'',text,root:'../'})
-   +'<div class="row"><a class="btn alt" href="#download">💻 Let the agent test it for you ⬇️</a></div>';
-  clear.hidden=false}
-// The issue stays in this browser tab: it isn't put in the address or sent anywhere
-const run=()=>{text=q.value.trim();if(!text){q.focus();return}draw();out.scrollIntoView({block:'start',behavior:'smooth'})};
+   +'<div class="row"><a class="btn alt" href="#download">🤖 Troubleshoot with the AI Agent ➡️</a></div>';
+  topic=top;clear.hidden=false;
+  if(fit&&!out.querySelector('.item.match'))out.querySelector('.flow').insertAdjacentHTML('afterend',`<div class="row nofit"><b>🤷 No step here fits what you typed.</b><button type="button" class="chip" data-s="${d.topics[0]}">⬅️ Back to ${esc(window.topicTitle(d.topics[0]))}</button></div>`);
+  exact(text);keep()}
+// ⬅️ Back from another page: the same question and steps again. Kept in this browser tab only, and gone when the tab closes
+const keep=()=>{try{sessionStorage.setItem('agentAsk',JSON.stringify({text,topic}))}catch(e){}};
+// 🎯 The exact command on top, from the cheat sheets. The list of commands loads with the first question
+let index;const commands=()=>index||(index=new Promise((ok,no)=>{if(window.SEARCH_INDEX)return ok(window.SEARCH_INDEX);const s=document.createElement('script');
+  s.src='../assets/search-index.js'+(document.querySelector('script[src*="assets/search.js"]').src.match(/\?.*$/)||[''])[0];s.onload=()=>ok(window.SEARCH_INDEX);s.onerror=()=>{index=null;no()};document.head.appendChild(s)}));
+const exact=t=>commands().then(list=>{const box=document.getElementById('exact');if(!box||t!==text)return;const a=window.exactAnswer(t,list);if(!a.length)return;
+  const near=a[0].near;
+  box.innerHTML=`<div class="exact${near?' near':''}"><div class="lbl">${near?'🔎 Closest command on this site':'🎯 Exact answer'}</div>${a.map(x=>`<div class="ans">${x.t?`<b class="t">${esc(x.t)}</b><p>${esc(x.what)}</p>${x.fix?`<p class="fix">👉 ${esc(x.fix)}</p>`:''}`:`<div class="cmd"><code>${esc(x.bare)}</code>${x.c.length>x.bare.length?` <span>${esc(x.c.slice(x.bare.length))}</span>`:''}</div><p>${esc(x.what)}</p>`}<a href="../${x.u}#ss=${encodeURIComponent(x.bare||x.t)}&at=${encodeURIComponent(x.bare||x.t)}">📖 See it on: ${esc(x.sheet)} ➡️</a></div>`).join('')}</div>`;
+  // the answer is there: no need to say that it isn't sure
+  const no=out.querySelector('.web');if(no&&!near)out.querySelector('.found').hidden=true}).catch(()=>{});
+// The issue stays in this browser tab: it isn't put in the address or sent anywhere, unless the visitor clicks the web search button
+// 🟡 Highlight, both ways: a Try example and the step it starts at light up together. No true match: the example stays unlit
+const chips=[...ex.querySelectorAll('.chip')],name=b=>b.textContent.replace(/^\S+\s/,'');
+const light=f=>chips.forEach(b=>b.setAttribute('aria-pressed',f(b)));
+const mark=()=>light(b=>name(b)===q.value.trim());
+chips.forEach(b=>{const c=window.diagnose(name(b)).clues[0],box=document.createElement('div');box.innerHTML=window.planHTML({slug:c.topic,step:c.step,text:name(b),root:'../'});b.key=c.topic+[...box.querySelectorAll('.item')].findIndex(i=>i.matches('.match'))});
+q.addEventListener('input',mark);
+out.addEventListener('click',e=>{const row=e.target.closest('.item');if(!row||e.target.closest('input,button,a')||String(getSelection()))return;
+  const rows=[...out.querySelectorAll('.item')];rows.forEach(r=>r.classList.toggle('match',r===row));light(b=>b.key===topic+rows.indexOf(row))});
+const run=()=>{text=q.value.trim();mark();if(!text){q.focus();return}draw();out.scrollIntoView({block:'start',behavior:'smooth'})};
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();run()});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
-clear.addEventListener('click',()=>{q.value='';out.innerHTML='';clear.hidden=true;q.focus()});
+clear.addEventListener('click',()=>{sessionStorage.removeItem('agentAsk');q.value='';mark();out.innerHTML='';clear.hidden=true;q.focus()});
 ex.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){q.value=b.textContent.replace(/^\S+\s/,'');run()}});
-out.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){draw(b.dataset.s);out.scrollIntoView({block:'start',behavior:'smooth'})}});
+out.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){draw(b.dataset.s);const hit=out.querySelector('.item.match');(hit||out).scrollIntoView({block:hit?'center':'start',behavior:'smooth'})}});
+addEventListener('DOMContentLoaded',()=>{let a=null,r=null;try{a=JSON.parse(sessionStorage.getItem('agentAsk')||'null');r=JSON.parse(sessionStorage.getItem('nbReturn')||'null')}catch(e){}
+ const nav=(performance.getEntriesByType('navigation')[0]||{}).type;
+ if(a&&a.text&&(r&&/\/agent\//.test(r.from)||nav==='back_forward'||nav==='reload')){q.value=text=a.text;mark();draw(a.topic&&a.topic!==window.diagnose(text).topics[0]?a.topic:undefined)}});
 }
 </script>
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assets/copy-code.js?v=2"></script>
 <script src="../assets/col-resize.js?v=1"></script>
-<script src="../assets/search.js?v=43"></script>
+<script src="../assets/search.js?v=45"></script>
 </body></html>
