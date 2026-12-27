@@ -8,7 +8,7 @@
   css.textContent=`
   .ss-box{position:relative;flex-basis:100%;order:99;display:flex;justify-content:center;align-items:center;margin:4px 0 2px}
   .ss-box .ss-in{position:relative;width:min(720px,100%)}
-  .ss-box input{width:100%;box-sizing:border-box;padding:13px 18px 13px 46px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.10);color:inherit;font:inherit;font-size:17px;outline:none}
+  .ss-box input{width:100%;height:56px;box-sizing:border-box;padding:13px 18px 13px 46px;border-radius:999px;border:2px solid rgba(127,178,229,.6);background:rgba(127,178,229,.10);color:inherit;font:inherit;font-size:17px;outline:none}
   .ss-box input:focus{border-color:#7fb2e5;background:rgba(127,178,229,.18);box-shadow:0 0 0 4px rgba(127,178,229,.15)}
   .ss-box .ss-i{position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
   .ss-panel{position:fixed;z-index:999;width:min(900px,96vw);max-height:78vh;overflow:auto;background:#161c27;border:1px solid rgba(127,178,229,.5);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:8px;display:none;color:#e6edf3}
@@ -34,9 +34,9 @@
   body.ss-off .ss-row{outline:none!important;animation:none}
   @keyframes ssflash{50%{outline-color:rgba(240,196,106,.15)}}
   .ss-path{flex-basis:100%;order:100;display:flex;justify-content:center;margin:0 0 4px}
-  .ss-path a{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:2px solid rgba(240,196,106,.7);background:rgba(240,196,106,.12);color:inherit!important;font-size:15px;font-weight:700;text-decoration:none!important;transition:background .15s,box-shadow .15s}
+  .ss-path a{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:56px;padding:4px 28px;line-height:1.25;text-align:center;border-radius:999px;border:2px solid rgba(240,196,106,.7);background:rgba(240,196,106,.12);color:inherit!important;font-size:18px;font-weight:700;text-decoration:none!important;transition:background .15s,box-shadow .15s}
   .ss-path a:hover{background:rgba(240,196,106,.22);box-shadow:0 0 0 4px rgba(240,196,106,.15)}
-  @media(max-width:600px){.ss-path a{font-size:14px;padding:5px 12px}}
+  @media(max-width:600px){.ss-path a{font-size:15px;min-height:48px;padding:3px 16px}}
   .ss-homenote{margin:10px 0 0;font-size:14px;color:#f0c46a}
   .ss-panel.ss-page{display:block;position:static;width:100%;max-height:none;overflow:visible;box-shadow:none;margin:0 0 20px;padding:14px}
   .ss-page .ss-head{opacity:1;font-size:21px;font-weight:700;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:2px 4px 12px}
@@ -51,7 +51,7 @@
   .ss-sec>summary::before{content:"▶";display:inline-block;margin-right:10px;transition:transform .2s}
   .ss-sec[open]>summary::before{transform:rotate(90deg)}
   .ss-sec[open]{padding-bottom:10px}
-  @media(max-width:600px){.ss-box input{font-size:16px;padding:11px 14px 11px 40px}}`;
+  @media(max-width:600px){.ss-box input{height:48px;font-size:16px;padding:11px 14px 11px 40px}}`;
   document.head.appendChild(css);
 
   const box=document.createElement('div');box.className='ss-box';
