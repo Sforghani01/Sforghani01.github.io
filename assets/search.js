@@ -408,9 +408,11 @@
       o.tabs.forEach(t=>{const b=[...document.querySelectorAll(TABS)].find(x=>flat(x.textContent)===t&&x.offsetParent);if(b&&b.getAttribute('aria-selected')!=='true')b.click()});
       const d=boxes();if(d.length===o.open.length)d.forEach((x,i)=>{x.open=!!o.open[i]});
       if(window.ssReveal)window.ssReveal(el);
-      const c=el;c.style.transition='outline-color 1s';c.style.outline='3px solid #f0c46a';c.style.outlineOffset='3px';c.dataset.nbHere='1';
-      const show=()=>c.scrollIntoView({block:'center'});show();setTimeout(show,500);
-      setTimeout(()=>{c.style.outlineColor='transparent'},6000);setTimeout(()=>{c.style.outline='';c.style.transition='';delete c.dataset.nbHere},7100)};
+      // 🟡 What was clicked. On the homepage always the whole card, because a small button alone is easy to miss. The button is marked too when the card has links to more than one page
+      const card=here===home&&el.closest('.card,.half'),many=card&&new Set([card,...card.querySelectorAll(LINK)].filter(e=>e.matches(LINK)).map(e=>key(url(e)))).size>1,lit=!card?[el]:many&&card!==el?[card,el]:[card],mid=card&&card.offsetHeight<innerHeight*.8?card:el;
+      lit.forEach(c=>{c.style.transition='outline-color 1s';c.style.outline='3px solid #f0c46a';c.style.outlineOffset='3px'});el.dataset.nbHere='1';
+      const show=()=>mid.scrollIntoView({block:'center'});show();setTimeout(show,500);
+      setTimeout(()=>lit.forEach(c=>{c.style.outlineColor='transparent'}),6000);setTimeout(()=>{lit.forEach(c=>{c.style.outline='';c.style.transition=''});delete el.dataset.nbHere},7100)};
     setTimeout(go,350)};
   const run=()=>{
     const type=(performance.getEntriesByType('navigation')[0]||{}).type,back=get('nbReturn',null),went=get('nbGo','');S.removeItem('nbReturn');S.removeItem('nbGo');
