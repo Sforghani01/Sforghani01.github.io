@@ -98,7 +98,7 @@
     const a=Math.max(0,i-60),b=Math.min(k.length,i+110);
     return (a?'… ':'')+k.slice(a,b).trim()+(b<k.length?' …':'');
   }
-  const ORDER=['🏠 Homepage','💼 Experience','🎓 Certifications','☁️ Projects','🏠 Analogies','📚 Cheat sheets','🧩 Basics and terms','⌨️ Commands','🛠️ Troubleshooting','🗺️ Diagrams'];
+  const ORDER=['🏠 Homepage','💼 Experience','🎓 Certifications','☁️ Projects','🏠 Analogies','📚 Cheat sheets','🧩 Basics and terms','⌨️ Commands','🛠️ Troubleshooting','🤝 Customer Success + TAM','🗺️ Diagrams'];
   let sel=-1,shown=[];
   function search(q){
     const words=terms(q);

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔄 Customer Lifecycle, Step by Step | Sol Forghani</title>
+<link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../../favicon.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="description" content="The customer lifecycle in 22 steps, from the first sales call to renewal: what each step means, what gets done, where it happens, who leads and who helps. Plus CSM vs TAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;margin:30px 0 12px}
+.sub{color:var(--mut);margin:0 0 14px;max-width:80ch}
+a{color:var(--blue2)}
+.back{display:inline-block;margin:0 0 16px;font-size:15px;text-decoration:none}
+.flow{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tab{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:#24303f;font-weight:700}
+.pane{background:#1a212c;border:1px solid var(--line);padding:18px;border-radius:0 8px 8px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.tools input{flex:1 1 260px;background:#11161f;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:10px 12px}
+.chip{background:#11161f;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1f6b63;border-color:var(--teal)}
+.count{color:var(--mut);font-size:14px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top;white-space:pre-line}
+tr:nth-child(even) td{background:#223040}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9ff0e2;white-space:pre-wrap;word-break:break-word}
+.cat{white-space:nowrap}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:700px){table{font-size:14px}.hide-sm{display:none}}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:17px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}.crumbs a{font-size:15px;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+td code{white-space:pre-wrap}
+.set{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fbtn{background:#11161f;border:2px solid var(--line);border-radius:99px;color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:6px 16px;min-height:44px;cursor:pointer}
+.fbtn:hover{border-color:var(--blue2)}.fbtn[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#0b1220}
+.fbtn:focus-visible,.tab:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+table{font-size:17px}.count{font-size:16px}
+.n{font-weight:700}.s,.l{font-weight:700}
+#steps .band td{font-size:19px;font-weight:700}#steps .p1 td{background:#1d3a66}#steps .p2 td{background:#5a4510}#steps .p3 td{background:#17503a}
+#steps tr.lead td{background:#24405c}#steps tr.lead td:first-child{box-shadow:inset 5px 0 var(--amb)}
+#steps tr.help td{color:var(--mut)}#steps tr.help .n,#steps tr.help .s,#steps tr.help .l{font-weight:400}
+.badge{display:inline-block;margin-top:6px;padding:2px 12px;border-radius:99px;font-size:15px;font-weight:700;border:2px solid var(--line);color:var(--ink);white-space:nowrap}
+.lead .badge{background:var(--amb);border-color:var(--amb);color:#0b1220}
+.src{padding-left:22px;margin:0 0 12px}.src li{margin-bottom:8px}.note{color:var(--mut);max-width:100ch}
+@media(max-width:820px){.stack,.stack tbody{display:block}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 10px 4px 8.5em}.stack td::before{content:attr(data-l);float:left;width:7.6em;margin-left:-7.9em;color:var(--mut);font-weight:400}.stack tr.band{padding:0}.stack tr.band td,.stack td[colspan]{padding:10px}.stack td[colspan]::before{content:none}}
+</style></head><body><div class="wrap">
+<nav class="crumbs"><a href="../../#customer-success">⬅️ 🤝 Back to Customer Success + TAM</a><a href="../../">🚀 Home</a></nav>
+<h1>🔄 Customer Lifecycle, Step by Step <span style="color:var(--mut);font-size:.6em;font-weight:400">· inside: 📋 The steps · 🤝 CSM or TAM · 👥 Who the people are</span></h1>
+<p class="sub">🧭 The whole customer relationship, from the first sales call to renewal: what each step means, where it happens and who is responsible. This is a general guide to how software companies work.</p>
+<div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">🧭 Study Path:</span><a href="../../study/path/?q=TAM" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🤝 TAM / Customer Success ➡️</a></div>
+<div class="tabs" role="tablist" id="tabs"><button class="tab" role="tab" id="tab-steps" data-p="steps" aria-controls="p-steps" aria-selected="true">📋 The steps</button><button class="tab" role="tab" id="tab-vs" data-p="vs" aria-controls="p-vs" aria-selected="false">🤝 CSM or TAM</button></div>
+<div class="pane" id="p-steps" role="tabpanel" aria-labelledby="tab-steps">
+<p style="margin-top:0">📖 <b>How to use:</b> read down the table in order, 1 to 22. Press a phase or a team to see only its steps. Press the same button again to bring the full list back.</p>
+<div class="set" id="ph" role="group" aria-label="Phase"></div>
+<div class="set" id="ro" role="group" aria-label="Team"></div>
+<div class="tools"><input id="q" type="search" placeholder="🔍 Search the steps (e.g. adoption, renewal, QBR)" aria-label="Search the steps"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="scroll"><table class="stack" id="steps"><thead><tr><th>#️⃣</th><th>🪜 Step</th><th>💡 What it means</th><th>✅ What gets done</th><th>📍 Where it happens</th><th>👑 Leads</th><th>🙌 Helps</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="pane" id="p-vs" role="tabpanel" aria-labelledby="tab-vs" hidden>
+<p style="margin-top:0">🤝 The CSM looks after the results the customer gets. The TAM looks after the technology that gets them there. Some companies give both jobs to one person.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>🧩 Area</th><th>💚 Customer Success Manager (CSM)</th><th>🔧 Technical Account Manager (TAM)</th></tr></thead><tbody id="vs"></tbody></table></div></div>
+<h2>👥 Who the people are</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>🏷️ Short name</th><th>📛 Full name</th><th>🎯 Main job</th><th>🕒 Most active</th></tr></thead><tbody id="who"></tbody></table></div>
+<h2>📚 Where this comes from</h2>
+<ul class="src"><li>🦊 <a href="https://handbook.gitlab.com/handbook/customer-experience/account-team/">GitLab handbook, Account Team</a>: the main source for who leads discovery, the technical trial, handoff, onboarding, business reviews and renewal.</li>
+<li>💚 <a href="https://www.gainsight.com/blog/customer-success-vs-account-management/">Gainsight, Customer Success vs. Account Management</a>: CSM owns onboarding, adoption, health and QBRs. The Account Manager owns renewal and expansion, and usually opens the renewal talk about 90 days before the end date.</li>
+<li>🦔 <a href="https://posthog.com/blog/technical-account-manager">PostHog, What is a technical account manager</a>: the TAM duties, and how titles overlap.</li>
+<li>🖥️ <a href="https://goconsensus.com/blog/solutions-engineer">Consensus, What is a Solutions Engineer</a>: technical discovery, demos, proof of concept and handoff notes.</li></ul>
+<p class="note">⚠️ Owners change from company to company. GitLab has the Account Executive lead renewals, while Gainsight gives them to the Account Manager. The step order, the wording and the CSM and TAM split on steps the sources don't cover are a general summary, not a quote. 📅 Checked December 27, 2026.</p>
+
+<footer>🚀 <a href="../../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
+<script>
+{
+const P=["🔵 Before the sale","🟡 Closing the sale","🟢 After the sale"],
+S=[
+[0,"🎯 Qualify","Find out if this is a real fit before anyone spends time on it.","Check need, budget, timeline and who decides.","📞 First sales call","AE","SE"],
+[0,"🔍 Discovery","Learn the customer's problem, goals and current setup.","Ask questions, map pain points, turn them into technical requirements.","💻 Video calls","AE + SE",""],
+[0,"🖥️ Demo","Show the product solving the customer's own problem.","Tailor the demo, answer technical questions, handle objections.","💻 Live screen share","SE","AE"],
+[0,"⚖️ Evaluation","The customer compares options and checks the product is safe to buy.","Agree on success criteria, answer security and compliance questions, confirm integrations.","🏢 Customer's IT and security teams","SE","AE"],
+[0,"🧪 POC (Proof of Concept)","A small, time-limited trial that proves it works.","Set up a test, measure it against the success criteria, get the technical yes.","🧰 Test environment","SE","AE"],
+[1,"💵 Pricing","Turn the need into a quote.","Size the licenses, choose the package, send the proposal.","📄 Proposal and call","AE","SE"],
+[1,"🗣️ Negotiation","Agree on price, terms and contract length.","Work through discounts, legal terms and purchasing steps.","⚖️ Legal and purchasing","AE","Legal"],
+[1,"✍️ Signature","The contract is signed and the deal is closed.","Collect signatures, process the order, confirm the start date.","📝 E-signature","AE","Legal"],
+[1,"🔁 Handoff","Sales passes everything it learned to the after-sale team.","Share goals, promises made, technical notes, contacts and known risks.","🏠 Internal meeting","AE + SE","CSM, TAM"],
+[2,"🚀 Kickoff","The official start with the customer.","Introduce the team, confirm goals, agree on roles, timeline and next steps.","💻 First meeting after the sale","CSM","TAM, AE"],
+[2,"🗺️ Success plan","A shared written plan for what good looks like.","Write goals, owners, milestones and how success is measured.","📄 Shared document","CSM","TAM"],
+[2,"🛠️ Deployment","Get the product installed, connected and working.","Configure, integrate, test, fix blockers and go live.","🏢 Customer's live environment","TAM / PS","CSM, Support"],
+[2,"🎓 Training","Teach people how to use the product.","Run admin and user sessions, share guides and recordings.","🧑‍🏫 Live sessions","TAM / PS","CSM"],
+[2,"💪 Enablement","Help the customer's team run it on their own.","Share best practices, playbooks and use cases for each team.","📚 Workshops and resources","CSM + TAM","PS"],
+[2,"📈 Adoption","People really use it, and use more of it over time.","Track usage, find unused features, remove what blocks people.","📊 Usage dashboards","CSM","TAM"],
+[2,"📅 Cadence calls","Regular check-ins, such as weekly or monthly.","Review open items, usage, upcoming changes and next actions.","💻 Recurring calls","CSM + TAM","Support"],
+[2,"🚨 Support and escalations","Fix problems, and push the urgent ones up.","Troubleshoot, route bugs, give updates, explain the root cause.","🎫 Support tickets and calls","Support + TAM","CSM"],
+[2,"🚦 Risk assessment","Spot early signs the customer may leave.","Check health score, usage drops, open tickets and lost contacts. Build a recovery plan.","📊 Health score review","CSM","TAM, AE"],
+[2,"💼 QBR (Quarterly Business Review)","Show leaders the value they got and what comes next.","Present results against goals, technical health, risks and the plan ahead.","🤝 Meeting with leaders","CSM","TAM, AE"],
+[2,"🌱 Expansion","The customer buys more seats, products or features.","Spot the need, show the value, quote and close.","💻 Sales call","AM / AE","CSM, TAM, SE"],
+[2,"🔄 Renewal","The customer signs on for another term.","Start about 90 days early, prove the value, settle risks, agree on terms.","📝 New contract","AM / AE","CSM, TAM"],
+[2,"📣 Advocacy","A happy customer speaks up for you.","Ask for a referral, review, case study or reference call.","🌐 Events, reviews and calls","CSM","AE"]],
+W=[["💼 AE","Account Executive","Owns the deal: price, terms and signature.","Before and during the sale"],
+["🧠 SE","Solutions Engineer (also Sales Engineer or Solutions Architect)","Owns the technical side of the sale: demo and proof of concept.","Before the sale"],
+["💚 CSM","Customer Success Manager","Owns adoption, customer health and results.","After the sale"],
+["🔧 TAM","Technical Account Manager","Owns technical setup, advice and escalations for assigned accounts.","After the sale"],
+["🛠️ PS","Professional Services","Carries out setup projects, often paid.","Deployment and training"],
+["🎫 Support","Technical Support","Solves tickets for all customers, not only assigned accounts.","After the sale"],
+["💰 AM","Account Manager","Owns renewal and expansion deals where the AE does not.","Expansion and renewal"],
+["⚖️ Legal","Legal and purchasing","Reviews contract terms on both sides.","During the sale"]],
+V=[["🎯 Main goal","Customer reaches its business goals and stays","Product runs well and fits the customer's setup"],
+["🚀 Onboarding","Runs kickoff, timeline and success plan","Guides setup, integrations and testing"],
+["📈 Adoption","Tracks who uses it and why some don't","Recommends features and better configuration"],
+["🚨 Problems","Keeps the customer informed and calm","Troubleshoots, escalates and explains the cause"],
+["🚦 Risk","Watches the health score and relationships","Watches technical debt, versions and open bugs"],
+["💼 QBR","Leads it: goals, value and next steps","Adds technical health and recommendations"],
+["🔄 Renewal","Proves the value and flags risk early","Clears technical blockers before the date"],
+["👥 Talks most with","Business leaders and program owners","Admins, engineers and architects"]];
+const R=["AE","SE","CSM","TAM","PS","Support","AM","Legal"],E=Object.fromEntries(W.map(w=>[w[0].split(" ")[1],w[0]]));
+const $=i=>document.getElementById(i),word=r=>new RegExp("\\b"+r+"\\b");
+const em=t=>t.replace(/\b(AE|SE|CSM|TAM|PS|Support|AM|Legal)\b/g,m=>E[m].replace(" ","\u00a0"));
+const row=(a,l)=>"<tr>"+a.map((c,i)=>`<td data-l="${l[i]}"${i?"":' class="s"'}>${c}</td>`).join("")+"</tr>";
+const L=["#️⃣ Number","🪜 Step","💡 Meaning","✅ Done","📍 Where","👑 Leads","🙌 Helps"],C=["n","s","","","","l",""];
+let p=-1,r="",q=""; // phase (-1 = all), team ("" = everyone), search words
+const leads=s=>word(r).test(s[5]),helps=s=>word(r).test(s[6]);
+const hit=s=>{const t=s.slice(1).join(" ").toLowerCase();return q.split(/\s+/).every(w=>t.includes(w))};
+// The badge sits under the team names, in the Leads or the Helps column
+const cells=(s,i)=>[i,s[1],s[2],s[3],s[4],em(s[5])+(r&&leads(s)?`<br><span class="badge">👑 ${r} leads</span>`:""),(em(s[6])||"➖")+(r&&!leads(s)?`<br><span class="badge">🙌 ${r} helps</span>`:"")];
+const draw=()=>{let h="",c=0;
+ P.forEach((n,k)=>{if(p>=0&&p!==k)return;
+  const x=S.map((s,i)=>[s,i+1]).filter(([s])=>s[0]===k&&(!r||leads(s)||helps(s))&&hit(s));if(!x.length)return;c+=x.length;
+  h+=`<tr class="band p${k+1}"><td colspan="7">${n}</td></tr>`+x.map(([s,i])=>`<tr class="${!r?"":leads(s)?"lead":"help"}">`+cells(s,i).map((v,j)=>`<td data-l="${L[j]}" class="${C[j]}">${v}</td>`).join("")+"</tr>").join("")});
+ $("tb").innerHTML=h||'<tr><td colspan="7">🤷 No steps match. Clear the search, or pick another phase or team.</td></tr>';
+ $("count").textContent=(c===S.length?`👀 All ${c} steps. Cadence calls, risk checks and QBRs repeat for as long as the customer stays.`:`👀 ${c} of ${S.length} steps`)+(r?` · ${E[r]} = ${W.find(w=>w[0]===E[r])[1]}`:"");
+ $("ph").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===p));
+ $("ro").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===r))};
+const btn=(v,t)=>`<button type="button" class="fbtn" data-v="${v}">${t}</button>`;
+$("ph").innerHTML=btn(-1,"🌐 All phases")+P.map((n,i)=>btn(i,n)).join("");
+$("ro").innerHTML=btn("","👥 Everyone")+R.map(n=>btn(n,E[n])).join("");
+$("ph").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=+b.dataset.v;p=p===v?-1:v;draw()});
+$("ro").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;r=r===v?"":v;draw()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});
+$("vs").innerHTML=V.map(v=>row(v,["🧩 Area","💚 CSM","🔧 TAM"])).join("");
+$("who").innerHTML=W.map(w=>row(w,["🏷️ Short","📛 Full name","🎯 Main job","🕒 Active"])).join("");
+$("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;
+ $("tabs").querySelectorAll(".tab").forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);$("p-"+x.dataset.p).hidden=!on})});
+draw();
+}
+</script>
+</div>
+<script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../../assets/col-resize.js?v=1"></script>
+<script src="../../assets/search.js?v=48"></script>
+</body></html>

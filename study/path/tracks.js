@@ -91,12 +91,13 @@ window.TRACKS=[
  ["⚙️ 4. Automate the response",[["🏠 SOAR House analogy","study/soar-house/","Playbooks, act-or-ask, IP triage and phishing examples"],["⚙️ SOAR cheat sheet","cheatsheets/soar/","Triggers, actions and workflow terms"]]],
  ["🛠️ 5. Troubleshoot it",[["👑 Master troubleshooting flow","study/troubleshooting/","The one flow for any issue"],["⚙️ SOAR (any workflow / playbook)","study/troubleshooting/topic.html?t=soar","When the playbook doesn't fire or fails"]]]],
  rel:["soc","security","tam"]},
-{id:"tam",t:"🤝 TAM / Customer Success",k:"tam csm cse customer success technical account manager qbr escalation support case health check renewal onboarding",
+{id:"tam",t:"🤝 TAM / Customer Success",k:"tam csm cse customer success technical account manager qbr escalation support case health check renewal onboarding lifecycle journey kickoff handoff adoption expansion",
  steps:[
- ["🛠️ 1. The method",[["👑 Master troubleshooting flow","study/troubleshooting/","How I work any customer issue, step by step"]]],
- ["🎤 2. Explain it to a customer",[["🛡️ MITRE: With a customer","cheatsheets/mitre/#tab=🎤 With a customer","Talk about attacks in plain words"],["🔐 OWASP: With a customer","cheatsheets/owasp/#tab=🎤 With a customer","Explain web risks without jargon"],["🏠 SOAR: With a customer","study/soar-house/#tab=🤝 With a customer","Explain automation and when to ask a human"],["🏎️ OSI Car: Say it","study/osi-car/#tab=🎤 Say it","Networking in one breath"]]],
- ["📊 3. Real examples",[["🔷 QBR: Azure Access Key & Token Rotation","QBR_Azure_Access_Key_Rotation.pdf","A quarterly business review deck"],["📊 Quarterly Health Check","Quarterly_Health_Check.pdf","A sample customer health check"],["🧩 Supply-Chain Security Support Cases","Supply_Chain_Security_Support_Cases.pdf","Real-style support cases, root cause to fix"]]],
- ["🎓 4. Know the market",[["🎓 Careers and certifications","study/diagrams/topic.html?t=career","Roles, paths and certs"],["🏢 Security market","study/diagrams/topic.html?t=market","Who sells what"]]]],
+ ["🔄 1. The customer lifecycle",[["🔄 Customer Lifecycle, Step by Step","customer-success/lifecycle/","22 steps from first sales call to renewal, and who leads each one"],["🤝 CSM or TAM","customer-success/lifecycle/#tab=🤝 CSM or TAM","Who does what, side by side"]]],
+ ["🛠️ 2. The method",[["👑 Master troubleshooting flow","study/troubleshooting/","How I work any customer issue, step by step"]]],
+ ["🎤 3. Explain it to a customer",[["🛡️ MITRE: With a customer","cheatsheets/mitre/#tab=🎤 With a customer","Talk about attacks in plain words"],["🔐 OWASP: With a customer","cheatsheets/owasp/#tab=🎤 With a customer","Explain web risks without jargon"],["🏠 SOAR: With a customer","study/soar-house/#tab=🤝 With a customer","Explain automation and when to ask a human"],["🏎️ OSI Car: Say it","study/osi-car/#tab=🎤 Say it","Networking in one breath"]]],
+ ["📊 4. Real examples",[["🔷 QBR: Azure Access Key & Token Rotation","QBR_Azure_Access_Key_Rotation.pdf","A quarterly business review deck"],["📊 Quarterly Health Check","Quarterly_Health_Check.pdf","A sample customer health check"],["🧩 Supply-Chain Security Support Cases","Supply_Chain_Security_Support_Cases.pdf","Real-style support cases, root cause to fix"]]],
+ ["🎓 5. Know the market",[["🎓 Careers and certifications","study/diagrams/topic.html?t=career","Roles, paths and certs"],["🏢 Security market","study/diagrams/topic.html?t=market","Who sells what"]]]],
  rel:["ir","career","security"]},
 {id:"devops",t:"🐳 Containers + DevOps",k:"ci/cd kubernetes k8s docker container containers pod pods helm ci cd cicd pipeline devops gitlab github actions build deploy",
  steps:[

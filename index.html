@@ -103,6 +103,7 @@ details.dgroup>.grid{padding-bottom:16px}
   <a href="#analogies">🏠 Analogies</a>
   <a href="#cheatsheets">📚 Cheat Sheets</a>
   <a href="#troubleshooting">🛠️ Troubleshooting</a>
+  <a href="#customer-success">🤝 Customer Success + TAM</a>
   <a href="#diagrams">🗺️ Diagrams</a>
   <a href="#contact">📬 Contact</a>
 </div></nav>
@@ -128,6 +129,7 @@ details.dgroup>.grid{padding-bottom:16px}
     <a class="btn" href="#analogies">🏠 Analogies</a>
     <a class="btn" href="#cheatsheets">📚 Cheat Sheets</a>
     <a class="btn" href="#troubleshooting">🛠️ Troubleshooting</a>
+    <a class="btn" href="#customer-success">🤝 Customer Success + TAM</a>
     <a class="btn" href="#diagrams">🗺️ Diagrams</a>
   </div>
   </div>
@@ -303,6 +305,13 @@ details.dgroup>.grid{padding-bottom:16px}
   </details>
 </section>
 
+<section id="customer-success">
+  <h2>🤝 Customer Success + TAM</h2>
+  <div class="grid">
+    <a class="card lead" href="customer-success/lifecycle/" style="color:inherit;text-decoration:none"><h3>🔄 Customer Lifecycle, Step by Step</h3><p>The whole customer relationship in 22 steps, from the first sales call to renewal: what each step means, what gets done, where it happens, who leads and who helps.</p><p class="inside">📂 Inside: 📋 The steps · 🤝 CSM or TAM · 👥 Who the people are</p><span class="tag live">🟢 Live: open it ➡️</span></a>
+  </div>
+</section>
+
 <section id="diagrams">
   <h2>🗺️ Diagrams</h2>
   <div class="grid">
@@ -347,7 +356,7 @@ details.dgroup>.grid{padding-bottom:16px}
 
 <script>
 {
-const ids=['agent','experience','certs','projects','analogies','cheatsheets','troubleshooting','diagrams','contact'];
+const ids=['agent','experience','certs','projects','analogies','cheatsheets','troubleshooting','customer-success','diagrams','contact'];
 const hero=document.getElementById('about');
 const secs=ids.map(i=>document.getElementById(i));
 const links=[...document.querySelectorAll('nav a[href^="#"]')];
@@ -374,6 +383,6 @@ addEventListener('hashchange',()=>{{const q=new URLSearchParams(location.search)
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/col-resize.js?v=1"></script>
 <script>document.addEventListener("click",e=>{const c=e.target.closest(".tcard");if(c&&!e.target.closest("a"))location.href=c.dataset.href});</script>
-<script src="assets/search.js?v=47"></script>
+<script src="assets/search.js?v=48"></script>
 </body>
 </html>
