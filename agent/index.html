@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>🤖 Troubleshooting Agent | Sol Forghani</title>
+<title>🧩 Troubleshooting Helper | Sol Forghani</title>
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta name="description" content="Type an issue and get the likely problem and the steps to fix it. Or download the agent, give it an IP address, website or API line, and it tests the connection from your own computer.">
+<meta name="description" content="Type an issue and get the likely problem and the steps to fix it. Or download the AI agent, which works on the issue with you from your own computer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#141821;--panel:#1c2331;--line:#2c3746;--ink:#e8edf4;--mut:#9fb0c4;--teal:#4fc3b5;--blue2:#7fb2e5;--amb:#f0c46a}
@@ -38,13 +38,15 @@ details.stage>summary::-webkit-details-marker{display:none}details.stage>summary
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .crumbs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 18px}.crumbs a{display:inline-block;font-size:15px;font-weight:700;padding:6px 16px;border:2px solid currentColor;border-radius:99px;text-decoration:none}.crumbs a:hover{opacity:.8}
-.dl{background:var(--panel);border:2px solid var(--amb);border-radius:14px;padding:18px;margin:34px 0 0}.dl h2{margin:0 0 6px}.dl li{margin:0 0 6px}
+.part{display:inline-block;font-size:16px;font-weight:700;padding:4px 14px;border-radius:99px;margin:0 0 10px;background:var(--teal);color:#0b1220}.dl .part{background:var(--amb)}
+.dl{background:var(--panel);border:2px solid var(--amb);border-radius:14px;padding:18px;margin:64px 0 0}.dl h2{margin:0 0 6px}.dl li{margin:0 0 6px}
 .dl .btn{background:var(--amb);border-color:var(--amb)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:17px}th{background:#2a5f8f;color:#fff;text-align:left;padding:9px 10px}td{padding:9px 10px;border-bottom:1px solid var(--line);background:#1f2a38;vertical-align:top}tr:nth-child(even) td{background:#223040}td:first-child{font-weight:600}
 .note{color:var(--mut);font-size:16px}
 </style></head><body><div class="wrap">
 <nav class="crumbs"><a href="../#agent">⬅️ 🤖 Back to AI Agent</a><a href="../#troubleshooting">🛠️ Troubleshooting</a><a href="../">🚀 Home</a></nav>
-<h1>🤖 Troubleshooting Agent</h1>
+<div class="part">🌐 The helper · on this page, nothing to install</div>
+<h1>🧩 Troubleshooting Helper</h1>
 <p class="sub">Type what's going wrong. You get the most likely problem, the step to start with, and the rest of the steps in order. ✅ Tick them off as you go.</p>
 <div class="related-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid rgba(127,178,229,.45);border-radius:12px;padding:10px 14px;margin:0 0 18px;background:rgba(127,178,229,.08)"><span style="font-weight:700;font-size:17px">🔗 Related:</span><span style="font-weight:700">📚 Cheat sheets:</span><a href="../cheatsheets/ai/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🤖 AI Agents + Security ➡️</a><span style="opacity:.5">·</span><span style="font-weight:700">🛠️ Troubleshooting:</span><a href="../study/troubleshooting/" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">👑 Master flow ➡️</a><a href="../study/troubleshooting/topic.html?t=ai" style="display:inline-block;font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none">🤖 AI Agents + Apps ➡️</a></div>
 <form id="form"><textarea class="big" id="q" aria-label="What's going wrong?" placeholder="🗣️ e.g. My script gets a 401 · Users can't log in with SSO · Server doesn't answer on port 443"></textarea>
@@ -52,8 +54,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="row" id="ex"></div>
 <div id="out" aria-live="polite"></div>
 
-<section class="dl" id="download"><h2>💻 Want it to test the connection for you?</h2>
-<p style="margin:0 0 12px">A website can't reach into your network. The downloaded agent can: it runs on your computer, tries the address you give it, and shows where it breaks.</p>
+<section class="dl" id="download"><div class="part">⬇️ The download · runs on your computer</div><h2>🤖 Troubleshoot with the AI agent</h2>
+<p style="margin:0 0 12px">This part is a program you download. It works on the whole issue with you: it runs on your computer, uses the same playbook as the helper above, tests the address you give it, and shows where it breaks.</p>
 <div class="row"><a class="btn" href="troubleshooting-agent-windows.zip" download>⬇️ Download for Windows (161 KB)</a><span class="note">🆓 Free · 🍎 Mac + 🐧 Linux: 🗓️ coming next</span></div>
 <h3 style="margin:16px 0 6px">🚀 Start it</h3>
 <ol style="margin:0;padding-left:24px">
@@ -78,23 +80,26 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 </section>
 <footer>🚀 <a href="../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
-<script src="../study/troubleshooting/playbook-data.js?v=6"></script><script src="../study/troubleshooting/topics-meta.js?v=14"></script><script src="diagnose.js?v=1"></script>
+<script src="../study/troubleshooting/playbook-data.js?v=6"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=1"></script>
 <script>
 {
 const q=document.getElementById('q'),out=document.getElementById('out'),clear=document.getElementById('clear'),ex=document.getElementById('ex');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 ex.innerHTML='<b>💡 Try:</b>'+["🔐 My script gets a 401","⏰ Certificate expired","🧭 Works by IP but not by name","🐧 SSH times out","🔑 SSO fails for one user","🐳 ImagePullBackOff"].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
 let text='';
+// 🔎 No clear match in the playbook: a normal web search for the same text (cut at 400 characters, so a pasted log still fits)
+const webSearch=()=>`<div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(Array.from(text.replace(/\s+/g,' ')).slice(0,400).join(''))}">🔎 Search the web for this ↗️</a><span>Opens Google with what you typed, so take out passwords and keys first.</span></div>`;
 function draw(slug){
   const d=window.diagnose(text),top=slug||d.topics[0]||'',clue=d.clues.find(c=>c.topic===top),others=d.topics.filter(s=>s!==top).slice(0,3);
   out.innerHTML=(clue?`<div class="found"><div class="lbl">🧩 Most likely</div><h2>${esc(clue.title)}</h2><p>${esc(clue.why)}</p></div>`
     :top?`<div class="found"><div class="lbl">🧩 Closest topic</div><h2>${esc(window.topicTitle(top))}</h2><p>Add the exact error message for a closer answer.</p></div>`
     :`<div class="found"><div class="lbl">🤔 Not sure yet</div><h2>That doesn't point to one topic</h2><p>Add the exact error message, or what you were trying to reach. Until then, the master flow below works for any issue.</p></div>`)
+   +(clue?'':webSearch())
    +(others.length?`<div class="row"><b>🔀 Could also be:</b>${others.map(s=>`<button type="button" class="chip" data-s="${s}">${esc(window.topicTitle(s))}</button>`).join('')}</div>`:'')
    +window.planHTML({slug:top,step:clue?clue.step:'',text,root:'../'})
-   +'<div class="row"><a class="btn alt" href="#download">💻 Let the agent test it for you ⬇️</a></div>';
+   +'<div class="row"><a class="btn alt" href="#download">🤖 Troubleshoot with the AI agent ⬇️</a></div>';
   clear.hidden=false}
-// The issue stays in this browser tab: it isn't put in the address or sent anywhere
+// The issue stays in this browser tab: it isn't put in the address or sent anywhere, unless the visitor clicks the web search button
 const run=()=>{text=q.value.trim();if(!text){q.focus();return}draw();out.scrollIntoView({block:'start',behavior:'smooth'})};
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();run()});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
@@ -106,5 +111,5 @@ out.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){draw
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assets/copy-code.js?v=2"></script>
 <script src="../assets/col-resize.js?v=1"></script>
-<script src="../assets/search.js?v=43"></script>
+<script src="../assets/search.js?v=44"></script>
 </body></html>
