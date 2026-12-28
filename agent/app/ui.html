@@ -30,6 +30,7 @@ details.stage>summary::-webkit-details-marker{display:none}details.stage>summary
 .stp{font-weight:700}.num{color:var(--mut)}.what{white-space:pre-line}.tool{margin-top:4px;font-size:17px;color:var(--mut)}
 .item.done .stp,.item.done .what,.item.done .tool{opacity:.5}
 .item.match{outline:2px solid var(--amb);outline-offset:-2px;border-radius:10px;background:rgba(240,196,106,.10)}
+.fit{border:2px solid #5fc98a;border-radius:12px;padding:10px 16px;margin:20px 0 0}.fit b{color:#5fc98a;font-size:19px;margin-right:6px}.fit.maybe{border-color:var(--amb)}.fit.maybe b{color:var(--amb)}
 .sys{font-weight:700;color:var(--teal);margin:0 0 12px}
 .hot{color:var(--amb);margin-left:6px}
 .pills{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0}.pills a{font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
@@ -126,7 +127,10 @@ function plan(v){
   // the checks beat the words; the words lead when the connection turned out fine, or nothing was tested
   const useWords=!v||!v.topic||(works&&clue),slug=useWords?(g.topics[0]||(v&&v.topic)||''):v.topic;
   if(useWords&&clue)add(`<div class="lbl">${v?'🗣️ From what you wrote':'🧩 Most likely'}</div><h2>${esc(clue.title)}</h2><p>${esc(clue.why)}</p>`,'found');
-  if(!slug&&!v)add('🤔 That doesn\'t point to one topic yet. Add the exact error, or an address to test. Until then, follow the master flow below.');
+  // 🏷️ how well the steps fit: a named problem is the best fit, a loose word or the general steps only might be related
+  const best=useWords?!!clue&&clue.topic===slug:!works,fine=works?'The connection works, so some of these steps won\'t apply. ':'';
+  add(best?`<b>✅ Best fit</b> ${useWords?'What you wrote matches this topic.':'This is where the check found the problem.'}`
+    :`<b>🤔 Might be related</b> ${fine}${slug?'This is only the closest topic I found.':'Nothing pointed to one topic, so these are the general steps for any problem.'} For a better fit, type what goes wrong or paste the exact error.`,'fit'+(best?'':' maybe'));
   add(window.planHTML({slug,step:useWords?(clue&&clue.topic===slug?clue.step:''):v.step,text:typed+' '+(v?v.title:''),root:SITE,ext:true}),'')}
 function ask(){const f=add('<label for="more">💬 Answer, or ask something else</label><textarea class="big" id="more" style="min-height:54px"></textarea><button class="btn">📨 Send</button>');
   f.querySelector('button').onclick=()=>{const t=f.querySelector('textarea').value.trim();if(!t)return;f.innerHTML='🗣️ '+esc(t);step('Thinking…',()=>call('say',{session,text:t}))}}
