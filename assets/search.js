@@ -61,6 +61,8 @@
   nav.appendChild(box);
   if(!/\/study\/path\/?(index\.html)?$/.test(location.pathname)){const sp=document.createElement('div');sp.className='ss-path';sp.innerHTML='<a href="'+root+'study/path/">🧭 Study Path: pick a topic, get your pages in study order ➡️</a>';nav.appendChild(sp)}
   const inp=box.querySelector('input');
+  // 🎤 Every search box of the page gets the microphone, this one too
+  if(window.micBoxes)window.micBoxes();else{const m=document.createElement('script');m.src=root+'assets/mic.js?v=1';document.head.appendChild(m)}
   // 📄 On the results page (search/) the same list is drawn in the page itself, with nothing folded away
   const page=document.getElementById('ss-results');
   const panel=page||document.createElement('div');panel.classList.add('ss-panel');if(page)panel.classList.add('ss-page');else document.body.appendChild(panel);
