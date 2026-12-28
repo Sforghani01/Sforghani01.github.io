@@ -1,16 +1,23 @@
 /* 🎤 Talk instead of type, with the browser's own speech recognition (Chrome, Edge, Safari). No support, as in Firefox: no button.
-   micButton(box, before, say): puts the button before the element "before" and the words into the box. say(text) shows what is going on; without it, a line under the form does.
+   micButton(box, say): puts the button inside the box, at the right end, and the words into the box. The box keeps its size, and typed text stops before the button.
+   say(text) shows what is going on; without it, a line under the form does.
    On the helper the words wait in the box, so they can be checked before they are sent. In a search box they search right away, like typing.
    🔍 Every <input type="search"> on every page gets it by itself: search.js loads this file. So a new page with a search box needs nothing extra */
 (function(){
 if(window.micButton)return;
 var Rec=window.SpeechRecognition||window.webkitSpeechRecognition,live=null;
 window.micWorks=!!Rec;window.micBoxes=function(){};
-var css=document.createElement('style');css.textContent='.mic{flex:none;font:inherit;font-size:22px;line-height:1;min-width:50px;padding:8px 10px;border-radius:12px;border:2px solid #7fb2e5;background:none;color:inherit;cursor:pointer}.mic:hover{background:rgba(127,178,229,.25)}.mic.on{border-color:#f0c46a;background:rgba(240,196,106,.3)}.mic-note{flex:none;margin:0 0 10px;font-size:16px;font-weight:700;color:#f0c46a}.mic-in{position:relative;display:flex;align-items:center;box-sizing:border-box}.mic-in>input[type=search]{flex:1 1 auto;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding-right:56px!important}.mic-in>.mic{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;min-width:0;height:40px;max-height:88%;padding:0;border:0;border-radius:50%;font-size:20px}@media print{.mic{display:none}}';document.head.appendChild(css);
-window.micButton=function(input,before,say){if(!Rec)return;
- var b=document.createElement('button'),form=input.form,search=!!say;b.type='button';b.className='mic';before.parentNode.insertBefore(b,before);
+var css=document.createElement('style');css.textContent='.mic-in{position:relative;display:flex;align-items:center;box-sizing:border-box}.mic-in>input[type=search],.mic-in>textarea{flex:1 1 auto;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding-right:56px!important}.mic-in>.mic{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:38px;height:38px;max-height:88%;padding:0;border:0;border-radius:50%;background:none;color:inherit;opacity:.75;cursor:pointer}.mic-in>.mic:hover,.mic-in>.mic:focus-visible{opacity:1;background:rgba(127,178,229,.25)}.mic-in>.mic.on{opacity:1;color:#f0c46a;background:rgba(240,196,106,.25)}.mic svg{width:22px;height:22px;display:block}.mic-in.tall{align-items:stretch}.mic-in.tall>textarea{padding-right:68px!important}.mic-in.tall>.mic{right:20px;top:auto;bottom:10px;transform:none}.mic-note{flex:none;margin:0 0 10px;font-size:16px;font-weight:700;color:#f0c46a}@media print{.mic{display:none}}';document.head.appendChild(css);
+var svg=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+var MIC=svg('<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/>'),STOP=svg('<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>');
+// 📦 A frame around the box that takes over its place and size, so the button can sit inside
+var wrap=function(q){var c=getComputedStyle(q),w=document.createElement('span'),tall=q.tagName==='TEXTAREA',had=document.activeElement===q;w.className='mic-in'+(tall?' tall':'');w.style.margin=c.margin;
+ if(!tall){w.style.flex=c.flex;w.style.maxWidth=c.maxWidth;w.style.minWidth=c.minWidth;w.style.width=/flex/.test(getComputedStyle(q.parentNode).display)?'auto':q.offsetWidth>=q.parentNode.clientWidth-4?'100%':q.offsetWidth+'px'}
+ q.parentNode.insertBefore(w,q);w.appendChild(q);if(had)q.focus({preventScroll:true});return w};
+window.micButton=function(input,say){if(!Rec)return;
+ var b=document.createElement('button'),form=input.form,search=!!say;b.type='button';b.className='mic';wrap(input).appendChild(b);
  if(!say){var note=document.createElement('p');note.className='mic-note';note.setAttribute('role','status');note.hidden=true;form.insertAdjacentElement('afterend',note);say=function(t){note.textContent=t;note.hidden=!t}}
- var tip='. Your browser may send your voice to its maker, like Google, to turn it into text',look=function(on){b.textContent=on?'⏹️':'🎤';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop listening':'Talk instead of typing');b.title=on?'Stop listening':'Talk instead of typing'+tip};
+ var tip='. Your browser may send your voice to its maker, like Google, to turn it into text',look=function(on){b.innerHTML=on?STOP:MIC;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop listening':'Talk instead of typing');b.title=on?'Stop listening':'Talk instead of typing'+tip};
  look(false);
  b.addEventListener('click',function(){
   if(live){var mine=live.b===b;live.r.stop();if(mine)return}
@@ -25,11 +32,8 @@ window.micButton=function(input,before,say){if(!Rec)return;
   try{r.start()}catch(e){live=null;look(false);say('🎤 The microphone didn\'t start. Try again.')}});
  // Sent while it still listens: drop what comes after
  if(form)form.addEventListener('submit',function(){if(live&&live.b===b){live.r.off=true;live.r.abort()}say('')})};
-// 🔍 The search boxes: the button sits inside the box, on the right, and the box keeps its size
-window.micBoxes=function(){if(!Rec)return;document.querySelectorAll('input[type=search]').forEach(function(q){if(q.parentNode.className==='mic-in')return;
- var c=getComputedStyle(q),w=document.createElement('span'),had=document.activeElement===q,hint=q.placeholder;w.className='mic-in';
- w.style.flex=c.flex;w.style.margin=c.margin;w.style.maxWidth=c.maxWidth;w.style.minWidth=c.minWidth;w.style.width=/flex/.test(getComputedStyle(q.parentNode).display)?'auto':q.offsetWidth>=q.parentNode.clientWidth-4?'100%':q.offsetWidth+'px';
- q.parentNode.insertBefore(w,q);w.appendChild(q);var end=document.createElement('i');end.hidden=true;w.appendChild(end);
- window.micButton(q,end,function(t){q.placeholder=t||hint});if(had)q.focus({preventScroll:true})})};
+// 🔍 The search boxes: the placeholder shows what is going on
+window.micBoxes=function(){if(!Rec)return;document.querySelectorAll('input[type=search]').forEach(function(q){if(q.parentNode.classList.contains('mic-in'))return;
+ var hint=q.placeholder;window.micButton(q,function(t){q.placeholder=t||hint})})};
 window.micBoxes();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.micBoxes);
 })();

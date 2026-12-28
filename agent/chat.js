@@ -64,7 +64,7 @@ window.guideChat=function(o){
   return {out:out,id:id,fix:fix,end:end,seen:seen,pick:pick,read:read}};
  box.innerHTML='<div class="chat"><div class="talk"><div class="log" role="log" aria-label="Conversation" tabindex="0"></div><div class="opts"></div><form class="reply"><textarea rows="2" aria-label="Your answer"></textarea><button class="btn">💬 Send</button></form></div><p class="note">🔒 Take out passwords and keys before you paste. Nothing you type here is sent anywhere.'+(window.micWorks?' 🎤 If you talk, your browser may send your voice to its maker, like Google, to turn it into text.':'')+' 🟠 means that the step changes something, so ask first if it isn\'t your system.</p><div class="row tools"><button type="button" class="chip" data-do="back">⬅️ Back one step</button><button type="button" class="chip" data-do="over">🔄 Start over</button></div></div>';
  var log=box.querySelector('.log'),opts=box.querySelector('.opts'),form=box.querySelector('.reply'),input=form.querySelector('textarea'),now;
- if(window.micButton)window.micButton(input,form.querySelector('.btn'));
+ if(window.micButton)window.micButton(input);
  // Like any chat: the newest message sits at the bottom, right above the answers and the reply box, and older ones scroll up. One that is too long to fit shows from its first line
  var newest=function(){var m=log.lastChild;if(m)log.scrollTop=m.offsetHeight>log.clientHeight?m.offsetTop:log.scrollHeight};
  new ResizeObserver(newest).observe(log);
