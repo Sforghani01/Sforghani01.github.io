@@ -44,8 +44,8 @@ details.stage>summary::-webkit-details-marker{display:none}details.stage>summary
 .run{background:#0f1a2b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}.run code{font-size:17px}.tell{font-weight:700;color:var(--amb)}.again{color:var(--mut)}
 .go{display:inline-block;margin-top:10px;font-weight:700;font-size:16px;padding:6px 14px;border:2px solid var(--amb);border-radius:99px;color:var(--amb);text-decoration:none}
 .opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 12px}.opts b{width:100%}.opt{font-size:17px;padding:8px 16px;text-align:left}
-.reply{display:flex;gap:10px;align-items:stretch;margin:0 0 10px}.reply textarea{flex:1;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--blue2);background:#0f1a2b;color:inherit;resize:vertical}.say p{white-space:pre-line}.opts .chip+b{margin-top:6px}.say ul{margin:0 0 8px;padding-left:22px}.say .ans a{font-size:15px}.go.web{margin-top:0;border-color:var(--blue2);color:var(--blue2)}.chat .note{margin:0 0 10px;font-size:15px}.chat .tools{margin:0}
-@media(max-width:600px){.reply{flex-wrap:wrap}.reply textarea{flex:1 1 100%}.reply .btn{flex:1}.msg{max-width:100%}.chat{padding:12px}.talk .opts{max-height:29vh;gap:8px}.opt{font-size:16px;padding:6px 13px}.reply .btn{padding:8px 14px}}
+.reply{display:flex;gap:10px;align-items:stretch;margin:0 0 10px}.reply>.mic-in{flex:1}.reply textarea{flex:1;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--blue2);background:#0f1a2b;color:inherit;resize:vertical}.say p{white-space:pre-line}.opts .chip+b{margin-top:6px}.say ul{margin:0 0 8px;padding-left:22px}.say .ans a{font-size:15px}.go.web{margin-top:0;border-color:var(--blue2);color:var(--blue2)}.chat .note{margin:0 0 10px;font-size:15px}.chat .tools{margin:0}
+@media(max-width:600px){.reply{flex-wrap:wrap}.reply textarea,.reply>.mic-in{flex:1 1 100%}.reply .btn{flex:1}.msg{max-width:100%}.chat{padding:12px}.talk .opts{max-height:29vh;gap:8px}.opt{font-size:16px;padding:6px 13px}.reply .btn{padding:8px 14px}}
 @media(min-width:1100px){.side{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;align-items:start}.side>.steps>h2:first-child{margin-top:20px}}
 .hot{color:var(--amb);margin-left:6px}
 .pills{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0}.pills a{font-weight:700;font-size:16px;padding:5px 13px;border:2px solid currentColor;border-radius:99px;text-decoration:none}
@@ -104,7 +104,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 </div>
 <footer>🚀 <a href="../">Sol Forghani</a> · 🛡️ Technical Account Manager · Technical Account Engineer · Customer Success Engineer</footer>
 </div>
-<script src="../study/troubleshooting/playbook-data.js?v=8"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=4"></script><script src="guide.js?v=2"></script><script src="ask.js?v=1"></script><script src="../assets/mic.js?v=1"></script><script src="chat.js?v=3"></script><script src="answer.js?v=1"></script>
+<script src="../study/troubleshooting/playbook-data.js?v=8"></script><script src="../study/troubleshooting/topics-meta.js?v=15"></script><script src="diagnose.js?v=4"></script><script src="guide.js?v=2"></script><script src="ask.js?v=1"></script><script src="../assets/mic.js?v=2"></script><script src="chat.js?v=4"></script><script src="answer.js?v=1"></script>
 <script>
 {
 // 🗂️ Two tabs. agent/#download opens the download tab, and what you typed in the helper stays
@@ -116,7 +116,7 @@ addEventListener('hashchange',fromHash);fromHash();
 const q=document.getElementById('q'),out=document.getElementById('out'),clear=document.getElementById('clear'),ex=document.getElementById('ex');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 ex.innerHTML='<b>💡 Try:</b>'+["🔒 Account keeps locking","🧭 Works by IP but not by name (DNS)","📶 Can't connect to the VPN","🪟 Remote Desktop won't connect","🌍 Website shows a 500 error","⏰ Certificate expired","🔑 SSO fails for one user","🔐 My script gets a 401","🐧 SSH times out","📇 LDAP bind failed","⏱️ Kerberos clock skew","🔶 AWS S3 access denied","🐳 ImagePullBackOff","⚙️ SOAR workflow didn't run","🤖 AI agent can't use its tool"].map(x=>`<button type="button" class="chip">${x}</button>`).join('');
-if(window.micButton)window.micButton(q,document.querySelector('#form .btn'));
+if(window.micButton)window.micButton(q);
 let text='',topic='';
 // 🔎 No clear match in the playbook: a normal web search for the same text (cut at 400 characters, so a pasted log still fits)
 const webSearch=()=>`<div class="row web"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(Array.from(text.replace(/\s+/g,' ')).slice(0,400).join(''))}">🔎 Search the web for this ↗️</a><span>Opens Google with what you typed, so take out passwords and keys first.</span></div>`;
@@ -176,5 +176,5 @@ addEventListener('DOMContentLoaded',()=>{let a=null,r=null;try{a=JSON.parse(sess
 <script data-goatcounter="https://sforghani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assets/copy-code.js?v=2"></script>
 <script src="../assets/col-resize.js?v=1"></script>
-<script src="../assets/search.js?v=53"></script>
+<script src="../assets/search.js?v=54"></script>
 </body></html>
